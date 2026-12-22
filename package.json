@@ -1,0 +1,21 @@
+{
+  "name": "qq-farm-protocol-bot",
+  "version": "0.1.0",
+  "private": true,
+  "description": "QQ经典农场 WebSocket + Protobuf 协议观测与自动化工具（仅供学习研究）",
+  "main": "src/index.js",
+  "scripts": {
+    "capture": "node src/index.js capture",
+    "observe": "node src/index.js observe",
+    "run": "node src/index.js run",
+    "test:offline": "node scripts/test-offline.js",
+    "server": "node src/server.js",
+    "test:server": "node scripts/test-server.js"
+  },
+  "dependencies": {
+    "long": "^5.3.2",
+    "protobufjs": "^8.0.0",
+    "qrcode": "^1.5.4",
+    "ws": "^8.19.0"
+  }
+}

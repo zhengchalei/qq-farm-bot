@@ -1,0 +1,65 @@
+syntax = "proto3";
+
+package gamepb.sharepb;
+
+import "corepb.proto";
+
+// ============ 分享服务 ============
+
+// --- 检查是否可以分享 ---
+message CheckCanShareRequest {}
+
+message CheckCanShareReply {
+    bool can_share = 1;  // 是否可以分享
+}
+
+// --- 报告分享（对齐参考项目抓包：每日礼包 field_1=1/field_4=42；青梅酿 field_1=11/field_4=215） ---
+message ReportShareRequest {
+    int32 field_1 = 1;
+    int32 field_4 = 4;
+}
+
+message SweetPotatoReportShareRequest {
+    int32 field_1 = 1;
+    int32 field_4 = 4;
+}
+
+message ReportShareReply {
+    bytes result = 1;
+}
+
+// --- 领取分享奖励（抓包确认：field_1=true） ---
+message ClaimShareRewardRequest {
+    bool field_1 = 1;
+}
+
+message ClaimShareRewardReply {
+    repeated corepb.Item items = 1;  // 奖励物品列表（field 1，wire type 2）
+}
+
+// 牧场每日分享使用 share_id=102；独立保留官方字段，避免旧礼包 bool 请求只能编码为 1。
+message RanchShareInfo {
+    int64 share_count = 1;
+    bool is_claimed = 2;
+}
+
+message RanchReportShareRequest {
+    int64 share_id = 1;
+    repeated int64 params = 2;
+    int32 channel = 3;
+    int64 doc_id = 4;
+}
+
+message RanchReportShareReply {
+    map<int64, RanchShareInfo> share_infos = 1;
+}
+
+message RanchClaimShareRewardRequest {
+    int64 share_id = 1;
+}
+
+message RanchClaimShareRewardReply {
+    repeated corepb.Item rewards = 1;
+    map<int64, RanchShareInfo> share_infos = 2;
+    repeated corepb.Item compensated_items = 3;
+}

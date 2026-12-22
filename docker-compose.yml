@@ -1,0 +1,72 @@
+services:
+  farm-bot:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        # 国内服务器拉不动默认镜像时，可在 .env 中换镜像源前缀
+        GO_IMAGE: "${GO_IMAGE:-golang:1.26-alpine}"
+        RUNTIME_IMAGE: "${RUNTIME_IMAGE:-alpine:3.20}"
+    image: qq-farm-bot:local
+    container_name: qq-farm-bot
+    restart: unless-stopped
+    # 只监听宿主机回环地址，由 1Panel 的 OpenResty 反向代理并终止 HTTPS
+    ports:
+      - "127.0.0.1:${BOT_BIND_PORT:-18080}:3000"
+    volumes:
+      # data/ 保存账号列表（含登录 code）、每账号农田快照、TSDK 状态与 NapCat 共享 Token
+      - ./data:/app/data
+      - ./data/secrets:/app/secrets:ro
+      # 配置表与 TSDK wasm 从宿主机挂载，更新活动作物后可热重载或重启生效，无需重建镜像
+      - ./gameConfig:/app/gameConfig:ro
+      - ./assets:/app/assets:ro
+    environment:
+      TZ: Asia/Shanghai
+      PORT: "3000"
+      ADMIN_TOKEN: "${ADMIN_TOKEN:?请先复制 .env.example 为 .env 并设置 ADMIN_TOKEN}"
+      NAPCAT_WEBUI_URL: http://napcat:6099/api
+      NAPCAT_OPENAUTH_URL: http://napcat:6099/plugin/qq-miniapp-openauth/api
+      NAPCAT_TOKEN_FILE: /app/secrets/napcat-token
+      FARM_PATROL_INTERVAL_MS: "${FARM_PATROL_INTERVAL_MS:-5000}"
+      FARM_PATROL_JITTER_MS: "${FARM_PATROL_JITTER_MS:-3000}"
+      LOG_LEVEL: "${LOG_LEVEL:-info}"
+    depends_on:
+      - napcat
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:3000/api/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  # headless QQNT + qq-miniapp-openauth 扫码插件，仅在 compose 内网提供 6099 端口，不映射到公网
+  napcat:
+    build:
+      context: ./deploy/napcat
+      dockerfile: Dockerfile
+      args:
+        NAPCAT_IMAGE: "${NAPCAT_IMAGE:-superen7527/napcat-docker:v4.18.42}"
+    image: qq-farm-napcat:local
+    container_name: qq-farm-napcat
+    restart: unless-stopped
+    hostname: "${NAPCAT_DEVICE_NAME:-qq-farm-bot}"
+    environment:
+      TZ: Asia/Shanghai
+      NAPCAT_UID: "${NAPCAT_UID:-1000}"
+      NAPCAT_GID: "${NAPCAT_GID:-1000}"
+      # 必须与 farm-bot 读取的 /app/secrets/napcat-token 指向同一个文件（宿主机 data/secrets/napcat-token）
+      NAPCAT_TOKEN_FILE: /app/napcat-auth/napcat-token
+    volumes:
+      - ./data/secrets:/app/napcat-auth
+      - ./data/napcat/config:/app/napcat/config
+      - ./data/napcat/QQ:/app/.config/QQ
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

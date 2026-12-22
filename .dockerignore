@@ -1,0 +1,15 @@
+node_modules
+data
+dist
+scripts
+src
+proto
+deploy/remote.py
+*.md
+*.log
+.git
+.gitignore
+.env
+.env.example
+package.json
+package-lock.json

@@ -1,0 +1,9 @@
+node_modules/
+data/
+logs/
+dist/
+*.log
+*.exe
+.env
+__pycache__/
+probe2.js

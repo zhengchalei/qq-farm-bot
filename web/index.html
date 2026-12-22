@@ -1,0 +1,1053 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#07130f">
+<title>QQ经典农场 · 自动化控制台</title>
+<style>
+  :root {
+    --bg-0: #060f0c;
+    --bg-1: #0a1813;
+    --panel: rgba(14, 31, 24, 0.82);
+    --panel-2: rgba(255, 255, 255, 0.035);
+    --panel-3: rgba(255, 255, 255, 0.06);
+    --border: rgba(148, 233, 184, 0.12);
+    --border-strong: rgba(148, 233, 184, 0.24);
+    --text: #e9f5ee;
+    --muted: #8bae9e;
+    --faint: #678878;
+    --accent: #4ade80;
+    --accent-strong: #22c55e;
+    --accent-soft: rgba(74, 222, 128, 0.12);
+    --gold: #fbbf24;
+    --blue: #60a5fa;
+    --purple: #c4b5fd;
+    --red: #f87171;
+    --orange: #fb923c;
+    --shadow: 0 16px 44px rgba(0, 0, 0, 0.34);
+    --radius: 16px;
+  }
+
+  * { box-sizing: border-box; }
+  html { color-scheme: dark; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    color: var(--text);
+    font: 14px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    background:
+      radial-gradient(1000px 520px at 8% -8%, rgba(74, 222, 128, 0.15), transparent 62%),
+      radial-gradient(900px 460px at 100% 0%, rgba(96, 165, 250, 0.10), transparent 58%),
+      radial-gradient(800px 500px at 50% 110%, rgba(251, 191, 36, 0.06), transparent 60%),
+      linear-gradient(180deg, #07130f 0%, #08130f 48%, #060d0b 100%);
+    background-attachment: fixed;
+    -webkit-font-smoothing: antialiased;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    background-size: 22px 22px;
+    mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.55), transparent 70%);
+  }
+
+  .wrap {
+    position: relative;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 22px 18px 64px;
+  }
+
+  /* ---------- top bar ---------- */
+  header.topbar {
+    position: sticky;
+    top: 12px;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    padding: 12px 16px;
+    margin-bottom: 18px;
+    background: rgba(9, 22, 17, 0.78);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+  }
+  .brand { display: flex; align-items: center; gap: 12px; min-width: 200px; }
+  .brand-mark {
+    width: 42px;
+    height: 42px;
+    border-radius: 13px;
+    display: grid;
+    place-items: center;
+    font-size: 22px;
+    background: linear-gradient(145deg, rgba(74, 222, 128, 0.28), rgba(34, 197, 94, 0.10));
+    border: 1px solid rgba(134, 239, 172, 0.32);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 8px 22px rgba(34, 197, 94, 0.16);
+  }
+  .brand h1 { margin: 0; font-size: 18px; font-weight: 650; letter-spacing: 0.01em; line-height: 1.25; }
+  .brand-sub { margin: 2px 0 0; color: var(--muted); font-size: 12px; letter-spacing: 0.02em; }
+
+  .token-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 6px 5px 12px;
+    border-radius: 12px;
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+  }
+  .token-label { color: var(--muted); font-size: 12px; white-space: nowrap; }
+
+  input, select, button { font: inherit; color: inherit; }
+  input[type=password], input[type=text], select {
+    background: rgba(5, 13, 10, 0.62);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 11px;
+    outline: none;
+    transition: border-color .18s, box-shadow .18s, background .18s;
+  }
+  input[type=password], input[type=text] { min-width: 190px; }
+  input::placeholder { color: var(--faint); }
+  input:focus, select:focus {
+    border-color: rgba(74, 222, 128, 0.55);
+    box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.12);
+    background: rgba(5, 13, 10, 0.82);
+  }
+  select { cursor: pointer; }
+  option { background: #0c1c16; color: var(--text); }
+
+  button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 14px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: transform .15s, border-color .18s, background .18s, box-shadow .18s, color .18s;
+  }
+  button:hover { border-color: var(--border-strong); background: var(--panel-3); transform: translateY(-1px); }
+  button:active { transform: translateY(0); }
+  button.primary {
+    background: linear-gradient(135deg, #22c55e, #16a34a);
+    border-color: rgba(134, 239, 172, 0.45);
+    color: #fff;
+    font-weight: 600;
+    box-shadow: 0 8px 24px rgba(34, 197, 94, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  }
+  button.primary:hover { background: linear-gradient(135deg, #34d369, #1cb655); box-shadow: 0 10px 28px rgba(34, 197, 94, 0.3); }
+  button.ghost { background: transparent; }
+  button.danger { border-color: rgba(248, 113, 113, 0.32); color: #fca5a5; background: rgba(248, 113, 113, 0.07); }
+  button.danger:hover { border-color: rgba(248, 113, 113, 0.55); background: rgba(248, 113, 113, 0.13); }
+  button.small { padding: 5px 11px; font-size: 12.5px; border-radius: 9px; }
+  button:disabled { opacity: .45; cursor: not-allowed; transform: none; }
+
+  /* ---------- errors ---------- */
+  .err {
+    display: none;
+    align-items: center;
+    gap: 9px;
+    margin: 0 0 16px;
+    padding: 11px 14px;
+    border-radius: 12px;
+    background: rgba(248, 113, 113, 0.10);
+    border: 1px solid rgba(248, 113, 113, 0.32);
+    color: #fecaca;
+    font-size: 13px;
+  }
+  .err.show { display: flex; }
+  .err::before { content: "⚠"; flex: none; }
+
+  /* ---------- summary cards ---------- */
+  .grid { display: grid; gap: 12px; }
+  .grid-4 { grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); }
+  .card {
+    position: relative;
+    overflow: hidden;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 15px 16px;
+    box-shadow: 0 8px 26px rgba(0, 0, 0, 0.16);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+  .stat { display: flex; align-items: flex-start; gap: 12px; transition: transform .18s, border-color .18s, box-shadow .18s; }
+  .stat::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(134, 239, 172, 0.42), transparent);
+    opacity: .7;
+  }
+  .stat:hover { transform: translateY(-2px); border-color: var(--border-strong); box-shadow: 0 14px 34px rgba(0, 0, 0, 0.26); }
+  .stat-icon {
+    width: 38px;
+    height: 38px;
+    flex: none;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    font-size: 18px;
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+  }
+  .stat-body { min-width: 0; }
+  .card h2 {
+    margin: 0 0 6px;
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+  .big { font-size: 16.5px; font-weight: 650; line-height: 1.35; }
+  .muted { color: var(--muted); }
+  .mono { font-family: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace; }
+  .small-text { font-size: 12.5px; }
+  .hint { color: var(--muted); font-size: 12.5px; }
+  .hidden { display: none !important; }
+
+  /* ---------- toolbar ---------- */
+  .actions {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    flex-wrap: wrap;
+    margin: 16px 0;
+    padding: 10px 12px;
+    background: rgba(11, 25, 19, 0.65);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    backdrop-filter: blur(10px);
+  }
+  .actions .hint { margin-left: auto; }
+
+  /* ---------- panels ---------- */
+  .panel {
+    display: none;
+    margin-bottom: 16px;
+    padding: 18px;
+    background: var(--panel);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    animation: panelIn .22s ease-out;
+  }
+  .panel.show { display: block; }
+  @keyframes panelIn {
+    from { opacity: 0; transform: translateY(-6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .panel-title { display: flex; align-items: center; gap: 8px; font-size: 15.5px; font-weight: 650; margin-bottom: 6px; }
+
+  .qr-flex { display: flex; gap: 20px; flex-wrap: wrap; align-items: flex-start; }
+  .qr-box {
+    width: 224px;
+    height: 224px;
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: #fff;
+    border-radius: 16px;
+    padding: 8px;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12), 0 0 42px rgba(74, 222, 128, 0.16);
+  }
+  .qr-box img { width: 100%; height: 100%; object-fit: contain; border-radius: 8px; }
+  .qr-box .placeholder { color: #4b5f55; font-size: 13px; padding: 10px; text-align: center; }
+  .qr-info { flex: 1; min-width: 250px; }
+  .qr-info ol { margin: 10px 0 0; padding-left: 20px; color: var(--muted); }
+  .qr-info ol li { margin: 4px 0; }
+  .qr-info ol li::marker { color: var(--accent); font-weight: 600; }
+
+  .manual-form { display: flex; gap: 9px; flex-wrap: wrap; align-items: center; margin-top: 12px; }
+
+  /* ---------- account cards ---------- */
+  .accounts-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 22px 2px 10px;
+  }
+  .accounts-head h2 { margin: 0; font-size: 15px; font-weight: 650; letter-spacing: 0.01em; }
+
+  .account {
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 14px;
+    padding: 16px 18px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transition: border-color .18s, box-shadow .18s;
+  }
+  .account::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 14px;
+    bottom: 14px;
+    width: 3px;
+    border-radius: 0 4px 4px 0;
+    background: linear-gradient(180deg, var(--accent), rgba(96, 165, 250, 0.55));
+    opacity: .8;
+  }
+  .account:hover { border-color: var(--border-strong); box-shadow: 0 14px 38px rgba(0, 0, 0, 0.28); }
+  .account.off { opacity: .72; }
+  .account.off::before { background: linear-gradient(180deg, #64748b, #475569); }
+
+  .acc-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .acc-avatar {
+    width: 40px;
+    height: 40px;
+    flex: none;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    font-size: 19px;
+    background: linear-gradient(145deg, rgba(74, 222, 128, 0.2), rgba(96, 165, 250, 0.08));
+    border: 1px solid var(--border);
+  }
+  .acc-ident { min-width: 0; flex: 1; }
+  .acc-title-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .acc-title { font-size: 16px; font-weight: 650; letter-spacing: 0.01em; }
+  .acc-sub { margin-top: 2px; word-break: break-all; }
+  .acc-actions { margin-left: auto; display: flex; gap: 6px; flex-wrap: wrap; }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    border: 1px solid transparent;
+  }
+  .badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: .9; }
+  .st-running { background: rgba(74, 222, 128, 0.13); color: #7ef0a5; border-color: rgba(74, 222, 128, 0.25); }
+  .st-running::before { animation: pulse 1.8s ease-in-out infinite; box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.5); }
+  .st-connecting, .st-reconnecting { background: rgba(251, 191, 36, 0.12); color: #fcd34d; border-color: rgba(251, 191, 36, 0.24); }
+  .st-waiting_code { background: rgba(196, 181, 253, 0.12); color: #d8ccff; border-color: rgba(196, 181, 253, 0.24); }
+  .st-disabled, .st-stopped { background: rgba(139, 174, 158, 0.12); color: var(--muted); border-color: rgba(139, 174, 158, 0.2); }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.45); }
+    50% { opacity: .65; box-shadow: 0 0 0 4px rgba(74, 222, 128, 0); }
+  }
+
+  .acc-body { margin-top: 12px; display: grid; gap: 10px; }
+  .kv-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .user-strip {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: rgba(5, 13, 10, 0.38);
+    border: 1px solid rgba(148, 233, 184, 0.08);
+  }
+  .auto-meta { margin-left: auto; color: var(--muted); font-size: 12.5px; }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    color: var(--muted);
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    white-space: nowrap;
+  }
+  .chip b { color: var(--text); font-weight: 650; }
+  .chip-name { color: var(--text); background: rgba(74, 222, 128, 0.10); border-color: rgba(74, 222, 128, 0.22); }
+  .chip-gold { color: #fde68a; border-color: rgba(251, 191, 36, 0.22); background: rgba(251, 191, 36, 0.07); }
+  .chip-gold b { color: #fef3c7; }
+  .chip-blue { color: #bfdbfe; border-color: rgba(96, 165, 250, 0.22); background: rgba(96, 165, 250, 0.08); }
+  .chip-blue b { color: #dbeafe; }
+  .chip-green { color: #bbf7d0; border-color: rgba(74, 222, 128, 0.22); background: rgba(74, 222, 128, 0.08); }
+  .chip-green b { color: #dcfce7; }
+  .chip-orange { color: #fed7aa; border-color: rgba(251, 146, 60, 0.24); background: rgba(251, 146, 60, 0.08); }
+  .chip-orange b { color: #ffedd5; }
+  .chip-red { color: #fecaca; border-color: rgba(248, 113, 113, 0.24); background: rgba(248, 113, 113, 0.08); }
+  .chip-red b { color: #fee2e2; }
+  .chip-gray { color: var(--muted); }
+  .chip-mature { color: #d1fae5; border-color: rgba(74, 222, 128, 0.32); background: linear-gradient(135deg, rgba(74, 222, 128, 0.16), rgba(96, 165, 250, 0.08)); }
+
+  .farm-strip { min-height: 26px; display: flex; align-items: center; }
+
+  .settings-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .field { display: inline-flex; align-items: center; gap: 7px; }
+  .field label { color: var(--muted); font-size: 12.5px; white-space: nowrap; }
+  .code-time { margin-left: auto; }
+
+  details { margin-top: 2px; }
+  summary {
+    cursor: pointer;
+    color: var(--muted);
+    font-size: 12.5px;
+    padding: 5px 2px;
+    list-style: none;
+    user-select: none;
+    transition: color .15s;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::before { content: "▸"; display: inline-block; margin-right: 6px; color: var(--faint); transition: transform .15s; }
+  details[open] > summary::before { transform: rotate(90deg); }
+  summary:hover { color: var(--text); }
+
+  .rule-box {
+    padding: 11px 13px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, rgba(74, 222, 128, 0.09), rgba(96, 165, 250, 0.05));
+    border: 1px solid rgba(74, 222, 128, 0.22);
+  }
+  .rule-title {
+    font-size: 12px;
+    font-weight: 650;
+    color: #a7f3c4;
+    letter-spacing: 0.04em;
+    margin-bottom: 6px;
+  }
+  .rule-steps { display: flex; flex-wrap: wrap; gap: 6px 14px; }
+  .rule-steps span { display: inline-flex; align-items: flex-start; gap: 6px; color: #cfe9db; font-size: 12.5px; line-height: 1.5; }
+  .rule-steps b {
+    flex: none;
+    width: 17px;
+    height: 17px;
+    margin-top: 1px;
+    display: inline-grid;
+    place-items: center;
+    border-radius: 50%;
+    background: rgba(74, 222, 128, 0.18);
+    color: #86efac;
+    font-size: 11px;
+  }
+
+  .opt-section { display: grid; gap: 11px; }
+  .opt-section-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .opt-section-title { font-size: 12.5px; font-weight: 650; color: var(--text); letter-spacing: 0.03em; }
+  .opt-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 11px; }
+  .opt-group { padding: 10px 11px; border-radius: 12px; background: rgba(5, 13, 10, 0.32); border: 1px solid rgba(148, 233, 184, 0.08); }
+  .opt-group-title { font-size: 11.5px; font-weight: 650; color: var(--muted); letter-spacing: 0.08em; margin: 0 0 7px 2px; }
+  .opt-list { display: grid; gap: 6px; }
+  .opt-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    padding: 7px 9px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.022);
+    border: 1px solid transparent;
+    cursor: pointer;
+    user-select: none;
+    transition: border-color .15s, background .15s;
+  }
+  .opt-item:hover { border-color: var(--border); background: rgba(74, 222, 128, 0.045); }
+  .opt-text { display: grid; gap: 1px; min-width: 0; }
+  .opt-text b { font-size: 12.5px; font-weight: 600; color: var(--text); }
+  .opt-text small { font-size: 11.5px; color: var(--muted); line-height: 1.45; }
+  .opt-item input[data-opt] {
+    appearance: none;
+    -webkit-appearance: none;
+    flex: none;
+    width: 34px;
+    height: 20px;
+    margin: 1px 0 0;
+    border-radius: 999px;
+    background: #22382f;
+    border: 1px solid rgba(148, 233, 184, 0.16);
+    position: relative;
+    cursor: pointer;
+    transition: background .18s, border-color .18s;
+  }
+  .opt-item input[data-opt]::after {
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #9db9ab;
+    transition: transform .18s, background .18s;
+  }
+  .opt-item input[data-opt]:checked {
+    background: linear-gradient(135deg, #22c55e, #16a34a);
+    border-color: rgba(134, 239, 172, 0.45);
+  }
+  .opt-item input[data-opt]:checked::after { transform: translateX(14px); background: #fff; }
+  .opt-item input[data-opt]:focus-visible { outline: 2px solid rgba(74, 222, 128, 0.45); outline-offset: 2px; }
+  .opt-item:has(input[data-opt]:checked) { border-color: rgba(74, 222, 128, 0.16); background: rgba(74, 222, 128, 0.045); }
+
+  .logs {
+    margin-top: 7px;
+    padding: 10px 12px;
+    max-height: 230px;
+    overflow: auto;
+    white-space: pre-wrap;
+    word-break: break-all;
+    background: #050c09;
+    border: 1px solid rgba(148, 233, 184, 0.10);
+    border-radius: 12px;
+    box-shadow: inset 0 1px 8px rgba(0, 0, 0, 0.32);
+  }
+  .logs::-webkit-scrollbar, .qr-box::-webkit-scrollbar { width: 8px; height: 8px; }
+  .logs::-webkit-scrollbar-thumb { background: rgba(148, 233, 184, 0.16); border-radius: 999px; }
+  .logs::-webkit-scrollbar-track { background: transparent; }
+  .log-line { display: block; padding: 1px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.028); line-height: 1.6; }
+  .log-line:last-child { border-bottom: none; }
+  .l-warn { color: #fcd34d; }
+  .l-error { color: #fca5a5; }
+  .l-debug { color: #6f8d7e; }
+  .l-info { color: #b7d6c6; }
+
+  .acc-error {
+    padding: 8px 11px;
+    border-radius: 10px;
+    color: #fecaca;
+    font-size: 12.5px;
+    background: rgba(248, 113, 113, 0.08);
+    border: 1px solid rgba(248, 113, 113, 0.22);
+  }
+
+  .empty {
+    text-align: center;
+    padding: 38px 18px;
+    color: var(--muted);
+    border: 1px dashed var(--border-strong);
+    border-radius: var(--radius);
+    background: rgba(14, 31, 24, 0.42);
+  }
+
+  .global-card { margin-top: 18px; }
+  .global-card h2 { margin-bottom: 8px; }
+
+  @media (max-width: 720px) {
+    .wrap { padding: 14px 12px 48px; }
+    header.topbar { position: static; padding: 12px; }
+    .token-box { width: 100%; padding-left: 10px; }
+    .token-box input { flex: 1; min-width: 0; }
+    .token-label { display: none; }
+    .actions .hint { margin-left: 0; flex-basis: 100%; }
+    .acc-actions { margin-left: 0; width: 100%; }
+    .auto-meta { margin-left: 0; flex-basis: 100%; }
+    .code-time { margin-left: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">🌱</div>
+      <div>
+        <h1>QQ经典农场</h1>
+        <p class="brand-sub">多账号自动化控制台</p>
+      </div>
+    </div>
+    <div class="token-box">
+      <span class="token-label">管理员 Token</span>
+      <input id="token" type="password" placeholder="管理员 Token" autocomplete="off">
+      <button id="btnToken" class="primary">保存</button>
+    </div>
+  </header>
+
+  <div id="err" class="err"></div>
+
+  <div class="grid grid-4">
+    <div class="card stat">
+      <div class="stat-icon">👤</div>
+      <div class="stat-body">
+        <h2>账号</h2>
+        <div class="big" id="sumAccounts">—</div>
+        <div class="muted small-text" id="sumAccountsSub">—</div>
+      </div>
+    </div>
+    <div class="card stat">
+      <div class="stat-icon">📱</div>
+      <div class="stat-body">
+        <h2>NapCat 扫码服务</h2>
+        <div class="big" id="sumNapcat">—</div>
+        <div class="muted small-text" id="sumNapcatSub">—</div>
+      </div>
+    </div>
+    <div class="card stat">
+      <div class="stat-icon">📗</div>
+      <div class="stat-body">
+        <h2>游戏配置表</h2>
+        <div class="big" id="sumConfig">—</div>
+        <div class="muted small-text" id="sumConfigSub">—</div>
+      </div>
+    </div>
+    <div class="card stat">
+      <div class="stat-icon">⏱️</div>
+      <div class="stat-body">
+        <h2>服务信息</h2>
+        <div class="big" id="sumInfo">—</div>
+        <div class="muted small-text" id="sumInfoSub">—</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button id="btnRefresh">↻ 刷新状态</button>
+    <button id="btnQrNew" class="primary">＋ 扫码添加账号</button>
+    <button id="btnManualToggle">手动添加（填写 code）</button>
+    <button id="btnReloadCfg">重载配置表</button>
+    <span id="capHint" class="hint"></span>
+  </div>
+
+  <div id="manualPanel" class="panel">
+    <div class="panel-title">🔑 手动添加账号</div>
+    <div class="hint">适合已有登录 code（例如手机抓包得到）的情况；提交后会先验证 code，再自动接入并开始挂机。</div>
+    <div class="manual-form">
+      <input id="manualLabel" type="text" placeholder="备注名称（可选）">
+      <input id="manualCode" type="text" placeholder="农场登录 code（32 位）" autocomplete="off" style="min-width:300px">
+      <button id="btnManualAdd" class="primary">验证并添加</button>
+      <span class="hint">添加后固定按「活动种子优先，否则最高等级作物」自动选种。</span>
+    </div>
+  </div>
+
+  <div id="napcatPanel" class="panel">
+    <div class="qr-flex">
+      <div class="qr-box" id="qrBox"><div class="placeholder">二维码加载中…</div></div>
+      <div class="qr-info">
+        <div class="panel-title">📷 QQ 扫码授权</div>
+        <div class="big" id="qrTitle">准备中…</div>
+        <div class="muted" id="qrStatus" style="margin-top:4px"></div>
+        <div id="qrUser" class="mono" style="margin-top:6px; color: var(--accent-2, #86efac)"></div>
+        <ol>
+          <li>打开手机 QQ，扫描左侧二维码</li>
+          <li>在手机上确认登录（NapCat 会临时登录这个 QQ）</li>
+          <li>服务端自动获取农场登录 code、添加或更新账号并开始全自动挂机，随后立刻退出 NapCat 的 QQ 登录</li>
+        </ol>
+        <div class="hint" style="margin-top:8px">提示：扫码期间该 QQ 在电脑上的登录可能被短暂顶下线，完成后 NapCat 会自动注销。首次启动 NapCat 容器需 1~3 分钟初始化，若生成二维码失败请稍后重试。</div>
+        <div style="margin-top:12px"><button id="btnQrCancel" class="danger">取消扫码</button></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="accounts-head">
+    <h2>🌿 我的农场账号</h2>
+    <span class="hint" id="accountsHint"></span>
+  </div>
+  <div id="accounts"></div>
+
+  <div class="card global-card">
+    <h2>全局运行日志</h2>
+    <div id="globalLogs" class="logs mono"></div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const params = new URLSearchParams(location.search);
+  if (params.get('token')) localStorage.setItem('farm_admin_token', params.get('token'));
+  $('token').value = localStorage.getItem('farm_admin_token') || '';
+
+  const STATE_TEXT = {
+    starting: '启动中', connecting: '连接中', running: '运行中',
+    reconnecting: '重连中', waiting_code: '等待扫码', disabled: '已停用', stopped: '已停止',
+  };
+  const OPT_GROUPS = [
+    { title: '农田', items: [
+      ['doCare', '一键务农', '自动给作物浇水、除草、除虫'],
+      ['doHarvest', '收获', '成熟作物自动收获'],
+      ['doRemove', '铲除', '枯死作物自动铲除，腾出土地'],
+      ['doPlant', '播种', '空地自动播种（按上方固定规则选种）'],
+      ['doBuy', '自动买种', '背包没种子时买最高等级可买种子；并自动用金币购买稀有商店的稀有种子'],
+      ['doFertilize', '施肥', '新种下的土地自动用普通化肥（需背包有化肥）'],
+    ] },
+    { title: '活动', items: [
+      ['doActivitySeed', '活动领种', '每天领取活动种子，并花 60 点券买一次黑布林点券礼包（12 个种子）'],
+      ['doQingmeiWine', '琼酿换万金', '黑布林自动酿造（最多 3 轮），分享后按 1.5 倍出售换金豆豆'],
+      ['doTravel', '狗狗出游', '自动领见面礼/来信/结算，补齐食物和玩具并自动出发（食物缺货用金币买 1 份）'],
+    ] },
+    { title: '牧场', items: [
+      ['doRanch', '牧场打理', '自动收产物、清洁、生产、收获、放养幼崽、补牧草（不足用金券买）、用罐头喂动物'],
+    ] },
+    { title: '任务', items: [
+      ['doTasks', '每日任务', '自动领取农场/牧场每日与成长任务、活跃宝箱，以及农场商城/牧场每日免费福利'],
+    ] },
+    { title: '好友', items: [
+      ['doFriendHelp', '好友帮忙', '巡查好友，自动帮忙浇水、除草、除虫'],
+      ['doSteal', '偷菜', '自动收获好友成熟的可偷作物'],
+      ['doMischief', '放草放虫', '给好友可放置的作物放虫/放草（遵守每日额度）'],
+    ] },
+  ];
+  const state = { status: null, taskId: '', taskMode: '', taskLabel: '', taskPollTimer: null, statusTimer: null, renderKey: '' };
+
+  function token() { return $('token').value.trim(); }
+  function esc(v) {
+    return String(v == null ? '' : v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  }
+  function fmtTime(value) {
+    if (!value) return '—';
+    const d = new Date(value);
+    if (Number.isNaN(d.getTime())) return '—';
+    return d.toLocaleTimeString('zh-CN', { hour12: false });
+  }
+  function fmtDateTime(value) {
+    if (!value) return '—';
+    const d = new Date(value);
+    if (Number.isNaN(d.getTime())) return '—';
+    return d.toLocaleString('zh-CN', { hour12: false });
+  }
+  function fmtDuration(sec) {
+    sec = Math.max(0, Math.floor(sec || 0));
+    const d = Math.floor(sec / 86400), h = Math.floor((sec % 86400) / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
+    if (d) return `${d}天${h}时`; if (h) return `${h}时${m}分`; if (m) return `${m}分${s}秒`; return `${s}秒`;
+  }
+  function showError(msg) {
+    const el = $('err');
+    if (!msg) { el.classList.remove('show'); el.textContent = ''; return; }
+    el.textContent = msg; el.classList.add('show');
+  }
+
+  async function api(path, options = {}) {
+    const headers = { 'X-Admin-Token': token() };
+    if (options.body !== undefined) headers['Content-Type'] = 'application/json';
+    const res = await fetch(path, {
+      method: options.method || 'GET', headers,
+      body: options.body === undefined ? undefined : JSON.stringify(options.body),
+    });
+    let payload = {};
+    try { payload = await res.json(); } catch (e) { /* ignore */ }
+    if (!res.ok || payload.ok === false) throw new Error(payload.error || `HTTP ${res.status}`);
+    return payload.data;
+  }
+
+  function stateBadge(st) {
+    return `<span class="badge st-${esc(st)}">${esc(STATE_TEXT[st] || st)}</span>`;
+  }
+  function chipsFromBuckets(b) {
+    const items = [
+      ['可收', b.harvestable, 'chip-gold'], ['草', b.needWeed, 'chip-green'], ['虫', b.needBug, 'chip-orange'], ['缺水', b.needWater, 'chip-blue'],
+      ['枯死', b.dead, 'chip-red'], ['空地', b.empty, 'chip-green'], ['生长中', b.growing, 'chip-green'], ['未解锁', b.locked, 'chip-gray'],
+    ];
+    return items.filter(([, arr]) => arr && arr.length).map(([name, arr, cls]) =>
+      `<span class="chip ${cls}">${name} <b>${arr.length}</b></span>`).join('');
+  }
+  function renderLogs(logs) {
+    return (logs || []).slice(-40).map((e) =>
+      `<span class="log-line l-${esc(e.level)}">[${fmtTime(e.time)}] [${esc(e.tag)}] ${esc(e.message)}</span>`).join('');
+  }
+
+  function renderStatus(s) {
+    state.status = s;
+    const accounts = s.accounts || [];
+    const enabled = accounts.filter((a) => a.enabled).length;
+    $('sumAccounts').textContent = `${enabled} / ${accounts.length} 个启用`;
+    $('sumAccountsSub').textContent = accounts.length ? `运行中 ${accounts.filter((a) => a.state === 'running').length} 个` : '还没有账号，点击「扫码添加账号」开始';
+
+    const cap = s.napcat || {};
+    $('sumNapcat').textContent = cap.configured ? '已就绪' : '未就绪';
+    $('sumNapcat').style.color = cap.configured ? 'var(--accent)' : 'var(--gold)';
+    $('sumNapcatSub').textContent = cap.configured ? '可扫码添加 / 更新账号' : (cap.reasons || []).join('；');
+    $('btnQrNew').disabled = !cap.configured;
+    $('capHint').textContent = cap.configured ? '' : `NapCat 尚未就绪：${(cap.reasons || []).join('；')}`;
+
+    const cfg = s.config || {};
+    const gc = cfg.gameConfig || {};
+    $('sumConfig').textContent = `${gc.plants || 0} 种作物 · ${gc.eventSeeds || 0} 种活动作物`;
+    $('sumConfigSub').textContent = `物品表 ${gc.items || 0} 条 · 已重载 ${gc.reloadCount || 0} 次 · 更新于 ${fmtTime(gc.lastReload)}`;
+    $('sumInfo').textContent = `已运行 ${fmtDuration(s.uptimeSec)}`;
+    $('sumInfoSub').textContent = `客户端 ${cfg.clientVersion || '—'} · TSDK ${cfg.tsdkVersion || '—'}`;
+
+    renderAccounts(accounts, s);
+    $('globalLogs').innerHTML = renderLogs(s.logs);
+  }
+
+  function accountCard(a) {
+    const off = !a.enabled || a.state === 'disabled';
+    const user = a.user;
+    const farm = a.farm;
+    const auto = a.automation || {};
+    const opts = a.options || {};
+    const allOpts = OPT_GROUPS.flatMap((g) => g.items);
+    const enabledCount = allOpts.filter(([k]) => opts[k]).length;
+    const optHtml = OPT_GROUPS.map((g) => `
+      <div class="opt-group">
+        <div class="opt-group-title">${g.title}</div>
+        <div class="opt-list">
+          ${g.items.map(([k, label, desc]) => `<label class="opt-item" title="${esc(desc)}"><input type="checkbox" data-opt="${k}" ${opts[k] ? 'checked' : ''}><span class="opt-text"><b>${label}</b><small>${desc}</small></span></label>`).join('')}
+        </div>
+      </div>`).join('');
+    let farmHtml = '<span class="muted small-text">暂无农田快照（连接后自动巡田）</span>';
+    if (farm) {
+      let next = '';
+      if (farm.nextMature) next = `<span class="chip chip-mature">⏳ 下一块成熟：#${farm.nextMature.landId} ${esc(farm.nextMature.name)} · 约 ${fmtDuration(farm.nextMature.inSec)} 后</span>`;
+      farmHtml = `<div class="kv-row">${chipsFromBuckets(farm.buckets || {})}${next}</div>`;
+    }
+    const title = esc(a.label || a.name || a.id);
+    const sub = [a.label && a.name ? a.name : '', a.uin ? `QQ ${esc(a.uin)}` : '', `ID ${esc(a.id)}`].filter(Boolean).join(' · ');
+    const logs = renderLogs(a.logs || []);
+    return `
+    <div class="account ${off ? 'off' : ''}" data-account="${esc(a.id)}">
+      <div class="acc-head">
+        <div class="acc-avatar">${off ? '🍂' : '🌿'}</div>
+        <div class="acc-ident">
+          <div class="acc-title-row">
+            <span class="acc-title">${title}</span>
+            ${stateBadge(a.state)}
+            ${a.enabled ? '' : '<span class="badge st-disabled">已停用</span>'}
+          </div>
+          <div class="muted small-text acc-sub">${sub}</div>
+        </div>
+        <span class="acc-actions">
+          <button class="small" data-action="qr" ${a.enabled ? '' : 'disabled'}>扫码更新</button>
+          <button class="small" data-action="toggle">${a.enabled ? '停用' : '启用'}</button>
+          <button class="small danger" data-action="delete">删除</button>
+        </span>
+      </div>
+      <div class="acc-body">
+        <div class="user-strip">
+          ${user ? `<span class="chip chip-name"><b>${esc(user.name)}</b> Lv${user.level}</span>
+            <span class="chip chip-gold">金币 <b>${Number(user.gold).toLocaleString()}</b></span>
+            <span class="chip chip-blue">经验 <b>${Number(user.exp).toLocaleString()}</b></span>
+            <span class="chip">GID ${user.gid}</span>` : '<span class="muted small-text">尚未连接账号</span>'}
+          <span class="auto-meta">自动循环：${auto.running ? '运行中' : '未运行'} · 已巡田 ${auto.patrolCount || 0} 轮 · 上次 ${fmtTime(a.lastPatrolAt)}</span>
+        </div>
+        <div class="farm-strip">${farmHtml}</div>
+        ${a.lastError ? `<div class="acc-error">⚠ ${esc(a.lastError)}</div>` : ''}
+        <div class="rule-box">
+          <div class="rule-title">固定选种规则</div>
+          <div class="rule-steps">
+            <span><b>1</b> 背包有活动种子 → 优先种活动种子</span>
+            <span><b>2</b> 否则 → 种可种的最高等级作物</span>
+            <span><b>3</b> 背包没种子且开启「自动买种」→ 自动买最高等级可买种子；关闭买种或金币不足 → 不播种</span>
+          </div>
+        </div>
+        <div class="opt-section">
+          <div class="opt-section-head">
+            <span class="opt-section-title">自动化开关（已开启 ${enabledCount}/${allOpts.length}）</span>
+            <span class="kv-row">
+              <button class="small primary" data-action="save">保存设置</button>
+              <span class="muted small-text code-time">code 更新于 ${fmtDateTime(a.codeUpdatedAt)}</span>
+            </span>
+          </div>
+          <div class="opt-grid">${optHtml}</div>
+        </div>
+        <details>
+          <summary>查看该账号日志（${(a.logs || []).length} 条）</summary>
+          <div class="logs mono">${logs || '<span class="muted">暂无日志</span>'}</div>
+        </details>
+      </div>
+    </div>`;
+  }
+
+  function renderAccounts(accounts, s) {
+    const box = $('accounts');
+    $('accountsHint').textContent = accounts.length ? `共 ${accounts.length} 个账号，每 3 秒自动刷新` : '';
+    if (!accounts.length) {
+      const ready = s.napcat && s.napcat.configured;
+      box.innerHTML = `<div class="empty">还没有账号。${ready ? '点击上方「＋ 扫码添加账号」，用手机 QQ 扫码后即可全自动挂机。' : '请先确认 NapCat 容器已启动并在服务器配置好共享 Token。'}</div>`;
+      return;
+    }
+    // Preserve open <details> by keying re-render on the rendered HTML signature.
+    const openDetails = [...box.querySelectorAll('details')].map((d) => d.open);
+    const html = accounts.map(accountCard).join('');
+    if (box.dataset.html !== html) {
+      box.innerHTML = html;
+      box.dataset.html = html;
+      box.querySelectorAll('details').forEach((d, i) => { d.open = !!openDetails[i]; });
+    }
+  }
+
+  async function refreshStatus() {
+    clearTimeout(state.statusTimer);
+    if (!token()) {
+      showError('请输入管理员 Token（服务器 .env 里的 ADMIN_TOKEN）');
+      state.statusTimer = setTimeout(refreshStatus, 5000);
+      return;
+    }
+    try {
+      const s = await api('/api/status');
+      showError('');
+      renderStatus(s);
+    } catch (e) {
+      showError(e.message);
+    }
+    state.statusTimer = setTimeout(refreshStatus, 3000);
+  }
+
+  // ---------- NapCat QR flow ----------
+  function setQrPanelVisible(visible) { $('napcatPanel').classList.toggle('show', visible); }
+  function renderTask(t) {
+    if (t.qrImage) $('qrBox').innerHTML = `<img alt="QQ 登录二维码" src="${esc(t.qrImage)}">`;
+    const modeText = state.taskMode === 'refresh' ? `扫码更新 code · ${esc(state.taskLabel)}` : '扫码添加新账号';
+    $('qrTitle').textContent = modeText;
+    let status = '', sub = '';
+    if (t.status === 'waiting_scan') { status = '等待手机 QQ 扫码'; sub = `二维码有效期至 ${fmtTime(t.expiresAt)}`; }
+    else if (t.status === 'scanned') { status = '已扫码，请在手机上确认登录'; sub = '确认后会自动获取农场登录 code'; }
+    else if (t.status === 'confirmed') { status = '扫码成功，正在获取登录 code…'; sub = t.message || '请稍候'; }
+    else if (t.status === 'done') { status = '✅ 登录成功，自动循环已启动'; sub = t.user ? `${t.user.nickname || ''} ${t.user.uin ? 'QQ ' + t.user.uin : ''}` : ''; }
+    else if (t.status === 'failed') { status = '❌ 登录失败'; sub = t.error || ''; }
+    else if (t.status === 'expired') { status = '⌛ 二维码已过期'; sub = '请重新点击扫码按钮获取新二维码'; }
+    else if (t.status === 'cancelled') { status = '已取消'; sub = ''; }
+    else { status = t.status || '处理中'; sub = t.error || ''; }
+    $('qrStatus').textContent = status;
+    $('qrUser').textContent = sub;
+    if (t.status === 'done') $('qrBox').innerHTML = '<div class="placeholder" style="color:#1a7f37;font-size:48px">✓</div>';
+  }
+
+  async function pollTask() {
+    clearTimeout(state.taskPollTimer);
+    if (!state.taskId) return;
+    const id = state.taskId;
+    try {
+      const t = await api(`/api/napcat/login/${id}`);
+      if (state.taskId !== id) return;
+      renderTask(t);
+      if (['done', 'failed', 'expired', 'cancelled'].includes(t.status)) {
+        state.taskId = '';
+        refreshStatus();
+        return;
+      }
+    } catch (e) {
+      $('qrUser').textContent = e.message;
+    }
+    state.taskPollTimer = setTimeout(pollTask, 2000);
+  }
+
+  async function startNapcat(accountId, label) {
+    showError('');
+    if (!token()) { showError('请先填写管理员 Token'); return; }
+    state.taskMode = accountId ? 'refresh' : 'new';
+    state.taskLabel = label || '';
+    setQrPanelVisible(true);
+    $('qrBox').innerHTML = '<div class="placeholder">二维码生成中…</div>';
+    $('qrTitle').textContent = accountId ? `扫码更新 code · ${label}` : '扫码添加新账号';
+    $('qrStatus').textContent = '正在向 NapCat 请求二维码…';
+    $('qrUser').textContent = '';
+    try {
+      const t = await api('/api/napcat/login', { method: 'POST', body: { accountId: accountId || '', refresh: true } });
+      state.taskId = t.taskId;
+      renderTask(t);
+      pollTask();
+    } catch (e) {
+      $('qrBox').innerHTML = '<div class="placeholder">二维码生成失败</div>';
+      $('qrStatus').textContent = e.message;
+      showError(e.message);
+    }
+  }
+
+  async function cancelTask() {
+    if (!state.taskId) { setQrPanelVisible(false); return; }
+    const id = state.taskId;
+    state.taskId = '';
+    clearTimeout(state.taskPollTimer);
+    try { await api(`/api/napcat/login/${id}/cancel`, { method: 'POST', body: {} }); } catch (e) { /* ignore */ }
+    setQrPanelVisible(false);
+    refreshStatus();
+  }
+
+  // ---------- account actions ----------
+  async function onAccountsClick(event) {
+    const btn = event.target.closest('button[data-action]');
+    if (!btn) return;
+    const card = btn.closest('[data-account]');
+    if (!card) return;
+    const id = card.dataset.account;
+    const action = btn.dataset.action;
+    const acct = (state.status?.accounts || []).find((a) => a.id === id);
+    const label = (acct && (acct.label || acct.name)) || id;
+    try {
+      showError('');
+      if (action === 'qr') {
+        await startNapcat(id, label);
+      } else if (action === 'toggle') {
+        btn.disabled = true;
+        await api(`/api/accounts/${encodeURIComponent(id)}`, { method: 'PATCH', body: { enabled: !(acct && acct.enabled) } });
+        await refreshStatus();
+      } else if (action === 'delete') {
+        if (!confirm(`确定删除账号「${label}」吗？该账号的登录 code 与快照会被移除。`)) return;
+        btn.disabled = true;
+        await api(`/api/accounts/${encodeURIComponent(id)}`, { method: 'DELETE' });
+        await refreshStatus();
+      } else if (action === 'save') {
+        const options = {};
+        card.querySelectorAll('input[data-opt]').forEach((el) => { options[el.dataset.opt] = el.checked; });
+        btn.disabled = true;
+        await api(`/api/accounts/${encodeURIComponent(id)}`, { method: 'PATCH', body: { options } });
+        btn.textContent = '已保存';
+        setTimeout(() => { btn.textContent = '保存设置'; }, 1200);
+        await refreshStatus();
+      }
+    } catch (e) {
+      showError(e.message);
+      btn.disabled = false;
+    }
+  }
+
+  async function submitManualAdd() {
+    const code = $('manualCode').value.trim();
+    const label = $('manualLabel').value.trim();
+    if (!code) { showError('请填写登录 code'); return; }
+    $('btnManualAdd').disabled = true;
+    $('btnManualAdd').textContent = '验证并连接中…';
+    showError('');
+    try {
+      await api('/api/accounts', { method: 'POST', body: { code, label } });
+      $('manualCode').value = '';
+      $('manualLabel').value = '';
+      $('manualPanel').classList.remove('show');
+      await refreshStatus();
+    } catch (e) {
+      showError(e.message);
+    } finally {
+      $('btnManualAdd').disabled = false;
+      $('btnManualAdd').textContent = '验证并添加';
+    }
+  }
+
+  async function reloadConfig() {
+    $('btnReloadCfg').disabled = true;
+    try {
+      await api('/api/admin/reload-config', { method: 'POST', body: {} });
+      await refreshStatus();
+    } catch (e) { showError(e.message); }
+    finally { $('btnReloadCfg').disabled = false; }
+  }
+
+  $('btnToken').addEventListener('click', () => { localStorage.setItem('farm_admin_token', token()); refreshStatus(); });
+  $('token').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('btnToken').click(); });
+  $('btnRefresh').addEventListener('click', refreshStatus);
+  $('btnQrNew').addEventListener('click', () => startNapcat('', ''));
+  $('btnQrCancel').addEventListener('click', cancelTask);
+  $('btnManualToggle').addEventListener('click', () => $('manualPanel').classList.toggle('show'));
+  $('btnManualAdd').addEventListener('click', submitManualAdd);
+  $('btnReloadCfg').addEventListener('click', reloadConfig);
+  $('accounts').addEventListener('click', onAccountsClick);
+
+  refreshStatus();
+})();
+</script>
+</body>
+</html>

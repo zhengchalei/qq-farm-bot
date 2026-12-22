@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QQ经典农场 · 服务端控制台</title>
+  <style>
+    :root {
+      --bg: #0f1419; --panel: #171e26; --panel2: #1e2732; --border: #2b3745;
+      --text: #e6edf3; --muted: #8b9bb0; --green: #3fb950; --red: #f85149;
+      --yellow: #d29922; --blue: #58a6ff; --purple: #bc8cff;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text);
+      font: 14px/1.55 -apple-system, "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif; }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 18px 14px 40px; }
+    header { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+    h1 { font-size: 19px; margin: 0; font-weight: 600; }
+    .token-box { display: flex; gap: 6px; align-items: center; }
+    input, button { font: inherit; color: inherit; }
+    input[type=password], input[type=text] {
+      background: var(--panel2); border: 1px solid var(--border); border-radius: 8px;
+      padding: 7px 10px; min-width: 210px; outline: none;
+    }
+    input:focus { border-color: var(--blue); }
+    button {
+      background: var(--panel2); border: 1px solid var(--border); border-radius: 8px;
+      padding: 7px 13px; cursor: pointer; transition: .15s;
+    }
+    button:hover { border-color: var(--blue); }
+    button.primary { background: #1f6feb; border-color: #1f6feb; color: #fff; }
+    button.primary:hover { background: #388bfd; }
+    button.danger { border-color: #6e2b2b; color: #ff9b95; }
+    button:disabled { opacity: .45; cursor: not-allowed; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; }
+    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; }
+    .card h2 { font-size: 12px; color: var(--muted); font-weight: 500; margin: 0 0 7px; letter-spacing: .04em; }
+    .big { font-size: 18px; font-weight: 600; }
+    .muted { color: var(--muted); }
+    .mono { font-family: ui-monospace, Consolas, monospace; font-size: 12.5px; }
+    .badge { display: inline-block; padding: 1px 9px; border-radius: 999px; font-size: 12.5px; font-weight: 600; }
+    .st-running { background: rgba(63,185,80,.16); color: var(--green); }
+    .st-connecting, .st-reconnecting { background: rgba(210,153,34,.16); color: var(--yellow); }
+    .st-waiting_code { background: rgba(188,140,255,.16); color: var(--purple); }
+    .st-starting, .st-stopped { background: rgba(139,155,176,.16); color: var(--muted); }
+    .err { margin-top: 10px; background: rgba(248,81,73,.1); border: 1px solid rgba(248,81,73,.35);
+      color: #ffb3ae; border-radius: 10px; padding: 9px 12px; display: none; }
+    .err.show { display: block; }
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0; align-items: center; }
+    .napcat { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-bottom: 14px; display: none; }
+    .napcat.show { display: block; }
+    .napcat-inner { display: flex; gap: 16px; flex-wrap: wrap; align-items: flex-start; }
+    .qr-box { width: 220px; height: 220px; background: #fff; border-radius: 10px; display: flex; align-items: center; justify-content: center; overflow: hidden; flex: none; }
+    .qr-box img { width: 100%; height: 100%; object-fit: contain; }
+    .qr-box .placeholder { color: #555; font-size: 13px; padding: 10px; text-align: center; }
+    .napcat-info { flex: 1; min-width: 240px; }
+    .napcat-info ol { margin: 8px 0 0; padding-left: 20px; color: var(--muted); }
+    .kv { display: flex; justify-content: space-between; gap: 10px; padding: 3px 0; border-bottom: 1px dashed rgba(255,255,255,.06); }
+    .kv:last-child { border-bottom: 0; }
+    .logs { background: #0b1015; border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px;
+      height: 250px; overflow: auto; white-space: pre-wrap; word-break: break-all; }
+    .l-warn { color: #e3b341; } .l-error { color: #ff7b72; } .l-debug { color: #6e7f93; }
+    .manual { margin-top: 10px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .hint { color: var(--muted); font-size: 12.5px; }
+    a { color: var(--blue); }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>🌱 QQ经典农场 · 服务端控制台</h1>
+    <div class="token-box">
+      <input id="token" type="password" placeholder="Admin Token" autocomplete="off">
+      <button id="btnToken">保存 Token</button>
+    </div>
+  </header>
+
+  <div id="err" class="err"></div>
+
+  <div class="grid">
+    <div class="card">
+      <h2>连接状态</h2>
+      <div><span id="stateBadge" class="badge st-starting">加载中…</span></div>
+      <div class="muted" style="margin-top:6px" id="stateExtra">—</div>
+    </div>
+    <div class="card">
+      <h2>账号</h2>
+      <div class="big" id="userName">—</div>
+      <div class="muted mono" id="userMeta">—</div>
+    </div>
+    <div class="card">
+      <h2>农田摘要</h2>
+      <div id="farmSummary" class="big" style="font-size:15px">—</div>
+      <div class="muted" id="farmNext" style="margin-top:4px">—</div>
+    </div>
+    <div class="card">
+      <h2>自动循环</h2>
+      <div id="autoState" class="big" style="font-size:15px">—</div>
+      <div class="muted" id="autoMeta">—</div>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button id="btnRefresh">刷新状态</button>
+    <button id="btnQr" class="primary">QQ 扫码登录</button>
+    <button id="btnCancel" class="danger" style="display:none">取消扫码</button>
+    <span id="capHint" class="hint"></span>
+  </div>
+
+  <div id="napcatPanel" class="napcat">
+    <div class="napcat-inner">
+      <div class="qr-box" id="qrBox"><div class="placeholder">二维码加载中…</div></div>
+      <div class="napcat-info">
+        <div class="big" id="qrStatus">准备中…</div>
+        <div class="muted" id="qrSub" style="margin-top:4px"></div>
+        <div id="qrUser" class="mono" style="margin-top:6px"></div>
+        <ol>
+          <li>打开手机 QQ，扫描左侧二维码</li>
+          <li>在手机上确认登录（NapCat 会临时登录你的 QQ）</li>
+          <li>服务端自动获取农场登录 code 并连接，随后立刻退出 NapCat 的 QQ 登录</li>
+        </ol>
+        <div class="hint" style="margin-top:6px">提示：扫码期间你的电脑 QQ 可能被短暂顶下线，完成后 NapCat 会自动注销。</div>
+        <div class="hint" style="margin-top:4px">首次部署时 NapCat 容器需要 1~3 分钟初始化；若生成二维码失败或超时，请稍等片刻再点一次。</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>运行日志</h2>
+    <div id="logs" class="logs mono"></div>
+    <div class="manual">
+      <input id="manualCode" type="text" placeholder="手动提交登录 code（可选，抓包获得）" autocomplete="off">
+      <button id="btnManual">提交 code</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const params = new URLSearchParams(location.search);
+  if (params.get('token')) localStorage.setItem('farm_admin_token', params.get('token'));
+  $('token').value = localStorage.getItem('farm_admin_token') || '';
+
+  const STATE_TEXT = {
+    starting: '启动中', connecting: '连接中', running: '运行中',
+    reconnecting: '重连中', waiting_code: '等待扫码登录', stopped: '已停止',
+  };
+  let activeTaskId = '';
+  let taskPollTimer = null;
+  let statusTimer = null;
+
+  function token() { return $('token').value.trim(); }
+
+  async function api(path, options = {}) {
+    const headers = { 'X-Admin-Token': token() };
+    if (options.body !== undefined) headers['Content-Type'] = 'application/json';
+    const res = await fetch(path, {
+      method: options.method || 'GET', headers,
+      body: options.body === undefined ? undefined : JSON.stringify(options.body),
+    });
+    let payload = {};
+    try { payload = await res.json(); } catch (e) { /* ignore */ }
+    if (!res.ok || payload.ok === false) throw new Error(payload.error || `HTTP ${res.status}`);
+    return payload.data;
+  }
+
+  function showError(message) {
+    const el = $('err');
+    if (!message) { el.classList.remove('show'); el.textContent = ''; return; }
+    el.textContent = message;
+    el.classList.add('show');
+  }
+
+  function fmtTime(ms) {
+    if (!ms) return '—';
+    return new Date(ms).toLocaleTimeString('zh-CN', { hour12: false });
+  }
+  function fmtDuration(sec) {
+    sec = Math.max(0, Math.floor(sec || 0));
+    const d = Math.floor(sec / 86400), h = Math.floor((sec % 86400) / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
+    if (d) return `${d}天${h}时`;
+    if (h) return `${h}时${m}分`;
+    if (m) return `${m}分${s}秒`;
+    return `${s}秒`;
+  }
+  function esc(text) {
+    return String(text == null ? '' : text).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  }
+
+  function renderStatus(s) {
+    const state = s.state || 'starting';
+    const badge = $('stateBadge');
+    badge.className = `badge st-${state}`;
+    badge.textContent = STATE_TEXT[state] || state;
+    const extra = [];
+    extra.push(`已运行 ${fmtDuration(s.uptimeSec)}`);
+    if (state === 'reconnecting') extra.push(`第 ${s.reconnectAttempt} 次重连`);
+    $('stateExtra').textContent = extra.join(' · ');
+
+    if (s.user) {
+      $('userName').textContent = `${s.user.name}  Lv${s.user.level}`;
+      $('userMeta').textContent = `GID ${s.user.gid} · 金币 ${Number(s.user.gold).toLocaleString()} · 经验 ${Number(s.user.exp).toLocaleString()}`;
+    } else {
+      $('userName').textContent = '未连接';
+      $('userMeta').textContent = '—';
+    }
+
+    if (s.farm) {
+      $('farmSummary').textContent = s.farm.summary;
+      $('farmNext').textContent = s.farm.nextMature
+        ? `下一块成熟：#${s.farm.nextMature.landId} ${s.farm.nextMature.name} · 约 ${fmtDuration(s.farm.nextMature.inSec)} 后`
+        : `快照时间 ${fmtTime(Date.parse(s.farm.savedAt))}`;
+    } else {
+      $('farmSummary').textContent = '暂无数据';
+      $('farmNext').textContent = '—';
+    }
+
+    $('autoState').textContent = s.automation && s.automation.running ? '运行中' : '未运行';
+    $('autoMeta').textContent = `已巡田 ${s.automation ? s.automation.patrolCount : 0} 轮 · 上次 ${fmtTime(s.lastPatrolAt)}`;
+
+    if (s.lastError && state !== 'running') showError(s.lastError);
+    else if (s.lastError && state === 'running') showError('');
+    else if (!token()) showError('请输入 Admin Token（可在服务器 .env 的 ADMIN_TOKEN 中查看）');
+
+    const cap = s.napcat || {};
+    $('capHint').textContent = cap.configured ? '' : `NapCat 未就绪：${(cap.reasons || []).join('；')}`;
+    $('btnQr').disabled = !cap.configured;
+
+    const logsEl = $('logs');
+    const atBottom = logsEl.scrollHeight - logsEl.scrollTop - logsEl.clientHeight < 40;
+    logsEl.innerHTML = (s.logs || []).map((e) =>
+      `<span class="l-${esc(e.level)}">[${fmtTime(e.time)}] [${esc(e.tag)}] ${esc(e.message)}</span>`).join('\n');
+    if (atBottom) logsEl.scrollTop = logsEl.scrollHeight;
+  }
+
+  async function refreshStatus() {
+    clearTimeout(statusTimer);
+    if (!token()) { showError('请输入 Admin Token（可在服务器 .env 的 ADMIN_TOKEN 中查看）'); statusTimer = setTimeout(refreshStatus, 5000); return; }
+    try {
+      const s = await api('/api/status');
+      renderStatus(s);
+    } catch (e) {
+      showError(e.message);
+    }
+    statusTimer = setTimeout(refreshStatus, 3000);
+  }
+
+  function setTaskButtons(active) {
+    $('btnQr').disabled = active;
+    $('btnCancel').style.display = active ? '' : 'none';
+  }
+
+  function renderTask(t) {
+    const box = $('qrBox');
+    if (t.qrImage) box.innerHTML = `<img alt="QQ 登录二维码" src="${esc(t.qrImage)}">`;
+    let title = '', sub = '';
+    if (t.status === 'waiting_scan') { title = '等待手机 QQ 扫码'; sub = `二维码有效期至 ${fmtTime(t.expiresAt)}`; }
+    else if (t.status === 'scanned') { title = '已扫码，请在手机上确认登录'; sub = '确认后会自动获取农场登录 code'; }
+    else if (t.status === 'confirmed') { title = '扫码成功，正在获取登录 code…'; sub = t.message || '请稍候'; }
+    else if (t.status === 'done') { title = '✅ 登录成功，自动循环已启动'; sub = t.user ? `${t.user.name} Lv${t.user.level}` : ''; }
+    else if (t.status === 'failed') { title = '❌ 登录失败'; sub = t.error || ''; }
+    else if (t.status === 'expired') { title = '⌛ 二维码已过期'; sub = '请点击「QQ 扫码登录」重新获取'; }
+    else if (t.status === 'cancelled') { title = '已取消'; sub = ''; }
+    else { title = t.status || '处理中'; sub = t.error || ''; }
+    $('qrStatus').textContent = title;
+    $('qrSub').textContent = sub;
+    $('qrUser').textContent = t.user ? `QQ ${t.user.uin}  ${t.user.nickname || ''}` : '';
+  }
+
+  async function pollTask() {
+    clearTimeout(taskPollTimer);
+    if (!activeTaskId) return;
+    const id = activeTaskId;
+    try {
+      const t = await api(`/api/napcat/login/${id}`);
+      if (activeTaskId !== id) return;
+      renderTask(t);
+      if (['done', 'failed', 'expired', 'cancelled'].includes(t.status)) {
+        activeTaskId = '';
+        setTaskButtons(false);
+        if (t.status === 'done') $('qrBox').innerHTML = `<div class="placeholder" style="color:#1a7f37;font-size:40px">✓</div>`;
+        refreshStatus();
+        return;
+      }
+    } catch (e) {
+      $('qrSub').textContent = e.message;
+    }
+    taskPollTimer = setTimeout(pollTask, 2000);
+  }
+
+  async function startNapcat() {
+    showError('');
+    if (!token()) { showError('请先填写 Admin Token'); return; }
+    $('btnQr').disabled = true;
+    $('napcatPanel').classList.add('show');
+    $('qrBox').innerHTML = '<div class="placeholder">二维码生成中…</div>';
+    $('qrStatus').textContent = '正在生成二维码…';
+    $('qrSub').textContent = '';
+    try {
+      const t = await api('/api/napcat/login', { method: 'POST', body: { refresh: true } });
+      activeTaskId = t.taskId;
+      renderTask(t);
+      setTaskButtons(true);
+      pollTask();
+    } catch (e) {
+      $('qrStatus').textContent = '生成二维码失败';
+      $('qrSub').textContent = e.message;
+      setTaskButtons(false);
+      showError(e.message);
+    }
+  }
+
+  async function cancelNapcat() {
+    if (!activeTaskId) return;
+    const id = activeTaskId;
+    activeTaskId = '';
+    clearTimeout(taskPollTimer);
+    try { await api(`/api/napcat/login/${id}/cancel`, { method: 'POST', body: {} }); } catch (e) { /* ignore */ }
+    setTaskButtons(false);
+    $('qrStatus').textContent = '已取消';
+    $('qrSub').textContent = '';
+    refreshStatus();
+  }
+
+  async function submitManualCode() {
+    const code = $('manualCode').value.trim();
+    if (!code) return;
+    $('btnManual').disabled = true;
+    showError('');
+    try {
+      await api('/api/code', { method: 'POST', body: { code } });
+      $('manualCode').value = '';
+      refreshStatus();
+    } catch (e) {
+      showError(e.message);
+    } finally {
+      $('btnManual').disabled = false;
+    }
+  }
+
+  $('btnToken').addEventListener('click', () => {
+    localStorage.setItem('farm_admin_token', token());
+    refreshStatus();
+  });
+  $('token').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('btnToken').click(); });
+  $('btnRefresh').addEventListener('click', refreshStatus);
+  $('btnQr').addEventListener('click', startNapcat);
+  $('btnCancel').addEventListener('click', cancelNapcat);
+  $('btnManual').addEventListener('click', submitManualCode);
+
+  refreshStatus();
+})();
+</script>
+</body>
+</html>
