@@ -1,0 +1,58 @@
+# AGENTS.md
+
+本文件记录维护 QQ经典农场 Go 版服务端（farmd / qq-farm-bot）时必须注意的坑，尤其是 2026-12 这次排查中踩到的问题。
+
+## 客户端版本与 TSDK 必须成套更新
+
+- 游戏客户端升级后，服务端如果仍用旧 `clientVersion` 登录，**服务端会按旧客户端下发数据**：
+  - 典型症状：`特惠商城` 只返回旧的 7 个商品，`黑布林点券礼包`、`黑布林钻石礼包` 等新商品完全不出现，看起来像商城筛选逻辑写错。
+  - 实际原因：线上客户端已是 `1.18.2.24_20261218`，而 Go 服务端还在用 `1.18.0.6_20261201`，同时 `assets/tsdk.wasm` 也是旧版。
+- 更新客户端版本时必须同步以下位置，缺一不可：
+  1. `internal/gateway/config.go` 的 `DefaultClientVersion`（当前参考值：`1.18.2.24_20261218`）
+  2. `cmd/farmd/main.go` 的 `defaultTSDKVersion` 与 `defaultTSDKSHA256`
+  3. `assets/tsdk.wasm`（必须与版本号成对；当前 QQ 版：`v3.9.0.1797539261`，sha256 `788149d355a1e16252cc38e6f1cbad2af1a8b2ea56aa43288348d2138e66a60a`，160821 字节）
+  4. `internal/tsdk/tsdk_test.go` 的测试版本号/摘要
+- TSDK 版本号字符串与 wasm 二进制必须配对：版本号会写入 wasm 再上报，只改其一会导致 ACE 初始化失败。
+- 新版 QQ TSDK wasm 在生成 `getEncryptedInitInfo` 之前要求修补 QQ 宿主特征块（`internal/tsdk/tsdk.go` 的 `normalizeQQHostFeatureStateLocked`，当前偏移 `17288` / `17352`，长度 64，仅允许索引 1 差 1）。升级 wasm 后如果报 `TSDK QQ host feature layout mismatch` 或 ACE 初始化异常，先检查这组偏移是否随新 wasm 变化。
+- QQ 宿主设备文本使用官方值 `windows;windows;windows 10.0;0;`，`hostFlag` 返回 QQ 的 `0`；不要随意改回旧值。
+- 以后游戏再更新客户端，优先从最新参考实现同步 `DEFAULT_CLIENT_VERSION`、`TSDK_VERSION`、`TSDK_SHA256` 和 `tsdk.wasm`；更新后必须跑 `go test ./internal/tsdk ./...` 并重新构建镜像（wasm 是打进镜像的，不是只替换宿主机文件就生效）。
+
+## 商城排查注意事项
+
+- 先确认**请求的槽位/场景**是否正确，不要一上来改筛选逻辑：
+  - 农场普通商城：slot 1，`global_scene_id=1`
+  - SVIP 商城：slot 4
+  - **特惠商城：slot 5**（黑布林点券/钻石礼包、金豆豆藏品礼包等都在这里）
+  - 牧场每日福利：slot 6，`global_scene_id=2`
+  - 农场场景下 slot 6+ 多返回 `1031002 商品不可购买`，属于无效槽位，不要误判为接口故障
+- 免费福利日志里出现 `每日福利 限1/1` 表示**今天已经领取过**，不是没匹配到；`看广告礼包` 的 `ad_only=true`，故意不自动领。看到“今日暂无可领取的免费福利”时先看限购计数。
+- 黑布林礼包规则：
+  - 【黑布林点券礼包】`goods_id=10007`，60 点券（币种 1002）→ 黑布林种子 20017 ×12，每日限购 1
+  - 【黑布林钻石礼包】`goods_id=10008`，60 钻石（币种 1004）→ 黑布林种子 ×12，永久限购 6
+  - 自动购买只买**点券版**，绝不自动花钻石；每天最多一次；`limit 1/1` 或 `is_available=false` 都不下单
+- 如果商城商品和预期不符，优先对照线上 `/api/status` 返回的 `user.clientVersion` 是否已是最新，再用只读诊断接口核对服务端真实返回：
+  - `POST /api/accounts/{id}/probe-mall`（可传 `slots`、`scene`）
+  - `POST /api/accounts/{id}/probe-commerce`
+  - `POST /api/accounts/{id}/probe-activity`
+  - 这些接口只读、需要管理员 Token；排查时注意别高频刷接口。
+
+## 活动「琼酿换万金」注意事项
+
+- 活动组 `2026121700`；日种子节点 `2026121701`（领取 cmd=4，`field103.grant_id=5`，奖励 20017 种子 ×24；查询 cmd=7 在日种子节点不可用，会返回 `1034004 活动参数错误`）。
+- 酿造节点 `2026121702`：查询 cmd=7、开始 cmd=14（`field112.ingredients{uid,count}`）、继续 cmd=15、出售 cmd=16（`settlement_mode=2` 分享 1.5 倍）。
+- 活动列表会返回大量历史窗口，必须选当前时间窗内且标题/payload 命中的组，不要拿第一条 window 就执行。
+
+## 登录 code、重登与部署注意事项
+
+- 登录 code 有效期约 2 分钟；bot 重启/重建后旧 code 通常已过期，账号会进入 `waiting_code`，需要用户**彻底关闭并重新打开 QQ经典农场小程序**（不是最小化/切后台）才会生成新 code。
+- 只关聊天窗口或把小程序切后台，内存里还是旧 code，`scripts/mem-scan-code.py` 会一直扫不到“新候选”。
+- 扫描 code 时要把历史 `data/session-candidates.json` 和最近用过的 code 加入 `--exclude`，否则容易把旧 code 当新 code 提交，触发 HTTP 400。
+- 同一个 code 不要并发使用（会互踢或 HTTP 400/握手失败）；提交后等 10~15 秒再查状态。
+- 重启容器如果发生在原 code 仍有效的 2 分钟窗口内，可能直接恢复；超过时间窗则必须重新扫码。
+- SSH 密码认证可能失效/变更；线上管理 API 走公网 HTTPS 时可直接用管理员 Token 更新 code：
+  - `POST https://farm.xiaoshitou.lol/api/accounts/<account_id>/code`，Header `X-Admin-Token`，Body `{"code":"..."}`
+  - `GET https://farm.xiaoshitou.lol/api/status` 查询状态
+- 部署时只重建 `farm-bot`，**不要重启或重建 napcat**：
+  - `cd /opt/qq-farm && docker compose build farm-bot && docker compose up -d --no-deps farm-bot`
+- 长 SSH 命令可能因远端输出阻塞在 paramiko 读超时；构建/重启后单独查一次容器状态和日志，确认真的起来了，不要只看命令返回。
+- 更新 `assets/tsdk.wasm`、`gameConfig/*.json` 或 Go 代码后都要重新 build 镜像；部署后检查日志里的 `ACE 初始化成功` 版本号是否为新版。
