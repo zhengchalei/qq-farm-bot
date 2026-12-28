@@ -6,6 +6,7 @@
   "main": "src/index.js",
   "scripts": {
     "capture": "node src/index.js capture",
+    "get-code": "python scripts/get-code.py",
     "observe": "node src/index.js observe",
     "run": "node src/index.js run",
     "test:offline": "node scripts/test-offline.js",

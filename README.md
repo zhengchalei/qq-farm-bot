@@ -89,7 +89,7 @@ deploy/
 Dockerfile                 Go 多阶段构建 → alpine 运行镜像
 docker-compose.yml         farm-bot（仅监听 127.0.0.1:18080）+ napcat（仅内网 6099）
 docs/screenshots/          控制台截图（演示数据）
-src/ scripts/ package.json JS 版本地 Windows 工具（capture / observe / run / 旧版 server）
+src/ scripts/ package.json 本地 Windows 工具：get-code.py / mem-scan-code.py（登录 code 获取）与 JS 版 capture / observe / run / 旧版 server
 ```
 
 ## 快速开始（Go 服务端）
@@ -106,6 +106,45 @@ go run ./cmd/farmprobe -h                          # 只读诊断工具，探测
 - 未设置 `ADMIN_TOKEN` 时进程会生成随机 Token 并打印在日志里；生产环境务必在 `.env` 中固定。
 - 浏览器打开控制台，输入管理员 Token 后：点 **「＋ 扫码添加账号」** → 手机 QQ 扫码并确认 → 自动新增账号并开始全自动挂机；已有账号可点「扫码更新」刷新 code，或在「手动添加」里粘贴抓包得到的 code。
 - 扫码功能依赖 NapCat 容器；不启动 NapCat 时服务端和页面也能运行，只是扫码按钮不可用。
+
+### 登录 code 是怎么来的？如何快速获取
+
+登录 code 不是账号密码，而是 QQ 小程序打开农场时，放在网关 WebSocket 地址里的临时凭证：
+
+```
+wss://gate-obt.nqf.qq.com/prod/ws?platform=qq&os=iOS&ver=1.18.2.25_20261218&code=<登录 code>&openID=
+```
+
+它有效期约 2 分钟，过期后网关返回 HTTP 400，需要重新生成。仓库支持两种获取方式：
+
+#### 方式一：NapCat 扫码（服务器部署推荐）
+
+1. 在控制台点「＋ 扫码添加账号」或已有账号的「扫码更新」。
+2. `farmd` 通过 NapCat WebUI 创建扫码登录任务，手机 QQ 扫码确认后，NapCat 内的无头 QQNT 临时登录。
+3. `farmd` 请求 NapCat 插件 `qq-miniapp-openauth`，插件调用 QQNT 的 `NodeMiscService`（`checkSessionForMiniApp` / `loginWithAppId` / `getOpenCodeWithAppId` / `getOpenAuth`）获取农场小程序（appId `1112386029`）的授权 code。
+4. `farmd` 用该 code 连接游戏网关并验证成功，随后立即注销 NapCat 的临时 QQ 会话，避免长期占用你的 QQ 登录。
+
+#### 方式二：Windows 本机小工具 `scripts/get-code.py`（无需 NapCat）
+
+适用于 Windows 电脑上已登录 PC QQ（QQNT）的场景，一条命令完成「扫描内存 → 提取 code → 提交给服务端」：
+
+```powershell
+# 自动扫描并提交到 farmd（服务器只有一个账号时可省略 --account）
+python scripts/get-code.py --submit https://farm.xiaoshitou.lol --token <ADMIN_TOKEN>
+
+# 只打印 code，不提交（自己粘贴到控制台「手动添加 / 提交 code」）
+python scripts/get-code.py
+```
+
+操作步骤：先运行上面的命令，然后在 QQ 里**完全关闭并重新打开**「QQ经典农场」小程序（不是最小化/切后台），小程序重新打开时会生成新的 code，工具会在最多 `--seconds` 秒（默认 120）内扫到并自动提交。服务器有多个账号时加 `--account acc_xxxxxxxxxxxx` 指定；也可用 `npm run get-code -- --submit ... --token ...`，或 Node 版 `npm run capture`。
+
+原理与说明：
+
+- 小程序的 WebView 打开时会向 `gate-obt.nqf.qq.com/prod/ws` 发起 WebSocket 连接，带 `code=...` 的完整 URL 会留在当前用户自己的 `QQ.exe` 进程内存里。
+- `scripts/mem-scan-code.py` 使用 Windows `ReadProcessMemory` **只读**扫描当前用户的 `QQ.exe` 进程（renderer / network service），匹配网关域名和 `/prod/ws?platform=` 后解析 `code` 参数；`scripts/get-code.py` 是带中文引导和一键提交的友好封装。
+- 不安装任何第三方 Python 包，不修改 QQ 进程，不需要系统代理或 TLS 抓包，也不能用于获取他人的 code。
+- 仅支持 Windows；Linux 服务器上没有本机 QQ 进程，请使用方式一（NapCat 扫码）。
+- 保存过的旧 code 会被自动忽略；如果扫描到的 code 已过期，工具会继续扫描直到超时，这时请确认是彻底关闭后重新打开的小程序窗口。
 
 ### 环境变量
 
@@ -221,7 +260,8 @@ protoc -I proto --go_out=internal/pb --go_opt=paths=source_relative @opts ($file
 
 ```powershell
 npm install
-npm run capture                          # 扫描本机 QQ 小程序进程内存抓取登录 code（Windows，需 Python 3.9+）
+python scripts/get-code.py               # 快速获取登录 code（Windows，需 Python 3.9+，可加 --submit 自动提交）
+npm run capture                          # 扫描本机 QQ 小程序进程内存抓取并验证登录 code（Windows，需 Python 3.9+）
 npm run observe                          # 只读观测：账号信息 + 每块地状态
 npm run observe -- --watch               # 持续监听 + 推送刷新
 npm run run -- --dry-run                 # 只读空跑，打印计划
