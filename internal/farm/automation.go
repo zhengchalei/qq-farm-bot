@@ -50,9 +50,16 @@ type Options struct {
 	// DoActivitySeed claims the running activity's daily seeds (QingMei) and plants bag
 	// activity seeds before regular crops so the reward is not left sitting in the bag.
 	DoActivitySeed bool
-	// DoRanch enables self-ranch chores (collect, clean, produce, harvest) by switching the
-	// session into the ranch global scene on a slower interval than farm patrols.
-	DoRanch bool
+	// Ranch chore switches. When any of them (or DoRanchTasks) is enabled the patrol switches
+	// into the ranch global scene on a slower interval than farm patrols.
+	DoRanchCollect bool // collect finished shelf products
+	DoRanchClean   bool // clean hazards from pens
+	DoRanchProduce bool // trigger production on animals that can produce
+	DoRanchHarvest bool // harvest finished animal products
+	DoRanchRestock bool // place cubs into vacant pens, buying cubs with vouchers if needed
+	DoRanchGrass   bool // top up the feed machine, buying grass with vouchers if needed
+	DoRanchCans    bool // convert owned cans into bucket time
+	DoRanchFeed    bool // feed feedable animals with normal/organic buckets
 	// DoQingmeiWine brews harvested Qingmei fruit into wine, shares for the sale multiplier
 	// and sells the finished wine for gold while the QingMei activity is running.
 	DoQingmeiWine bool
@@ -98,7 +105,14 @@ func DefaultOptions() Options {
 		DoSteal:        false,
 		DoMischief:     true,
 		DoActivitySeed: true,
-		DoRanch:        true,
+		DoRanchCollect: true,
+		DoRanchClean:   true,
+		DoRanchProduce: true,
+		DoRanchHarvest: true,
+		DoRanchRestock: true,
+		DoRanchGrass:   true,
+		DoRanchCans:    true,
+		DoRanchFeed:    true,
 		DoQingmeiWine:  true,
 		DoTravel:       true,
 		DoFarmTasks:    true,
@@ -557,7 +571,7 @@ func (a *Automation) Patrol() (*Analysis, error) {
 
 	// Ranch patrol runs last so farm status updates and friend visits are never delayed by
 	// scene switching; it restores the farm scene before returning.
-	if a.opts.DoRanch && time.Since(a.lastRanchPatrol) >= a.opts.RanchInterval {
+	if a.ranchPatrolNeeded() && time.Since(a.lastRanchPatrol) >= a.opts.RanchInterval {
 		a.lastRanchPatrol = time.Now()
 		func() {
 			defer func() {
@@ -569,6 +583,13 @@ func (a *Automation) Patrol() (*Analysis, error) {
 		}()
 	}
 	return analysis, nil
+}
+
+// ranchPatrolNeeded reports whether at least one ranch chore or ranch task is enabled, so the
+// patrol should switch into the ranch scene on its slower interval.
+func (a *Automation) ranchPatrolNeeded() bool {
+	return a.opts.DoRanchTasks || a.opts.DoRanchCollect || a.opts.DoRanchClean || a.opts.DoRanchProduce ||
+		a.opts.DoRanchHarvest || a.opts.DoRanchRestock || a.opts.DoRanchGrass || a.opts.DoRanchCans || a.opts.DoRanchFeed
 }
 
 // emitSnapshot stores the latest snapshot and notifies the configured callback.

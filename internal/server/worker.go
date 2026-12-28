@@ -41,7 +41,17 @@ type AccountOptions struct {
 	DoSteal        bool `json:"doSteal"`
 	DoMischief     bool `json:"doMischief"`
 	DoActivitySeed bool `json:"doActivitySeed"`
-	DoRanch        bool `json:"doRanch"`
+	// DoRanch is the legacy single ranch switch (pre-optionsVersion 10); new accounts and the
+	// console use the eight granular DoRanch* chore switches below.
+	DoRanch        bool `json:"doRanch,omitempty"`
+	DoRanchCollect bool `json:"doRanchCollect"`
+	DoRanchClean   bool `json:"doRanchClean"`
+	DoRanchProduce bool `json:"doRanchProduce"`
+	DoRanchHarvest bool `json:"doRanchHarvest"`
+	DoRanchRestock bool `json:"doRanchRestock"`
+	DoRanchGrass   bool `json:"doRanchGrass"`
+	DoRanchCans    bool `json:"doRanchCans"`
+	DoRanchFeed    bool `json:"doRanchFeed"`
 	DoQingmeiWine  bool `json:"doQingmeiWine"`
 	DoTravel       bool `json:"doTravel"`
 	// DoTasks is the legacy shared farm+ranch task switch (pre-optionsVersion 9); new accounts
@@ -56,8 +66,10 @@ type AccountOptions struct {
 func DefaultAccountOptions() AccountOptions {
 	return AccountOptions{
 		DoCare: true, DoHarvest: true, DoRemove: true, DoPlant: true, DoBuy: true, DoFertilize: true,
-		DoFriendHelp: true, DoSteal: false, DoMischief: true, DoActivitySeed: true, DoRanch: true, DoQingmeiWine: true, DoTravel: true,
-		DoFarmTasks: true, DoRanchTasks: true,
+		DoFriendHelp: true, DoSteal: false, DoMischief: true, DoActivitySeed: true,
+		DoRanch: true, DoRanchCollect: true, DoRanchClean: true, DoRanchProduce: true, DoRanchHarvest: true,
+		DoRanchRestock: true, DoRanchGrass: true, DoRanchCans: true, DoRanchFeed: true,
+		DoQingmeiWine: true, DoTravel: true, DoFarmTasks: true, DoRanchTasks: true,
 	}
 }
 
@@ -349,6 +361,11 @@ func (w *Worker) connectWith(code string) bool {
 		w.handleConnectFailure(err)
 		return false
 	}
+	// PlayerLogin does not include coupon/goldBean balances; seed them from the bag snapshot
+	// once after login so the console shows real values before the first ItemNotify arrives.
+	if bag, berr := farm.GetBag(client); berr == nil && bag != nil {
+		client.ApplyBagBalances(bag.GetItemBag())
+	}
 
 	w.mu.Lock()
 	if w.stopping || w.closed {
@@ -476,7 +493,14 @@ func (w *Worker) startAutomation(client *gateway.Client) {
 	opts.DoSteal = account.Options.DoSteal
 	opts.DoMischief = account.Options.DoMischief
 	opts.DoActivitySeed = account.Options.DoActivitySeed
-	opts.DoRanch = account.Options.DoRanch
+	opts.DoRanchCollect = account.Options.DoRanchCollect
+	opts.DoRanchClean = account.Options.DoRanchClean
+	opts.DoRanchProduce = account.Options.DoRanchProduce
+	opts.DoRanchHarvest = account.Options.DoRanchHarvest
+	opts.DoRanchRestock = account.Options.DoRanchRestock
+	opts.DoRanchGrass = account.Options.DoRanchGrass
+	opts.DoRanchCans = account.Options.DoRanchCans
+	opts.DoRanchFeed = account.Options.DoRanchFeed
 	opts.DoQingmeiWine = account.Options.DoQingmeiWine
 	opts.DoTravel = account.Options.DoTravel
 	opts.DoFarmTasks = account.Options.DoFarmTasks

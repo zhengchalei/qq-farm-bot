@@ -373,7 +373,7 @@ func (a *Automation) maintainRanches(ranches []*pb.Animal_RanchDetail, facilitie
 	res.Bag = bag
 
 	// 1. Place available cubs into pens that have free slots.
-	if cat != nil {
+	if a.opts.DoRanchRestock && cat != nil {
 		for _, ranch := range ranches {
 			if ranch == nil {
 				continue
@@ -460,48 +460,50 @@ func (a *Automation) maintainRanches(ranches []*pb.Animal_RanchDetail, facilitie
 
 	// 2. Top up the grass feed machine from owned grass (item 7001); when the bag runs short,
 	// buy the missing grass from the ranch supplies shop (shop 6) with 金券 (1007).
-	for _, facility := range facilities {
-		fm := facility.GetFeedMachine()
-		if fm == nil {
-			continue
-		}
-		room := int64(facility.GetCapacity()) - int64(fm.GetFeedCount())
-		if room <= 0 {
-			continue
-		}
-		stock := bag.counts[ranchGrassItemID]
-		n := room
-		if stock < n {
-			n = stock
-		}
-		if n < room {
-			extra, spent, berr := a.buyRanchGrass(room-n, bag.counts[1007])
-			if berr != nil {
-				a.logger.Warnf("牧场：购买牧草失败：%v", berr)
-			} else if extra > 0 {
-				n += extra
-				bag.counts[1007] -= spent
-				a.logger.Infof("牧场：购买牧草 ×%d（花费 %d 金券）", extra, spent)
+	if a.opts.DoRanchGrass {
+		for _, facility := range facilities {
+			fm := facility.GetFeedMachine()
+			if fm == nil {
+				continue
 			}
+			room := int64(facility.GetCapacity()) - int64(fm.GetFeedCount())
+			if room <= 0 {
+				continue
+			}
+			stock := bag.counts[ranchGrassItemID]
+			n := room
+			if stock < n {
+				n = stock
+			}
+			if n < room {
+				extra, spent, berr := a.buyRanchGrass(room-n, bag.counts[1007])
+				if berr != nil {
+					a.logger.Warnf("牧场：购买牧草失败：%v", berr)
+				} else if extra > 0 {
+					n += extra
+					bag.counts[1007] -= spent
+					a.logger.Infof("牧场：购买牧草 ×%d（花费 %d 金券）", extra, spent)
+				}
+			}
+			if n <= 0 {
+				continue
+			}
+			if n > 2147483647 {
+				n = 2147483647
+			}
+			if gerr := addRanchGrass(a.client, facility.GetInstanceId(), int32(n)); gerr != nil {
+				a.logger.Warnf("牧场：补充牧草失败：%v", gerr)
+				continue
+			}
+			res.GrassAdded += int(n)
+			if stock >= n {
+				bag.counts[ranchGrassItemID] -= n
+			} else {
+				bag.counts[ranchGrassItemID] = 0
+			}
+			a.logger.Infof("牧场：牧草机补充牧草 ×%d（%d/%d）", n, int64(fm.GetFeedCount())+n, facility.GetCapacity())
+			sleepJitter(perLandPauseMinMs, perLandPauseMaxMs)
 		}
-		if n <= 0 {
-			continue
-		}
-		if n > 2147483647 {
-			n = 2147483647
-		}
-		if gerr := addRanchGrass(a.client, facility.GetInstanceId(), int32(n)); gerr != nil {
-			a.logger.Warnf("牧场：补充牧草失败：%v", gerr)
-			continue
-		}
-		res.GrassAdded += int(n)
-		if stock >= n {
-			bag.counts[ranchGrassItemID] -= n
-		} else {
-			bag.counts[ranchGrassItemID] = 0
-		}
-		a.logger.Infof("牧场：牧草机补充牧草 ×%d（%d/%d）", n, int64(fm.GetFeedCount())+n, facility.GetCapacity())
-		sleepJitter(perLandPauseMinMs, perLandPauseMaxMs)
 	}
 
 	// 3. Convert owned cans into bucket time when at least one animal can be fed.
@@ -520,7 +522,7 @@ func (a *Automation) maintainRanches(ranches []*pb.Animal_RanchDetail, facilitie
 			break
 		}
 	}
-	if needFeed && cat != nil {
+	if a.opts.DoRanchCans && needFeed && cat != nil {
 		usedAny := false
 		for _, item := range bag.items {
 			can, ok := cat.cans[item.GetId()]
@@ -556,7 +558,7 @@ func (a *Automation) maintainRanches(ranches []*pb.Animal_RanchDetail, facilitie
 			}
 		}
 	}
-	if len(feedable) > 0 {
+	if a.opts.DoRanchFeed && len(feedable) > 0 {
 		fedKeys := map[string]bool{}
 		animalKey := func(animal *pb.Animal_AnimalDetail) string {
 			return fmt.Sprintf("%d:%d", animal.GetRanchInstId(), animal.GetAnimalInstId())

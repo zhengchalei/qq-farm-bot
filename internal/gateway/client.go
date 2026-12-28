@@ -655,6 +655,45 @@ func basicInfoFieldPresence(body []byte) (hasLevel, hasExp, hasGold bool) {
 	return
 }
 
+// ApplyBagBalances initializes currency totals from an ItemService.Bag snapshot: gold
+// (item 1/1001), coupon (1002) and gold bean (1005). PlayerLogin only carries gold/exp, so
+// those currencies otherwise stay at zero until an ItemNotify delta happens to arrive.
+func (c *Client) ApplyBagBalances(bag *pb.ItemBag) {
+	if bag == nil {
+		return
+	}
+	var bagGold, bagCoupon, bagGoldBean int64
+	var hasCoupon, hasGoldBean bool
+	for _, item := range bag.GetItems() {
+		if item == nil {
+			continue
+		}
+		switch item.GetId() {
+		case 1, 1001:
+			if item.GetCount() > bagGold {
+				bagGold = item.GetCount()
+			}
+		case 1002:
+			hasCoupon = true
+			bagCoupon = item.GetCount()
+		case 1005:
+			hasGoldBean = true
+			bagGoldBean = item.GetCount()
+		}
+	}
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	if bagGold > 0 {
+		c.state.Gold = bagGold
+	}
+	if hasCoupon {
+		c.state.Coupon = max64(0, bagCoupon)
+	}
+	if hasGoldBean {
+		c.state.GoldBean = max64(0, bagGoldBean)
+	}
+}
+
 // pickTotal applies a delta only when the notification carries no absolute total.
 func pickTotal(current, count, delta int64) int64 {
 	if count > 0 {

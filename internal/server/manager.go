@@ -254,6 +254,21 @@ func normalizeAccount(account *Account) {
 		account.Options.DoRanchTasks = account.Options.DoTasks
 		account.OptionsVersion = 9
 	}
+	if account.OptionsVersion < 10 {
+		// Version 9 accounts used one DoRanch master switch; split it into granular ranch chore
+		// toggles while preserving the previous choice.
+		legacy := account.Options.DoRanch
+		account.Options.DoRanchCollect = legacy
+		account.Options.DoRanchClean = legacy
+		account.Options.DoRanchProduce = legacy
+		account.Options.DoRanchHarvest = legacy
+		account.Options.DoRanchRestock = legacy
+		account.Options.DoRanchGrass = legacy
+		account.Options.DoRanchCans = legacy
+		account.Options.DoRanchFeed = legacy
+		account.Options.DoRanch = false
+		account.OptionsVersion = 10
+	}
 	if account.CreatedAt.IsZero() {
 		account.CreatedAt = time.Now()
 	}

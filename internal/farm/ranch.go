@@ -216,7 +216,7 @@ func (a *Automation) patrolRanch() {
 				break
 			}
 		}
-		if hasCollect {
+		if a.opts.DoRanchCollect && hasCollect {
 			reply, err := HarvestRanchShelves(a.client, []int64{ranchID})
 			if err != nil {
 				a.logger.Warnf("牧场：收获货架失败（栏舍#%d）：%v", ranchID, err)
@@ -235,7 +235,7 @@ func (a *Automation) patrolRanch() {
 				hazardIDs = append(hazardIDs, hazard.GetHazardId())
 			}
 		}
-		if len(hazardIDs) > 0 {
+		if a.opts.DoRanchClean && len(hazardIDs) > 0 {
 			reply, err := CleanRanch(a.client, state.GID, hazardIDs)
 			if err != nil {
 				a.logger.Warnf("牧场：清洁栏舍失败（栏舍#%d）：%v", ranchID, err)
@@ -264,7 +264,7 @@ func (a *Automation) patrolRanch() {
 			if animal == nil {
 				continue
 			}
-			if animalCanProduce(animal) {
+			if a.opts.DoRanchProduce && animalCanProduce(animal) {
 				reply, err := TriggerProduce(a.client, state.GID, ranchID, animalInstID)
 				if err != nil {
 					a.logger.Warnf("牧场：触发生产失败（栏舍#%d 动物#%d）：%v", ranchID, animalInstID, err)
@@ -276,7 +276,7 @@ func (a *Automation) patrolRanch() {
 			}
 			ranch = findRanch(ranches, ranchID)
 			animal = findRanchAnimal(ranch, animalInstID)
-			if animal != nil && animal.GetCanHarvest() {
+			if a.opts.DoRanchHarvest && animal != nil && animal.GetCanHarvest() {
 				reply, err := HarvestRanchAnimals(a.client, ranchID, animalInstID)
 				if err != nil {
 					a.logger.Warnf("牧场：收获动物失败（栏舍#%d 动物#%d）：%v", ranchID, animalInstID, err)
