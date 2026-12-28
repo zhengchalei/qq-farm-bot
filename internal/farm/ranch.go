@@ -381,7 +381,7 @@ func (a *Automation) patrolRanch() {
 	}
 	// Ranch daily/growth tasks and the free ranch daily benefit run in the ranch scene just
 	// before switching back.
-	if a.opts.DoTasks {
+	if a.opts.DoRanchTasks {
 		a.maybeClaimRanchTasks()
 		a.maybeClaimRanchDailyBenefit()
 	}

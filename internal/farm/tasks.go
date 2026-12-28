@@ -168,7 +168,7 @@ func (a *Automation) claimOneTask(task *pb.Task) (*pb.ClaimTaskRewardReply, bool
 
 // maybeClaimFarmTasks checks farm tasks and activity rewards at most once per check interval.
 func (a *Automation) maybeClaimFarmTasks() {
-	if !a.opts.DoTasks || a.client == nil {
+	if !a.opts.DoFarmTasks || a.client == nil {
 		return
 	}
 	now := time.Now()
@@ -248,7 +248,7 @@ func (a *Automation) maybeClaimFarmTasks() {
 // maybeClaimRanchTasks claims ranch-scene tasks (types 4/5). It must be called while the
 // session is in the ranch scene; TaskInfo is queried with global_scene_id=2.
 func (a *Automation) maybeClaimRanchTasks() {
-	if !a.opts.DoTasks || a.client == nil {
+	if !a.opts.DoRanchTasks || a.client == nil {
 		return
 	}
 	now := time.Now()

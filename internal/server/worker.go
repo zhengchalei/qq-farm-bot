@@ -44,7 +44,11 @@ type AccountOptions struct {
 	DoRanch        bool `json:"doRanch"`
 	DoQingmeiWine  bool `json:"doQingmeiWine"`
 	DoTravel       bool `json:"doTravel"`
-	DoTasks        bool `json:"doTasks"`
+	// DoTasks is the legacy shared farm+ranch task switch (pre-optionsVersion 9); new accounts
+	// and the console use DoFarmTasks / DoRanchTasks instead.
+	DoTasks      bool `json:"doTasks,omitempty"`
+	DoFarmTasks  bool `json:"doFarmTasks"`
+	DoRanchTasks bool `json:"doRanchTasks"`
 }
 
 // DefaultAccountOptions enables every self-farm action plus friend help for a newly added
@@ -52,7 +56,8 @@ type AccountOptions struct {
 func DefaultAccountOptions() AccountOptions {
 	return AccountOptions{
 		DoCare: true, DoHarvest: true, DoRemove: true, DoPlant: true, DoBuy: true, DoFertilize: true,
-		DoFriendHelp: true, DoSteal: false, DoMischief: true, DoActivitySeed: true, DoRanch: true, DoQingmeiWine: true, DoTravel: true, DoTasks: true,
+		DoFriendHelp: true, DoSteal: false, DoMischief: true, DoActivitySeed: true, DoRanch: true, DoQingmeiWine: true, DoTravel: true,
+		DoFarmTasks: true, DoRanchTasks: true,
 	}
 }
 
@@ -95,9 +100,10 @@ type FarmStatus struct {
 
 // AutomationStatus summarizes the patrol loop for one account.
 type AutomationStatus struct {
-	Running     bool   `json:"running"`
-	PatrolCount int64  `json:"patrolCount"`
-	Strategy    string `json:"strategy"`
+	Running     bool                   `json:"running"`
+	PatrolCount int64                  `json:"patrolCount"`
+	Strategy    string                 `json:"strategy"`
+	Activities  []farm.ActivitySummary `json:"activities,omitempty"`
 }
 
 // AccountStatus is the per-account block returned by GET /api/status.
@@ -473,7 +479,8 @@ func (w *Worker) startAutomation(client *gateway.Client) {
 	opts.DoRanch = account.Options.DoRanch
 	opts.DoQingmeiWine = account.Options.DoQingmeiWine
 	opts.DoTravel = account.Options.DoTravel
-	opts.DoTasks = account.Options.DoTasks
+	opts.DoFarmTasks = account.Options.DoFarmTasks
+	opts.DoRanchTasks = account.Options.DoRanchTasks
 	opts.FriendGIDs = append([]int64(nil), account.FriendGIDs...)
 	opts.OnFriendGIDs = func(gids []int64) { w.mgr.onFriendGIDs(account.ID, gids) }
 	if w.mgr.cfg.PatrolInterval > 0 {
@@ -621,7 +628,12 @@ func (w *Worker) Status(account *Account) AccountStatus {
 		status.LastPatrolAt = &t
 	}
 	if auto != nil {
-		status.Automation = AutomationStatus{Running: auto.Running(), PatrolCount: auto.PatrolCount(), Strategy: account.Strategy}
+		status.Automation = AutomationStatus{
+			Running:     auto.Running(),
+			PatrolCount: auto.PatrolCount(),
+			Strategy:    account.Strategy,
+			Activities:  auto.ActiveActivities(),
+		}
 	} else {
 		status.Automation = AutomationStatus{Running: false, Strategy: account.Strategy}
 	}

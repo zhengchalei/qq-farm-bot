@@ -314,6 +314,8 @@
   .account:hover { border-color: var(--border-strong); box-shadow: 0 14px 38px rgba(0, 0, 0, 0.28); }
   .account.off { opacity: .72; }
   .account.off::before { background: linear-gradient(180deg, #64748b, #475569); }
+  .account.dirty { border-color: rgba(251, 191, 36, 0.42); }
+  .account.dirty::before { background: linear-gradient(180deg, var(--gold), #f59e0b); }
 
   .acc-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
   .acc-avatar {
@@ -501,6 +503,41 @@
   .opt-item input[data-opt]:focus-visible { outline: 2px solid rgba(74, 222, 128, 0.45); outline-offset: 2px; }
   .opt-item:has(input[data-opt]:checked) { border-color: rgba(74, 222, 128, 0.16); background: rgba(74, 222, 128, 0.045); }
 
+  .zones { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 12px; align-items: start; }
+  .zone {
+    display: grid;
+    gap: 10px;
+    align-content: start;
+    padding: 12px;
+    border-radius: 14px;
+    background: rgba(5, 13, 10, 0.32);
+    border: 1px solid rgba(148, 233, 184, 0.10);
+  }
+  .zone-farm { border-color: rgba(74, 222, 128, 0.22); }
+  .zone-ranch { border-color: rgba(251, 191, 36, 0.22); }
+  .zone-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .zone-title { font-size: 14px; font-weight: 650; letter-spacing: 0.01em; }
+  .zone-sub { display: grid; gap: 7px; padding-top: 9px; border-top: 1px dashed rgba(148, 233, 184, 0.10); }
+  .zone-head + .zone-sub { border-top: none; padding-top: 0; }
+  .sub-head { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 12px; font-weight: 650; color: var(--muted); letter-spacing: 0.05em; }
+  .activity-list { display: flex; flex-wrap: wrap; gap: 6px; }
+  .activity-card {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 1px;
+    padding: 5px 9px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border);
+    font-size: 12px;
+    line-height: 1.4;
+  }
+  .activity-card b { font-weight: 600; color: var(--text); font-size: 12px; }
+  .activity-card small { color: var(--muted); font-size: 11px; }
+  .act-auto { font-style: normal; color: #86efac; margin-left: 4px; }
+  .chip-purple { color: #ddd6fe; border-color: rgba(196, 181, 253, 0.24); background: rgba(196, 181, 253, 0.08); }
+  .chip-purple b { color: #ede9fe; }
+
   .logs {
     margin-top: 7px;
     padding: 10px 12px;
@@ -675,33 +712,43 @@
     starting: '启动中', connecting: '连接中', running: '运行中',
     reconnecting: '重连中', waiting_code: '等待扫码', disabled: '已停用', stopped: '已停止',
   };
-  const OPT_GROUPS = [
-    { title: '农田', items: [
-      ['doCare', '一键务农', '自动给作物浇水、除草、除虫'],
-      ['doHarvest', '收获', '成熟作物自动收获'],
-      ['doRemove', '铲除', '枯死作物自动铲除，腾出土地'],
-      ['doPlant', '播种', '空地自动播种（按上方固定规则选种）'],
-      ['doBuy', '自动买种', '背包没种子时买最高等级可买种子；并自动用金币购买稀有商店的稀有种子'],
-      ['doFertilize', '施肥', '新种下的土地自动用普通化肥（需背包有化肥）'],
+  const OPT_ZONES = [
+    { key: 'farm', title: '🌾 QQ农场', sections: [
+      { key: 'activity', title: '🎉 农场活动', activities: 'farm', items: [
+        ['doActivitySeed', '活动领种', '每天领取活动种子，并花 60 点券买一次黑布林点券礼包（12 个种子）'],
+        ['doQingmeiWine', '琼酿换万金', '黑布林自动酿造（最多 3 轮），分享后按 1.5 倍出售换金豆豆'],
+      ] },
+      { key: 'daily', title: '🌱 农场日常', items: [
+        ['doCare', '一键务农', '自动给作物浇水、除草、除虫'],
+        ['doHarvest', '收获', '成熟作物自动收获'],
+        ['doRemove', '铲除', '枯死作物自动铲除，腾出土地'],
+        ['doPlant', '播种', '空地自动播种（按上方固定规则选种）'],
+        ['doBuy', '自动买种', '背包没种子时买最高等级可买种子；并自动用金币购买稀有商店的稀有种子'],
+        ['doFertilize', '施肥', '新种下的土地自动用普通化肥（需背包有化肥）'],
+      ] },
+      { key: 'tasks', title: '📋 农场任务与福利', items: [
+        ['doFarmTasks', '每日任务与商城福利', '领取农场每日/成长任务、活跃宝箱，以及农场商城的每日免费福利'],
+      ] },
+      { key: 'friends', title: '🤝 农场好友', items: [
+        ['doFriendHelp', '好友帮忙', '巡查好友，自动帮忙浇水、除草、除虫'],
+        ['doSteal', '偷菜', '自动收获好友成熟的可偷作物'],
+        ['doMischief', '放草放虫', '给好友可放置的作物放虫/放草（遵守每日额度）'],
+      ] },
     ] },
-    { title: '活动', items: [
-      ['doActivitySeed', '活动领种', '每天领取活动种子，并花 60 点券买一次黑布林点券礼包（12 个种子）'],
-      ['doQingmeiWine', '琼酿换万金', '黑布林自动酿造（最多 3 轮），分享后按 1.5 倍出售换金豆豆'],
-      ['doTravel', '狗狗出游', '自动领见面礼/来信/结算，补齐食物和玩具并自动出发（食物缺货用金币买 1 份）'],
-    ] },
-    { title: '牧场', items: [
-      ['doRanch', '牧场打理', '自动收产物、清洁、生产、收获、放养幼崽、补牧草（不足用金券买）、用罐头喂动物'],
-    ] },
-    { title: '任务', items: [
-      ['doTasks', '每日任务', '自动领取农场/牧场每日与成长任务、活跃宝箱，以及农场商城/牧场每日免费福利'],
-    ] },
-    { title: '好友', items: [
-      ['doFriendHelp', '好友帮忙', '巡查好友，自动帮忙浇水、除草、除虫'],
-      ['doSteal', '偷菜', '自动收获好友成熟的可偷作物'],
-      ['doMischief', '放草放虫', '给好友可放置的作物放虫/放草（遵守每日额度）'],
+    { key: 'ranch', title: '🐄 QQ牧场', sections: [
+      { key: 'activity', title: '🎉 牧场活动', activities: 'ranch', items: [
+        ['doTravel', '狗狗出游（川蜀纪行）', '自动领见面礼/来信/结算，补齐食物和玩具并自动出发（食物缺货用金币买 1 份）'],
+      ] },
+      { key: 'daily', title: '🐑 牧场日常', items: [
+        ['doRanch', '牧场打理', '自动收产物、清洁、生产、收获、放养幼崽、补牧草（不足用金券买）、用罐头喂动物'],
+      ] },
+      { key: 'tasks', title: '📋 牧场任务与福利', items: [
+        ['doRanchTasks', '牧场任务与每日福利', '领取牧场每日/成长任务，以及牧场每日免费福利（罐头等）'],
+      ] },
     ] },
   ];
-  const state = { status: null, taskId: '', taskMode: '', taskLabel: '', taskPollTimer: null, statusTimer: null, renderKey: '' };
+  const ALL_OPTS = OPT_ZONES.flatMap((z) => z.sections.flatMap((s) => s.items));
+  const state = { status: null, taskId: '', taskMode: '', taskLabel: '', taskPollTimer: null, statusTimer: null, drafts: {}, openLogs: {} };
 
   function token() { return $('token').value.trim(); }
   function esc(v) {
@@ -718,6 +765,12 @@
     const d = new Date(value);
     if (Number.isNaN(d.getTime())) return '—';
     return d.toLocaleString('zh-CN', { hour12: false });
+  }
+  function fmtDay(sec) {
+    if (!sec) return '—';
+    const d = new Date(sec * 1000);
+    if (Number.isNaN(d.getTime())) return '—';
+    return `${d.getMonth() + 1}/${d.getDate()}`;
   }
   function fmtDuration(sec) {
     sec = Math.max(0, Math.floor(sec || 0));
@@ -784,21 +837,52 @@
     $('globalLogs').innerHTML = renderLogs(s.logs);
   }
 
+  function activityCard(act) {
+    const period = (act.startTime || act.endTime) ? `${fmtDay(act.startTime)} ~ ${fmtDay(act.endTime)}` : '';
+    const auto = act.automated ? '<em class="act-auto">自动处理</em>' : '';
+    return `<span class="activity-card"><b>${esc(act.title)}</b><small>${esc(period)}${auto}</small></span>`;
+  }
+
+  function optItem(key, label, desc, isOn) {
+    return `<label class="opt-item" title="${esc(desc)}"><input type="checkbox" data-opt="${key}" ${isOn(key) ? 'checked' : ''}><span class="opt-text"><b>${esc(label)}</b><small>${esc(desc)}</small></span></label>`;
+  }
+
+  function zoneHtml(zone, isOn, activities) {
+    const keys = zone.sections.flatMap((s) => s.items.map((it) => it[0]));
+    const zoneOn = keys.filter(isOn).length;
+    const sectionHtml = zone.sections.map((sec) => {
+      let head = `<div class="sub-head">${sec.title}</div>`;
+      if (sec.activities) {
+        const list = (activities || []).filter((x) => (sec.activities === 'ranch' ? x.category === 'ranch' : x.category !== 'ranch'));
+        const items = list.length ? list.map(activityCard).join('') : '<span class="muted small-text">当前没有进行中的活动</span>';
+        head = `<div class="sub-head">${sec.title} <span class="muted small-text">· 自动同步游戏活动</span></div>
+          <div class="activity-list">${items}</div>`;
+      }
+      return `<div class="zone-sub">
+        ${head}
+        <div class="opt-grid">${sec.items.map(([k, label, desc]) => optItem(k, label, desc, isOn)).join('')}</div>
+      </div>`;
+    }).join('');
+    return `<section class="zone zone-${zone.key}" data-zone="${zone.key}">
+      <div class="zone-head">
+        <span class="zone-title">${zone.title}</span>
+        <span class="chip" data-zone-count="${zone.key}">已开启 <b>${zoneOn}</b>/${keys.length}</span>
+      </div>
+      ${sectionHtml}
+    </section>`;
+  }
+
   function accountCard(a) {
     const off = !a.enabled || a.state === 'disabled';
     const user = a.user;
     const farm = a.farm;
     const auto = a.automation || {};
     const opts = a.options || {};
-    const allOpts = OPT_GROUPS.flatMap((g) => g.items);
-    const enabledCount = allOpts.filter(([k]) => opts[k]).length;
-    const optHtml = OPT_GROUPS.map((g) => `
-      <div class="opt-group">
-        <div class="opt-group-title">${g.title}</div>
-        <div class="opt-list">
-          ${g.items.map(([k, label, desc]) => `<label class="opt-item" title="${esc(desc)}"><input type="checkbox" data-opt="${k}" ${opts[k] ? 'checked' : ''}><span class="opt-text"><b>${label}</b><small>${desc}</small></span></label>`).join('')}
-        </div>
-      </div>`).join('');
+    const draft = state.drafts[a.id] || {};
+    const hasDraft = Object.keys(draft).length > 0;
+    const isOn = (k) => (Object.prototype.hasOwnProperty.call(draft, k) ? !!draft[k] : !!opts[k]);
+    const enabledCount = ALL_OPTS.filter(([k]) => isOn(k)).length;
+    const zonesHtml = OPT_ZONES.map((z) => zoneHtml(z, isOn, auto.activities || [])).join('');
     let farmHtml = '<span class="muted small-text">暂无农田快照（连接后自动巡田）</span>';
     if (farm) {
       let next = '';
@@ -809,7 +893,7 @@
     const sub = [a.label && a.name ? a.name : '', a.uin ? `QQ ${esc(a.uin)}` : '', `ID ${esc(a.id)}`].filter(Boolean).join(' · ');
     const logs = renderLogs(a.logs || []);
     return `
-    <div class="account ${off ? 'off' : ''}" data-account="${esc(a.id)}">
+    <div class="account ${off ? 'off' : ''} ${hasDraft ? 'dirty' : ''}" data-account="${esc(a.id)}">
       <div class="acc-head">
         <div class="acc-avatar">${off ? '🍂' : '🌿'}</div>
         <div class="acc-ident">
@@ -831,6 +915,8 @@
           ${user ? `<span class="chip chip-name"><b>${esc(user.name)}</b> Lv${user.level}</span>
             <span class="chip chip-gold">金币 <b>${Number(user.gold).toLocaleString()}</b></span>
             <span class="chip chip-blue">经验 <b>${Number(user.exp).toLocaleString()}</b></span>
+            <span class="chip chip-purple">点券 <b>${Number(user.coupon || 0).toLocaleString()}</b></span>
+            <span class="chip chip-purple">金豆豆 <b>${Number(user.goldBean || 0).toLocaleString()}</b></span>
             <span class="chip">GID ${user.gid}</span>` : '<span class="muted small-text">尚未连接账号</span>'}
           <span class="auto-meta">自动循环：${auto.running ? '运行中' : '未运行'} · 已巡田 ${auto.patrolCount || 0} 轮 · 上次 ${fmtTime(a.lastPatrolAt)}</span>
         </div>
@@ -844,17 +930,15 @@
             <span><b>3</b> 背包没种子且开启「自动买种」→ 自动买最高等级可买种子；关闭买种或金币不足 → 不播种</span>
           </div>
         </div>
-        <div class="opt-section">
-          <div class="opt-section-head">
-            <span class="opt-section-title">自动化开关（已开启 ${enabledCount}/${allOpts.length}）</span>
-            <span class="kv-row">
-              <button class="small primary" data-action="save">保存设置</button>
-              <span class="muted small-text code-time">code 更新于 ${fmtDateTime(a.codeUpdatedAt)}</span>
-            </span>
-          </div>
-          <div class="opt-grid">${optHtml}</div>
+        <div class="settings-bar">
+          <span class="opt-section-title">自动化设置（已开启 ${enabledCount}/${ALL_OPTS.length}）</span>
+          <span class="kv-row">
+            <button class="small primary" data-action="save">${hasDraft ? '保存设置 *' : '保存设置'}</button>
+            <span class="muted small-text code-time">code 更新于 ${fmtDateTime(a.codeUpdatedAt)}</span>
+          </span>
         </div>
-        <details>
+        <div class="zones">${zonesHtml}</div>
+        <details data-logs-id="${esc(a.id)}" ${state.openLogs[a.id] ? 'open' : ''}>
           <summary>查看该账号日志（${(a.logs || []).length} 条）</summary>
           <div class="logs mono">${logs || '<span class="muted">暂无日志</span>'}</div>
         </details>
@@ -870,13 +954,11 @@
       box.innerHTML = `<div class="empty">还没有账号。${ready ? '点击上方「＋ 扫码添加账号」，用手机 QQ 扫码后即可全自动挂机。' : '请先确认 NapCat 容器已启动并在服务器配置好共享 Token。'}</div>`;
       return;
     }
-    // Preserve open <details> by keying re-render on the rendered HTML signature.
-    const openDetails = [...box.querySelectorAll('details')].map((d) => d.open);
+    box.querySelectorAll('details[data-logs-id]').forEach((d) => { state.openLogs[d.dataset.logsId] = d.open; });
     const html = accounts.map(accountCard).join('');
     if (box.dataset.html !== html) {
       box.innerHTML = html;
       box.dataset.html = html;
-      box.querySelectorAll('details').forEach((d, i) => { d.open = !!openDetails[i]; });
     }
   }
 
@@ -992,18 +1074,46 @@
         await api(`/api/accounts/${encodeURIComponent(id)}`, { method: 'DELETE' });
         await refreshStatus();
       } else if (action === 'save') {
+        const draft = state.drafts[id] || {};
+        const base = (acct && acct.options) || {};
         const options = {};
-        card.querySelectorAll('input[data-opt]').forEach((el) => { options[el.dataset.opt] = el.checked; });
+        ALL_OPTS.forEach(([k]) => { options[k] = Object.prototype.hasOwnProperty.call(draft, k) ? !!draft[k] : !!base[k]; });
         btn.disabled = true;
         await api(`/api/accounts/${encodeURIComponent(id)}`, { method: 'PATCH', body: { options } });
+        delete state.drafts[id];
         btn.textContent = '已保存';
-        setTimeout(() => { btn.textContent = '保存设置'; }, 1200);
         await refreshStatus();
       }
     } catch (e) {
       showError(e.message);
       btn.disabled = false;
     }
+  }
+
+  function onAccountsChange(event) {
+    const el = event.target.closest && event.target.closest('input[data-opt]');
+    if (!el) return;
+    const card = el.closest('[data-account]');
+    if (!card) return;
+    const id = card.dataset.account;
+    const draft = state.drafts[id] || (state.drafts[id] = {});
+    draft[el.dataset.opt] = el.checked;
+    const acct = (state.status?.accounts || []).find((a) => a.id === id) || {};
+    const opts = acct.options || {};
+    const isOn = (k) => (Object.prototype.hasOwnProperty.call(draft, k) ? !!draft[k] : !!opts[k]);
+    const totalOn = ALL_OPTS.filter(([k]) => isOn(k)).length;
+    const titleEl = card.querySelector('.opt-section-title');
+    if (titleEl) titleEl.textContent = `自动化设置（已开启 ${totalOn}/${ALL_OPTS.length}）`;
+    card.querySelectorAll('[data-zone]').forEach((zoneEl) => {
+      const zone = OPT_ZONES.find((z) => z.key === zoneEl.dataset.zone);
+      if (!zone) return;
+      const keys = zone.sections.flatMap((sec) => sec.items.map((it) => it[0]));
+      const countEl = zoneEl.querySelector('[data-zone-count]');
+      if (countEl) countEl.innerHTML = `已开启 <b>${keys.filter(isOn).length}</b>/${keys.length}`;
+    });
+    const saveBtn = card.querySelector('[data-action="save"]');
+    if (saveBtn) saveBtn.textContent = '保存设置 *';
+    card.classList.add('dirty');
   }
 
   async function submitManualAdd() {
@@ -1045,6 +1155,7 @@
   $('btnManualAdd').addEventListener('click', submitManualAdd);
   $('btnReloadCfg').addEventListener('click', reloadConfig);
   $('accounts').addEventListener('click', onAccountsClick);
+  $('accounts').addEventListener('change', onAccountsChange);
 
   refreshStatus();
 })();

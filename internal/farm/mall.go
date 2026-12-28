@@ -164,7 +164,7 @@ func (a *Automation) claimFreeDailyGifts(slotType int32, manualOpen bool, sceneI
 
 // maybeClaimFarmFreeGifts runs in the farm scene and claims slot 1 free daily gifts once/day.
 func (a *Automation) maybeClaimFarmFreeGifts() {
-	if !a.opts.DoTasks || a.client == nil {
+	if !a.opts.DoFarmTasks || a.client == nil {
 		return
 	}
 	day := activityDayKey(a.client.ServerNowSec())
@@ -185,7 +185,7 @@ func (a *Automation) maybeClaimFarmFreeGifts() {
 
 // maybeClaimRanchDailyBenefit runs inside the ranch scene and claims slot 6 free daily gifts.
 func (a *Automation) maybeClaimRanchDailyBenefit() {
-	if !a.opts.DoTasks || a.client == nil {
+	if !a.opts.DoRanchTasks || a.client == nil {
 		return
 	}
 	day := activityDayKey(a.client.ServerNowSec())

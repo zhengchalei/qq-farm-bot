@@ -247,6 +247,13 @@ func normalizeAccount(account *Account) {
 		account.Options.DoTasks = true
 		account.OptionsVersion = 8
 	}
+	if account.OptionsVersion < 9 {
+		// Version 8 accounts used one shared DoTasks switch for farm and ranch; split it into
+		// independent farm/ranch toggles while preserving the previous choice.
+		account.Options.DoFarmTasks = account.Options.DoTasks
+		account.Options.DoRanchTasks = account.Options.DoTasks
+		account.OptionsVersion = 9
+	}
 	if account.CreatedAt.IsZero() {
 		account.CreatedAt = time.Now()
 	}

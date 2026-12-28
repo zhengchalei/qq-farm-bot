@@ -59,8 +59,12 @@ type Options struct {
 	// DoTravel runs the pet-travel loop: claims starter bag/letters/settlement and starts a
 	// trip with an idle dog, the best food and an optional owned toy.
 	DoTravel bool
-	// DoTasks claims completed farm and ranch daily/growth tasks and activity chest rewards.
-	DoTasks bool
+	// DoFarmTasks claims completed farm daily/growth tasks, activity chest rewards and the
+	// farm mall daily free gift.
+	DoFarmTasks bool
+	// DoRanchTasks claims ranch daily/growth tasks and the ranch daily benefit while in the
+	// ranch scene.
+	DoRanchTasks bool
 	// FriendInterval is the minimum pause between friend patrol rounds.
 	FriendInterval time.Duration
 	// RanchInterval is the minimum pause between ranch patrol rounds.
@@ -97,7 +101,8 @@ func DefaultOptions() Options {
 		DoRanch:        true,
 		DoQingmeiWine:  true,
 		DoTravel:       true,
-		DoTasks:        true,
+		DoFarmTasks:    true,
+		DoRanchTasks:   true,
 		FriendInterval: 180 * time.Second,
 		RanchInterval:  defaultRanchInterval,
 		Logger:         logx.New("auto"),
@@ -184,6 +189,9 @@ type Automation struct {
 	lastTravelCheck    time.Time
 	travelBackoffUntil time.Time
 	travelInitialTried bool
+	// 川蜀纪行战令（成长基金）领取节奏；Patrol-owned。
+	lastTravelPassCheck time.Time
+	travelPassBackoff   time.Time
 	// Farm/ranch daily task check pacing; Patrol-owned.
 	lastFarmTaskCheck  time.Time
 	farmTaskBackoff    time.Time
@@ -200,6 +208,12 @@ type Automation struct {
 	lastRareShopCheck    time.Time
 	rareShopBackoffUntil time.Time
 	rareShopDay          string
+	// Active activity cache shown on the console; Patrol writes it and status readers copy it
+	// under activityMu. Refreshed from ActivityService.List every 15 minutes.
+	lastActivityStatus    time.Time
+	activityStatusBackoff time.Time
+	activityMu            sync.RWMutex
+	activeActivities      []ActivitySummary
 	// knownFriendGIDs is the in-memory union of persisted and visitor-discovered friend GIDs.
 	knownFriendGIDs map[int64]bool
 }
@@ -466,8 +480,11 @@ func (a *Automation) Patrol() (*Analysis, error) {
 		}()
 	}
 
+	// Refresh the cached active activity list so the console shows current farm/ranch events.
+	a.maybeRefreshActiveActivities()
+
 	// Daily farm tasks and activity chests run in the farm scene.
-	if a.opts.DoTasks {
+	if a.opts.DoFarmTasks {
 		func() {
 			defer func() {
 				if r := recover(); r != nil {
@@ -479,7 +496,7 @@ func (a *Automation) Patrol() (*Analysis, error) {
 	}
 
 	// Farm mall free daily gifts and the daily 黑布林点券礼包 also run in the farm scene.
-	if a.opts.DoTasks {
+	if a.opts.DoFarmTasks {
 		func() {
 			defer func() {
 				if r := recover(); r != nil {
@@ -534,6 +551,7 @@ func (a *Automation) Patrol() (*Analysis, error) {
 				}
 			}()
 			a.maybePetTravel()
+			a.maybeClaimTravelPass()
 		}()
 	}
 
