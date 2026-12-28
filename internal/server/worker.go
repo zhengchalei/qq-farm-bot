@@ -165,9 +165,14 @@ func newWorker(mgr *Manager, account *Account) *Worker {
 	return w
 }
 
-// newLogger returns a component logger whose entries also land in this worker's log ring.
+// newLogger returns a component logger whose meaningful entries also land in this worker's log
+// ring. Debug traces, TSDK runtime warnings, and probe setup chatter stay out of the console so
+// only real operations and actionable warnings are shown.
 func (w *Worker) newLogger(tag string) *logx.Logger {
 	return logx.NewWithSink(tag, func(entry logx.Entry) {
+		if isNoisyLog(entry) {
+			return
+		}
 		w.mu.Lock()
 		w.logs = append(w.logs, entry)
 		if len(w.logs) > workerLogLimit {
@@ -306,8 +311,9 @@ func (w *Worker) setWaiting(message string) {
 
 // connectWith dials the gateway with code and starts automation on success.
 // A 400 handshake means the QQ code is invalid or expired and parks the worker in waiting_code;
-// other failures use the reconnect ladder with the same code. connMu serializes attempts, and
-// codeGen invalidates reconnect timers scheduled for a superseded code.
+// transient failures before a session is established use the reconnect ladder with the same
+// code while it may still be valid. connMu serializes attempts, and codeGen invalidates
+// reconnect timers scheduled for a superseded code.
 func (w *Worker) connectWith(code string) bool {
 	w.connMu.Lock()
 	defer w.connMu.Unlock()
@@ -426,7 +432,10 @@ func (w *Worker) scheduleReconnect() {
 	w.newLogger("server").Infof("%d 秒后尝试重连（第 %d/%d 次）", int(delay.Seconds()), attempt, len(ladder))
 }
 
-// handleClientClose reacts to an unexpected drop of the active session by reconnecting.
+// handleClientClose reacts to an unexpected drop of the active session. QQ login codes expire
+// within a couple of minutes and cannot be reused to resume a dropped session, so retrying the
+// reconnect ladder with the old code only produces HTTP 400 noise; park in waiting_code and ask
+// for a fresh scan instead.
 func (w *Worker) handleClientClose(client *gateway.Client, reason string) {
 	w.mu.Lock()
 	if w.client != client || w.stopping || w.closed {
@@ -434,11 +443,10 @@ func (w *Worker) handleClientClose(client *gateway.Client, reason string) {
 		return
 	}
 	w.client = nil
-	w.lastError = "连接断开：" + reason
 	w.mu.Unlock()
 	w.stopAutomation()
-	w.newLogger("server").Warnf("连接断开：%s", reason)
-	w.scheduleReconnect()
+	message := fmt.Sprintf("连接已断开（%s），旧登录 code 已失效，请重新扫码登录", reason)
+	w.setWaiting(message)
 }
 
 // startAutomation builds and starts the patrol loop from the account's current settings.

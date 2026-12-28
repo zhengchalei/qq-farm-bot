@@ -376,7 +376,7 @@ func (a *Automation) patrolRanch() {
 		if maint.Bag != nil {
 			vouchers = int(maint.Bag.counts[1007])
 		}
-		a.logger.Infof("牧场状态：栏舍 %d，动物 %d（可产%d/可收%d/可喂%d），牧草机 %d/%d，背包 幼崽%d/牧草%d/罐头%d/金券%d",
+		a.logger.Debugf("牧场状态：栏舍 %d，动物 %d（可产%d/可收%d/可喂%d），牧草机 %d/%d，背包 幼崽%d/牧草%d/罐头%d/金券%d",
 			len(ranches), totalAnimals, canProduce, canHarvest, canFeed, feedCount, feedCap, cubs, grass, cans, vouchers)
 	}
 	// Ranch daily/growth tasks and the free ranch daily benefit run in the ranch scene just

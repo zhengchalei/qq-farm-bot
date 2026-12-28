@@ -242,7 +242,7 @@ func (a *Automation) maybeClaimActivitySeeds(actions *[]string) {
 		if daily := queryReply.GetData().GetQingmeiDailySeed(); daily != nil && daily.GetClaimed() {
 			a.activityClaimDay = day
 			a.activityNextCheck = time.Time{}
-			a.logger.Infof("活动领种：今日%s已领取", seedName)
+			a.logger.Debugf("活动领种：今日%s已领取", seedName)
 			return
 		}
 	} else {
@@ -259,7 +259,7 @@ func (a *Automation) maybeClaimActivitySeeds(actions *[]string) {
 		if isAlreadyClaimedErr(err) {
 			a.activityClaimDay = day
 			a.activityNextCheck = time.Time{}
-			a.logger.Infof("活动领种：今日%s已领取", seedName)
+			a.logger.Debugf("活动领种：今日%s已领取", seedName)
 			return
 		}
 		a.logger.Warnf("活动领种：领取%s失败，%d 分钟后重试：%v", seedName, int(activityClaimRetry.Minutes()), err)

@@ -124,7 +124,7 @@ func (a *Automation) maybeBuyRareShopSeeds() {
 			slotText = append(slotText, fmt.Sprintf("#%d:%s×%d/%d@%d(币%d)", slot.GetIndex(), a.store.SeedName(slot.GetItemId()),
 				slot.GetItemCount(), slot.GetBoughtCount(), slot.GetPrice(), slot.GetPriceId()))
 		}
-		a.logger.Infof("稀有商店：货架 %d 格，金币余额 %d，可买 %d 格 %s", len(goods), gold, len(buys), strings.Join(slotText, " "))
+		a.logger.Debugf("稀有商店：货架 %d 格，金币余额 %d，可买 %d 格 %s", len(goods), gold, len(buys), strings.Join(slotText, " "))
 	}
 	if len(buys) == 0 {
 		a.logger.Debugf("稀有商店：暂无可购买的金币稀有种子")

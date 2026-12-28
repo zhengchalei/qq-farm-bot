@@ -6,9 +6,9 @@
 
 - 游戏客户端升级后，服务端如果仍用旧 `clientVersion` 登录，**服务端会按旧客户端下发数据**：
   - 典型症状：`特惠商城` 只返回旧的 7 个商品，`黑布林点券礼包`、`黑布林钻石礼包` 等新商品完全不出现，看起来像商城筛选逻辑写错。
-  - 实际原因：线上客户端已是 `1.18.2.24_20261218`，而 Go 服务端还在用 `1.18.0.6_20261201`，同时 `assets/tsdk.wasm` 也是旧版。
+  - 实际原因：线上客户端已是 `1.18.2.25_20261218`，而 Go 服务端还在用旧版 `1.18.2.24_20261218` / `1.18.0.6_20261201`，同时旧版 `assets/tsdk.wasm` 也可能不匹配。
 - 更新客户端版本时必须同步以下位置，缺一不可：
-  1. `internal/gateway/config.go` 的 `DefaultClientVersion`（当前参考值：`1.18.2.24_20261218`）
+  1. `internal/gateway/config.go` 的 `DefaultClientVersion`（当前参考值：`1.18.2.25_20261218`）和 `src/config.js` 的 `clientVersion`
   2. `cmd/farmd/main.go` 的 `defaultTSDKVersion` 与 `defaultTSDKSHA256`
   3. `assets/tsdk.wasm`（必须与版本号成对；当前 QQ 版：`v3.9.0.1797539261`，sha256 `788149d355a1e16252cc38e6f1cbad2af1a8b2ea56aa43288348d2138e66a60a`，160821 字节）
   4. `internal/tsdk/tsdk_test.go` 的测试版本号/摘要
@@ -44,7 +44,9 @@
 
 ## 登录 code、重登与部署注意事项
 
-- 登录 code 有效期约 2 分钟；bot 重启/重建后旧 code 通常已过期，账号会进入 `waiting_code`，需要用户**彻底关闭并重新打开 QQ经典农场小程序**（不是最小化/切后台）才会生成新 code。
+- 登录 code 有效期约 2 分钟（同一 code 在有效期内可重复建立会话，过期后任何重连都会 HTTP 400）；bot 重启/重建后旧 code 通常已过期，账号会进入 `waiting_code`，需要用户**彻底关闭并重新打开 QQ经典农场小程序**（不是最小化/切后台）才会生成新 code。
+- 已建立的会话意外断开（网络抖动、心跳超时、被踢下线）后，**不要用旧 code 走重连阶梯**：会话通常已运行很久，旧 code 早已过期，重试只会连续报 HTTP 400 并刷屏。当前实现是 `handleClientClose` 直接进入 `waiting_code` 并提示重新扫码；重连阶梯只用于首次连接/启动阶段的临时网络失败。
+- 网页控制台只应展示有意义的操作与告警：`logx.Entry.Level == "debug"` 的协议明细和空巡田摘要不得进入账号日志环（`Worker.newLogger` 的 sink）和全局日志环（`Manager.Start` 的 listener）。新增日志时，无操作的周期摘要用 `Debugf`，只有实际执行了操作或需要用户处理的情况才用 `Infof`/`Warnf`。
 - 只关聊天窗口或把小程序切后台，内存里还是旧 code，`scripts/mem-scan-code.py` 会一直扫不到“新候选”。
 - 扫描 code 时要把历史 `data/session-candidates.json` 和最近用过的 code 加入 `--exclude`，否则容易把旧 code 当新 code 提交，触发 HTTP 400。
 - 同一个 code 不要并发使用（会互踢或 HTTP 400/握手失败）；提交后等 10~15 秒再查状态。

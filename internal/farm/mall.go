@@ -128,7 +128,7 @@ func (a *Automation) claimFreeDailyGifts(slotType int32, manualOpen bool, sceneI
 	}
 	free := freeDailyGifts(goods)
 	if len(free) == 0 {
-		a.logger.Infof("%s：今日暂无可领取的免费福利（槽位%d 商品%d个：%s）", label, slotType, len(goods), a.mallGoodsSummary(goods, 10))
+		a.logger.Debugf("%s：今日暂无可领取的免费福利", label)
 		return 0, false
 	}
 	for _, g := range free {
@@ -242,16 +242,12 @@ func (a *Automation) maybeBuyActivitySeedPack() {
 	if !a.activityPackNext.IsZero() && now.Before(a.activityPackNext) {
 		return
 	}
-	totalGoods := 0
-	summaryParts := []string{}
 	for _, slot := range []int32{activityMallSlot, farmMallSlot} {
 		goods, err := GetMallGoods(a.client, slot, true, farmSceneMallID)
 		if err != nil {
 			a.logger.Warnf("活动：读取商城槽位 %d 失败：%v", slot, err)
 			continue
 		}
-		totalGoods += len(goods)
-		summaryParts = append(summaryParts, fmt.Sprintf("槽%d:%s", slot, a.mallGoodsSummary(goods, 20)))
 		offer, seedCount := findActivitySeedPackOffer(goods)
 		if offer == nil {
 			continue
@@ -274,9 +270,7 @@ func (a *Automation) maybeBuyActivitySeedPack() {
 	}
 	// No offer (already bought / not running): check again next day.
 	a.activityPackDay = day
-	a.logger.Infof("活动：商城今日没有可购买的黑布林点券礼包（共 %d 个商品：%s）",
-		totalGoods, strings.Join(summaryParts, " | "))
-	_ = day
+	a.logger.Debugf("活动：商城今日没有可购买的黑布林点券礼包")
 }
 
 // ProbeMallScenes checks the activity mall slot under every scene id and manual-open flag.

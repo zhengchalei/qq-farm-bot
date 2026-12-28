@@ -372,7 +372,7 @@ func (a *Automation) Patrol() (*Analysis, error) {
 	}
 	analysis := Analyze(reply.Lands, a.client.ServerNowSec())
 	count := a.patrolCount.Add(1)
-	a.logger.Infof("巡田 #%d：%s", count, analysis.Summary())
+	a.logger.Debugf("巡田 #%d：%s", count, analysis.Summary())
 	a.lastAnalysis.Store(analysis)
 
 	careIDs := UniqueIDs(analysis.NeedWeed, analysis.NeedBug, analysis.NeedWater)
@@ -699,7 +699,7 @@ func (a *Automation) chooseSeed(landCount int64) (*SeedCandidate, error) {
 	if best.Source == "shop" {
 		source = fmt.Sprintf("商店 %d 金币", best.Price)
 	}
-	a.logger.Infof("选种：%s（%s，需Lv%d，约%.1f经验/时，生长%s）",
+	a.logger.Debugf("选种：%s（%s，需Lv%d，约%.1f经验/时，生长%s）",
 		best.Name, source, best.RequiredLevel, best.ExpPerHour, FormatDuration(a.store.GrowSec(best.SeedID)))
 	return best, nil
 }

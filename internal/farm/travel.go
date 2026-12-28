@@ -520,7 +520,11 @@ func (a *Automation) maybePetTravel() {
 			a.travelInitialTried = true
 		} else {
 			if updated, ierr := claimTravelInitialItem(a.client); ierr != nil {
-				a.logger.Debugf("狗狗出游：领取见面礼失败（稍后重试）：%v", ierr)
+				if strings.Contains(ierr.Error(), "1049017") || strings.Contains(ierr.Error(), "已领取") {
+					a.travelInitialTried = true
+				} else {
+					a.logger.Debugf("狗狗出游：领取见面礼失败（稍后重试）：%v", ierr)
+				}
 			} else {
 				a.travelInitialTried = true
 				if updated != nil {

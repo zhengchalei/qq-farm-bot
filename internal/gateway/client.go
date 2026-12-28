@@ -13,6 +13,7 @@ import (
 	"time"
 
 	"github.com/gorilla/websocket"
+	"google.golang.org/protobuf/encoding/protowire"
 	"google.golang.org/protobuf/proto"
 
 	"qqfarm/internal/logx"
@@ -226,11 +227,20 @@ func (c *Client) Connect(code string) error {
 		return fmt.Errorf("websocket dial failed: %w", err)
 	}
 	conn.SetReadLimit(16 * 1024 * 1024)
+	// Protocol-level pong counts as inbound traffic for the idle detector; without it a long
+	// stretch of quiet pings could look like a silent connection.
+	conn.SetPongHandler(func(string) error {
+		c.mu.Lock()
+		c.lastInbound = time.Now()
+		c.mu.Unlock()
+		return nil
+	})
 
 	c.mu.Lock()
 	c.conn = conn
 	c.mu.Unlock()
 	go c.readLoop(conn)
+	go c.wsPingLoop(conn)
 
 	if err := c.sendLogin(version); err != nil {
 		c.closeInternal("登录失败", true)
@@ -573,13 +583,21 @@ func (c *Client) handleNotify(msg *pb.Message) {
 			return
 		}
 		basic := notify.Basic
+		// The server now sends partial BasicNotify payloads (for example level/exp only);
+		// proto3 scalar fields omitted on the wire decode as zero, so only apply fields that
+		// were actually present instead of zeroing the gold balance.
+		hasLevel, hasExp, hasGold := basicInfoFieldPresence(body)
 		c.mu.Lock()
 		oldLevel := c.state.Level
-		if basic.Level > 0 {
+		if hasLevel && basic.Level > 0 {
 			c.state.Level = basic.Level
 		}
-		c.state.Gold = basic.Gold
-		c.state.Exp = basic.Exp
+		if hasGold {
+			c.state.Gold = max64(0, basic.Gold)
+		}
+		if hasExp {
+			c.state.Exp = max64(0, basic.Exp)
+		}
 		newLevel := c.state.Level
 		c.mu.Unlock()
 		if newLevel != oldLevel {
@@ -589,6 +607,52 @@ func (c *Client) handleNotify(msg *pb.Message) {
 			go cb(basic)
 		}
 	}
+}
+
+// basicInfoFieldPresence reports which profile fields were actually present on the wire in a
+// BasicNotify body (outer field 1 = BasicInfo with level=3, exp=4, gold=5).
+func basicInfoFieldPresence(body []byte) (hasLevel, hasExp, hasGold bool) {
+	b := body
+	for len(b) > 0 {
+		num, typ, n := protowire.ConsumeTag(b)
+		if n < 0 {
+			return
+		}
+		b = b[n:]
+		if typ == protowire.BytesType && num == 1 {
+			payload, m := protowire.ConsumeBytes(b)
+			if m < 0 {
+				return
+			}
+			for len(payload) > 0 {
+				fieldNum, fieldType, fn := protowire.ConsumeTag(payload)
+				if fn < 0 {
+					return
+				}
+				payload = payload[fn:]
+				fv := protowire.ConsumeFieldValue(fieldNum, fieldType, payload)
+				if fv < 0 {
+					return
+				}
+				payload = payload[fv:]
+				switch fieldNum {
+				case 3:
+					hasLevel = true
+				case 4:
+					hasExp = true
+				case 5:
+					hasGold = true
+				}
+			}
+			return
+		}
+		m := protowire.ConsumeFieldValue(num, typ, b)
+		if m < 0 {
+			return
+		}
+		b = b[m:]
+	}
+	return
 }
 
 // pickTotal applies a delta only when the notification carries no absolute total.
@@ -607,10 +671,36 @@ func max64(a, b int64) int64 {
 	return b
 }
 
+// wsPingLoop sends a WebSocket protocol-level ping every 15 seconds to keep intermediate NAT
+// mappings alive and to give the idle detector a cheap inbound signal (pong). It writes control
+// frames only and never blocks the business lane.
+func (c *Client) wsPingLoop(conn *websocket.Conn) {
+	ticker := time.NewTicker(15 * time.Second)
+	defer ticker.Stop()
+	for {
+		select {
+		case <-c.done:
+			return
+		case <-ticker.C:
+		}
+		c.mu.Lock()
+		current := c.conn == conn && c.ready
+		c.mu.Unlock()
+		if !current {
+			return
+		}
+		if err := conn.WriteControl(websocket.PingMessage, nil, time.Now().Add(10*time.Second)); err != nil {
+			c.logger.Debugf("WebSocket ping 失败: %v", err)
+			return
+		}
+	}
+}
+
 // heartbeatLoop sends UserService.Heartbeat every interval, syncing server time and versions.
 // The gateway can silently stop answering on a half-open socket (no FIN and no Kickout frame),
 // so two consecutive heartbeat failures or 80 seconds without any inbound frame force a close;
-// the owner's onClose callback then schedules a reconnect or parks the account in waiting_code.
+// the owner's onClose callback then parks the account in waiting_code and asks for a fresh
+// login code because QQ login codes expire within a couple of minutes and cannot resume a session.
 func (c *Client) heartbeatLoop() {
 	ticker := time.NewTicker(c.cfg.HeartbeatInterval)
 	defer ticker.Stop()

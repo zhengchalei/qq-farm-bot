@@ -23,7 +23,7 @@ const DATA_DIR = process.env.FARM_DATA_DIR ? path.resolve(process.env.FARM_DATA_
 const CONFIG = {
   serverUrl: 'wss://gate-obt.nqf.qq.com/prod/ws',
   // Client version verified together with assets/tsdk.wasm (v3.9.0.1793764291).
-  clientVersion: '1.18.0.6_20261201',
+  clientVersion: '1.18.2.25_20261218',
   platform: 'qq',
   os: 'iOS',
 

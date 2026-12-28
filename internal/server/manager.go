@@ -301,6 +301,10 @@ func (m *Manager) gatewayConfigFor(logger *logx.Logger) gateway.Config {
 // Start registers the global log ring and starts every enabled account worker.
 func (m *Manager) Start() {
 	m.unlisten = logx.AddListener(func(entry logx.Entry) {
+		// The page only shows meaningful operations and actionable warnings.
+		if isNoisyLog(entry) {
+			return
+		}
 		m.logsMu.Lock()
 		m.logs = append(m.logs, entry)
 		if len(m.logs) > 200 {
