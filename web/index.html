@@ -106,8 +106,8 @@
   }
   .token-label { color: var(--muted); font-size: 12px; white-space: nowrap; }
 
-  input, select, button { font: inherit; color: inherit; }
-  input[type=password], input[type=text], select {
+  input, select, button, textarea { font: inherit; color: inherit; }
+  input[type=password], input[type=text], select, textarea {
     background: rgba(5, 13, 10, 0.62);
     border: 1px solid var(--border);
     border-radius: 10px;
@@ -116,8 +116,9 @@
     transition: border-color .18s, box-shadow .18s, background .18s;
   }
   input[type=password], input[type=text] { min-width: 190px; }
-  input::placeholder { color: var(--faint); }
-  input:focus, select:focus {
+  textarea { min-width: 280px; min-height: 96px; resize: vertical; line-height: 1.55; }
+  input::placeholder, textarea::placeholder { color: var(--faint); }
+  input:focus, select:focus, textarea:focus {
     border-color: rgba(74, 222, 128, 0.55);
     box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.12);
     background: rgba(5, 13, 10, 0.82);
@@ -276,6 +277,10 @@
   .qr-info ol li::marker { color: var(--accent); font-weight: 600; }
 
   .manual-form { display: flex; gap: 9px; flex-wrap: wrap; align-items: center; margin-top: 12px; }
+  .gift-result { margin-top: 10px; display: grid; gap: 6px; font-size: 12.5px; }
+  .gift-row { padding: 7px 10px; border-radius: 10px; background: rgba(5, 13, 10, 0.38); border: 1px solid rgba(148, 233, 184, 0.10); }
+  .gift-row.ok { color: #bbf7d0; border-color: rgba(74, 222, 128, 0.22); }
+  .gift-row.fail { color: #fecaca; border-color: rgba(248, 113, 113, 0.22); }
 
   /* ---------- account cards ---------- */
   .accounts-head {
@@ -655,6 +660,7 @@
     <button id="btnRefresh">↻ 刷新状态</button>
     <button id="btnQrNew" class="primary">＋ 扫码添加账号</button>
     <button id="btnManualToggle">手动添加（填写 code）</button>
+    <button id="btnGiftToggle">🎁 口令码兑换</button>
     <button id="btnReloadCfg">重载配置表</button>
     <span id="capHint" class="hint"></span>
   </div>
@@ -668,6 +674,17 @@
       <button id="btnManualAdd" class="primary">验证并添加</button>
       <span class="hint">添加后固定按「活动种子优先，否则最高等级作物」自动选种。</span>
     </div>
+  </div>
+
+  <div id="giftPanel" class="panel">
+    <div class="panel-title">🎁 口令码兑换</div>
+    <div class="hint">每行一个口令码（也可用逗号分隔）；会按顺序发送到所选账号，等同于游戏内「设置 → 口令码兑换」。</div>
+    <div class="manual-form" style="align-items:flex-start">
+      <select id="giftAccount" style="min-width:200px"></select>
+      <textarea id="giftCodes" placeholder="每行一个口令码，例如：&#10;开饭了老友&#10;回来蹭饭啦" autocomplete="off"></textarea>
+      <button id="btnGiftRedeem" class="primary">开始兑换</button>
+    </div>
+    <div id="giftResult" class="gift-result mono"></div>
   </div>
 
   <div id="napcatPanel" class="panel">
@@ -953,8 +970,22 @@
     </div>`;
   }
 
+  function renderGiftAccounts(accounts) {
+    const sel = $('giftAccount');
+    if (!sel) return;
+    const cur = sel.value;
+    const opts = accounts.map((a) => `<option value="${esc(a.id)}">${esc(a.label || a.name || a.id)}（${esc(STATE_TEXT[a.state] || a.state)}）</option>`).join('');
+    if (sel.dataset.opts !== opts) {
+      sel.innerHTML = opts;
+      sel.dataset.opts = opts;
+      if (cur && accounts.some((a) => a.id === cur)) sel.value = cur;
+    }
+    $('btnGiftRedeem').disabled = !accounts.length;
+  }
+
   function renderAccounts(accounts, s) {
     const box = $('accounts');
+    renderGiftAccounts(accounts);
     $('accountsHint').textContent = accounts.length ? `共 ${accounts.length} 个账号，每 3 秒自动刷新` : '';
     if (!accounts.length) {
       const ready = s.napcat && s.napcat.configured;
@@ -1144,6 +1175,33 @@
     }
   }
 
+  async function redeemGiftCodes() {
+    const accountId = $('giftAccount').value;
+    const raw = $('giftCodes').value;
+    const codes = raw.split(/[\n,，、;；]+/).map((s) => s.trim()).filter(Boolean);
+    if (!accountId) { showError('请先添加账号'); return; }
+    if (!codes.length) { showError('请输入口令码'); return; }
+    const btn = $('btnGiftRedeem');
+    btn.disabled = true; btn.textContent = `兑换中…(${codes.length})`;
+    showError('');
+    $('giftResult').innerHTML = '<span class="muted">正在逐个兑换，请稍候…</span>';
+    try {
+      const data = await api(`/api/accounts/${encodeURIComponent(accountId)}/giftcode`, { method: 'POST', body: { codes } });
+      const rows = (data.results || []).map((r) => {
+        const rewards = (r.rewards || []).map((it) => `${it.name || ('物品#' + it.id)}×${it.count}`).join('、');
+        const detail = r.ok ? (rewards ? `${r.message}：${rewards}` : r.message) : r.message;
+        return `<div class="gift-row ${r.ok ? 'ok' : 'fail'}">${r.ok ? '✅' : '⚠'} <b>${esc(r.code)}</b> — ${esc(detail)}</div>`;
+      }).join('');
+      $('giftResult').innerHTML = rows + `<div class="hint">成功 ${data.successCount || 0} 个，失败 ${data.failedCount || 0} 个</div>`;
+      await refreshStatus();
+    } catch (e) {
+      $('giftResult').innerHTML = '';
+      showError(e.message);
+    } finally {
+      btn.disabled = false; btn.textContent = '开始兑换';
+    }
+  }
+
   async function reloadConfig() {
     $('btnReloadCfg').disabled = true;
     try {
@@ -1159,6 +1217,8 @@
   $('btnQrNew').addEventListener('click', () => startNapcat('', ''));
   $('btnQrCancel').addEventListener('click', cancelTask);
   $('btnManualToggle').addEventListener('click', () => $('manualPanel').classList.toggle('show'));
+  $('btnGiftToggle').addEventListener('click', () => $('giftPanel').classList.toggle('show'));
+  $('btnGiftRedeem').addEventListener('click', redeemGiftCodes);
   $('btnManualAdd').addEventListener('click', submitManualAdd);
   $('btnReloadCfg').addEventListener('click', reloadConfig);
   $('accounts').addEventListener('click', onAccountsClick);

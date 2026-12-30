@@ -181,6 +181,7 @@ python scripts/get-code.py
 | `PATCH /api/accounts/{id}` `{enabled?, options?, label?, uin?, strategy?}` | 启用/停用、编辑全部自动化开关、备注、绑定 UIN |
 | `DELETE /api/accounts/{id}` | 删除账号并停止其 Worker |
 | `POST /api/admin/reload-config` | 热重载 `gameConfig/*.json` |
+| `POST /api/accounts/{id}/giftcode` `{code? / codes?}` | 口令码兑换（游戏内「设置 → 口令码兑换」），支持一次提交多个码，按顺序兑换并返回每个码的奖励/失败原因 |
 | `POST /api/accounts/{id}/probe-mall` `{slots?, scene?}` | 诊断：读取商城指定槽位 |
 | `POST /api/accounts/{id}/probe-commerce` | 诊断：读取商城场景与商店服务信息 |
 | `POST /api/accounts/{id}/probe-activity` | 诊断：读取当前活动元数据 |

@@ -569,6 +569,26 @@ func (w *Worker) SubmitCode(code string) error {
 	return nil
 }
 
+// RedeemGiftCode redeems one gift code on the account's live connection and fills reward names.
+func (w *Worker) RedeemGiftCode(code string) (*farm.GiftCodeResult, error) {
+	w.mu.Lock()
+	client := w.client
+	w.mu.Unlock()
+	if client == nil || !client.IsConnected() {
+		return nil, errors.New("账号当前未连接")
+	}
+	result, err := farm.RedeemGiftCode(client, code)
+	if err != nil {
+		return nil, err
+	}
+	for i := range result.Rewards {
+		if name := w.mgr.gamecfg.ItemName(result.Rewards[i].ID); name != "" {
+			result.Rewards[i].Name = name
+		}
+	}
+	return result, nil
+}
+
 // ProbeMall reads selected mall slots on the live client for diagnostics.
 func (w *Worker) ProbeMall(slots []int32) ([]string, error) {
 	w.mu.Lock()

@@ -9,6 +9,7 @@ import (
 	"strings"
 	"time"
 
+	"qqfarm/internal/farm"
 	"qqfarm/internal/logx"
 	"qqfarm/web"
 )
@@ -36,6 +37,7 @@ func NewAPIHandler(mgr *Manager, adminToken string) *APIHandler {
 	h.mux.Handle("GET /api/napcat/login/{id}", h.auth(http.HandlerFunc(h.handleNapcatPoll)))
 	h.mux.Handle("POST /api/napcat/login/{id}/cancel", h.auth(http.HandlerFunc(h.handleNapcatCancel)))
 	h.mux.Handle("POST /api/admin/reload-config", h.auth(http.HandlerFunc(h.handleReloadConfig)))
+	h.mux.Handle("POST /api/accounts/{id}/giftcode", h.auth(http.HandlerFunc(h.handleRedeemGiftCode)))
 	h.mux.Handle("POST /api/accounts/{id}/probe-mall", h.auth(http.HandlerFunc(h.handleProbeMall)))
 	h.mux.Handle("POST /api/accounts/{id}/probe-commerce", h.auth(http.HandlerFunc(h.handleProbeCommerce)))
 	h.mux.Handle("POST /api/accounts/{id}/probe-activity", h.auth(http.HandlerFunc(h.handleProbeActivity)))
@@ -239,6 +241,65 @@ func (h *APIHandler) handleNapcatCancel(w http.ResponseWriter, r *http.Request) 
 		return
 	}
 	writeOK(w, map[string]any{"cancelled": true})
+}
+
+// handleRedeemGiftCode redeems one or more gift codes (口令码兑换) sequentially on the account.
+func (h *APIHandler) handleRedeemGiftCode(w http.ResponseWriter, r *http.Request) {
+	id := r.PathValue("id")
+	var body struct {
+		Code  string   `json:"code"`
+		Codes []string `json:"codes"`
+	}
+	if err := decodeBody(r, &body); err != nil {
+		writeError(w, http.StatusBadRequest, err)
+		return
+	}
+	codes := make([]string, 0, len(body.Codes)+1)
+	seen := map[string]bool{}
+	add := func(raw string) {
+		code := strings.TrimSpace(raw)
+		if code != "" && !seen[code] {
+			seen[code] = true
+			codes = append(codes, code)
+		}
+	}
+	for _, code := range body.Codes {
+		add(code)
+	}
+	add(body.Code)
+	if len(codes) == 0 {
+		writeError(w, http.StatusBadRequest, errors.New("请输入口令码"))
+		return
+	}
+	if len(codes) > 50 {
+		writeError(w, http.StatusBadRequest, errors.New("一次最多兑换 50 个口令码"))
+		return
+	}
+	type result struct {
+		Code    string                `json:"code"`
+		OK      bool                  `json:"ok"`
+		Message string                `json:"message"`
+		Rewards []farm.GiftCodeReward `json:"rewards,omitempty"`
+	}
+	results := make([]result, 0, len(codes))
+	success := 0
+	for i, code := range codes {
+		res, err := h.mgr.RedeemGiftCode(id, code)
+		if err != nil {
+			results = append(results, result{Code: code, OK: false, Message: err.Error()})
+			continue
+		}
+		success++
+		results = append(results, result{Code: code, OK: true, Message: res.Message, Rewards: res.Rewards})
+		if i < len(codes)-1 {
+			time.Sleep(600 * time.Millisecond)
+		}
+	}
+	writeOK(w, map[string]any{
+		"results":      results,
+		"successCount": success,
+		"failedCount":  len(codes) - success,
+	})
 }
 
 // handleProbeMall reads mall slots on the account's live connection and returns diagnostics.

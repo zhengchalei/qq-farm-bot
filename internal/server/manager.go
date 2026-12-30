@@ -689,6 +689,21 @@ func (m *Manager) ProbeCommerce(id string) ([]string, error) {
 	return worker.ProbeCommerce()
 }
 
+// RedeemGiftCode redeems one gift code for an account's live connection.
+func (m *Manager) RedeemGiftCode(id, code string) (*farm.GiftCodeResult, error) {
+	m.mu.Lock()
+	worker := m.workers[id]
+	_, ok := m.accounts[id]
+	m.mu.Unlock()
+	if !ok {
+		return nil, errors.New("账号不存在")
+	}
+	if worker == nil {
+		return nil, errors.New("账号尚未启动")
+	}
+	return worker.RedeemGiftCode(code)
+}
+
 // ProbeActivities dumps active activity metadata for one account.
 func (m *Manager) ProbeActivities(id string) ([]string, error) {
 	m.mu.Lock()
