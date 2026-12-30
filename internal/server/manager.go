@@ -273,6 +273,17 @@ func normalizeAccount(account *Account) {
 		account.Options.DoRanch = false
 		account.OptionsVersion = 10
 	}
+	if account.OptionsVersion < 11 {
+		// Version 10 accounts predate QQ餐厅 automation: enable the restaurant chore switches.
+		account.Options.DoRestaurantClean = true
+		account.Options.DoRestaurantOrders = true
+		account.Options.DoRestaurantRestock = true
+		account.Options.DoRestaurantPlace = true
+		account.Options.DoRestaurantStaff = true
+		account.Options.DoRestaurantTasks = true
+		account.Options.DoRestaurantGifts = true
+		account.OptionsVersion = 11
+	}
 	if account.CreatedAt.IsZero() {
 		account.CreatedAt = time.Now()
 	}

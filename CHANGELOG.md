@@ -2,6 +2,12 @@
 
 ## 2026-12-30
 
+### QQ餐厅自动化
+- 新增 QQ餐厅（`restaurantpb`，场景 3）自动化：每 2 分钟切换到餐厅场景执行已开启的餐厅日常，再切回农场场景。
+- 7 个独立开关（控制台新增「🍽️ QQ餐厅」区块）：清理垃圾（`CleanTrash`）、订单结账（`ProcessOrders` 结清到点订单）、自动补货（按菜品成本计划，保留 10000 美食金币，预算够时一键补全，不够时优先补最缺的槽位）、上架/升级菜品（按已掌握菜谱与配餐自动填充空槽并升级更好菜品）、员工结算（兼职工资 `ClaimWage` + 雇佣结算 `ClaimEmploymentReward`）、餐厅任务（`TaskInfo(global_scene_id=3)` + 领取奖励）、餐厅商城免费福利（槽位 8/9 免费礼包）。
+- 新增 `gameConfig/RestaurantDishes.json`（菜品名称/类型/等级/成本/利润，来自官方客户端配置），用于补货预算与上架选择；账号配置升级到 optionsVersion 11，旧账号自动开启餐厅开关。
+- 通过 `protoc` 生成独立的 `internal/rpb/restaurantpb.pb.go`（避免与其他 `internal/pb` 消息同名冲突）。
+
 ### 免扫码自动续取登录 code
 - 新增 `NAPCAT_KEEP_LOGIN=true` 选项：扫码换取 code 后保留 NapCat 的 QQ 登录态（不再自动注销），并停用空闲注销巡检与停机注销。
 - 账号进入 `waiting_code`（例如重启、重建容器、掉线后旧 code 过期）时，`farmd` 自动通过 `qq-miniapp-openauth` 插件向常驻 QQ 会话请求新的农场 code，并走原有的「先验证再替换」流程重新连接，无需再重开农场小程序或内存扫描。

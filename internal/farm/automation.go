@@ -66,6 +66,15 @@ type Options struct {
 	// DoTravel runs the pet-travel loop: claims starter bag/letters/settlement and starts a
 	// trip with an idle dog, the best food and an optional owned toy.
 	DoTravel bool
+	// Restaurant chore switches (scene 3). When any is enabled the patrol switches into the
+	// restaurant scene on its own interval and restores the farm scene afterwards.
+	DoRestaurantClean   bool // clean trashes in the player's restaurant
+	DoRestaurantOrders  bool // check out due orders
+	DoRestaurantRestock bool // restock low dish slots within the 美食金币 budget
+	DoRestaurantPlace   bool // fill empty menu slots and upgrade active slots with better dishes
+	DoRestaurantStaff   bool // claim part-time wages and employment settlement rewards
+	DoRestaurantTasks   bool // claim completed restaurant daily/growth tasks
+	DoRestaurantGifts   bool // claim free daily gifts from the restaurant mall (slots 8/9)
 	// DoFarmTasks claims completed farm daily/growth tasks, activity chest rewards and the
 	// farm mall daily free gift.
 	DoFarmTasks bool
@@ -92,34 +101,41 @@ type Options struct {
 // stays disabled until the account explicitly opts in.
 func DefaultOptions() Options {
 	return Options{
-		Interval:       5 * time.Second,
-		Jitter:         3 * time.Second,
-		Strategy:       "highest",
-		DoCare:         true,
-		DoHarvest:      true,
-		DoRemove:       true,
-		DoPlant:        true,
-		DoBuy:          true,
-		DoFertilize:    true,
-		DoFriendHelp:   true,
-		DoSteal:        false,
-		DoMischief:     true,
-		DoActivitySeed: true,
-		DoRanchCollect: true,
-		DoRanchClean:   true,
-		DoRanchProduce: true,
-		DoRanchHarvest: true,
-		DoRanchRestock: true,
-		DoRanchGrass:   true,
-		DoRanchCans:    true,
-		DoRanchFeed:    true,
-		DoQingmeiWine:  true,
-		DoTravel:       true,
-		DoFarmTasks:    true,
-		DoRanchTasks:   true,
-		FriendInterval: 180 * time.Second,
-		RanchInterval:  defaultRanchInterval,
-		Logger:         logx.New("auto"),
+		Interval:            5 * time.Second,
+		Jitter:              3 * time.Second,
+		Strategy:            "highest",
+		DoCare:              true,
+		DoHarvest:           true,
+		DoRemove:            true,
+		DoPlant:             true,
+		DoBuy:               true,
+		DoFertilize:         true,
+		DoFriendHelp:        true,
+		DoSteal:             false,
+		DoMischief:          true,
+		DoActivitySeed:      true,
+		DoRanchCollect:      true,
+		DoRanchClean:        true,
+		DoRanchProduce:      true,
+		DoRanchHarvest:      true,
+		DoRanchRestock:      true,
+		DoRanchGrass:        true,
+		DoRanchCans:         true,
+		DoRanchFeed:         true,
+		DoQingmeiWine:       true,
+		DoTravel:            true,
+		DoRestaurantClean:   true,
+		DoRestaurantOrders:  true,
+		DoRestaurantRestock: true,
+		DoRestaurantPlace:   true,
+		DoRestaurantStaff:   true,
+		DoRestaurantTasks:   true,
+		DoRestaurantGifts:   true,
+		DoFarmTasks:         true,
+		DoRanchTasks:        true,
+		FriendInterval:      180 * time.Second,
+		RanchInterval:       defaultRanchInterval,
+		Logger:              logx.New("auto"),
 	}
 }
 
@@ -206,6 +222,10 @@ type Automation struct {
 	// 川蜀纪行战令（成长基金）领取节奏；Patrol-owned。
 	lastTravelPassCheck time.Time
 	travelPassBackoff   time.Time
+	// Restaurant (scene 3) patrol pacing and dish catalog cache; Patrol-owned.
+	lastRestaurantPatrol  time.Time
+	restaurantCatalog     *restaurantDishCatalog
+	restaurantCatalogTime time.Time
 	// Farm/ranch daily task check pacing; Patrol-owned.
 	lastFarmTaskCheck  time.Time
 	farmTaskBackoff    time.Time
@@ -569,8 +589,8 @@ func (a *Automation) Patrol() (*Analysis, error) {
 		}()
 	}
 
-	// Ranch patrol runs last so farm status updates and friend visits are never delayed by
-	// scene switching; it restores the farm scene before returning.
+	// Ranch patrol runs after farm duties so farm status updates and friend visits are never
+	// delayed by scene switching; it restores the farm scene before returning.
 	if a.ranchPatrolNeeded() && time.Since(a.lastRanchPatrol) >= a.opts.RanchInterval {
 		a.lastRanchPatrol = time.Now()
 		func() {
@@ -580,6 +600,19 @@ func (a *Automation) Patrol() (*Analysis, error) {
 				}
 			}()
 			a.patrolRanch()
+		}()
+	}
+
+	// Restaurant patrol switches into scene 3 on its own interval and restores the farm scene.
+	if a.restaurantPatrolNeeded() && time.Since(a.lastRestaurantPatrol) >= restaurantInterval {
+		a.lastRestaurantPatrol = time.Now()
+		func() {
+			defer func() {
+				if r := recover(); r != nil {
+					a.logger.Errorf("餐厅巡查异常: %v", r)
+				}
+			}()
+			a.patrolRestaurant()
 		}()
 	}
 	return analysis, nil

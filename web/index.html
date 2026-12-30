@@ -520,6 +520,7 @@
   }
   .zone-farm { border-color: rgba(74, 222, 128, 0.22); }
   .zone-ranch { border-color: rgba(251, 191, 36, 0.22); }
+  .zone-restaurant { border-color: rgba(96, 165, 250, 0.24); grid-column: 1 / -1; }
   .zone-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
   .zone-title { font-size: 14px; font-weight: 650; letter-spacing: 0.01em; }
   .zone-sub { display: grid; gap: 7px; padding-top: 9px; border-top: 1px dashed rgba(148, 233, 184, 0.10); }
@@ -768,6 +769,17 @@
       ] },
       { key: 'tasks', title: '📋 牧场任务与福利', items: [
         ['doRanchTasks', '牧场任务与每日福利', '领取牧场每日/成长任务，以及牧场每日免费福利（罐头等）'],
+      ] },
+    ] },
+    { key: 'restaurant', title: '🍽️ QQ餐厅', sections: [
+      { key: 'daily', title: '🍳 餐厅日常', items: [
+        ['doRestaurantClean', '清理垃圾', '自动清理自己餐厅里的垃圾并领取奖励'],
+        ['doRestaurantOrders', '订单结账', '自动为已到结账时间的顾客订单结账'],
+        ['doRestaurantRestock', '自动补货', '菜品库存不足时用美食金币自动补货（保留 10000 美食金币）'],
+        ['doRestaurantPlace', '上架菜品', '有空槽位时自动上架已掌握菜谱或合适的配餐，并升级更好的菜品'],
+        ['doRestaurantStaff', '员工结算', '自动领取兼职工资与雇佣结算奖励'],
+        ['doRestaurantTasks', '餐厅任务', '自动领取已完成的餐厅每日/成长任务奖励'],
+        ['doRestaurantGifts', '餐厅商城福利', '自动领取餐厅商城（槽位 8/9）的每日免费福利'],
       ] },
     ] },
   ];

@@ -59,6 +59,14 @@ type AccountOptions struct {
 	DoTasks      bool `json:"doTasks,omitempty"`
 	DoFarmTasks  bool `json:"doFarmTasks"`
 	DoRanchTasks bool `json:"doRanchTasks"`
+	// QQ餐厅 (scene 3) automation switches.
+	DoRestaurantClean   bool `json:"doRestaurantClean"`
+	DoRestaurantOrders  bool `json:"doRestaurantOrders"`
+	DoRestaurantRestock bool `json:"doRestaurantRestock"`
+	DoRestaurantPlace   bool `json:"doRestaurantPlace"`
+	DoRestaurantStaff   bool `json:"doRestaurantStaff"`
+	DoRestaurantTasks   bool `json:"doRestaurantTasks"`
+	DoRestaurantGifts   bool `json:"doRestaurantGifts"`
 }
 
 // DefaultAccountOptions enables every self-farm action plus friend help for a newly added
@@ -70,6 +78,8 @@ func DefaultAccountOptions() AccountOptions {
 		DoRanch: true, DoRanchCollect: true, DoRanchClean: true, DoRanchProduce: true, DoRanchHarvest: true,
 		DoRanchRestock: true, DoRanchGrass: true, DoRanchCans: true, DoRanchFeed: true,
 		DoQingmeiWine: true, DoTravel: true, DoFarmTasks: true, DoRanchTasks: true,
+		DoRestaurantClean: true, DoRestaurantOrders: true, DoRestaurantRestock: true, DoRestaurantPlace: true,
+		DoRestaurantStaff: true, DoRestaurantTasks: true, DoRestaurantGifts: true,
 	}
 }
 
@@ -508,6 +518,13 @@ func (w *Worker) startAutomation(client *gateway.Client) {
 	opts.DoTravel = account.Options.DoTravel
 	opts.DoFarmTasks = account.Options.DoFarmTasks
 	opts.DoRanchTasks = account.Options.DoRanchTasks
+	opts.DoRestaurantClean = account.Options.DoRestaurantClean
+	opts.DoRestaurantOrders = account.Options.DoRestaurantOrders
+	opts.DoRestaurantRestock = account.Options.DoRestaurantRestock
+	opts.DoRestaurantPlace = account.Options.DoRestaurantPlace
+	opts.DoRestaurantStaff = account.Options.DoRestaurantStaff
+	opts.DoRestaurantTasks = account.Options.DoRestaurantTasks
+	opts.DoRestaurantGifts = account.Options.DoRestaurantGifts
 	opts.FriendGIDs = append([]int64(nil), account.FriendGIDs...)
 	opts.OnFriendGIDs = func(gids []int64) { w.mgr.onFriendGIDs(account.ID, gids) }
 	if w.mgr.cfg.PatrolInterval > 0 {

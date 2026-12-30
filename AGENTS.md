@@ -36,6 +36,13 @@
   - `POST /api/accounts/{id}/probe-activity`
   - 这些接口只读、需要管理员 Token；排查时注意别高频刷接口。
 
+## QQ餐厅（场景 3）注意事项
+
+- 餐厅协议在 `proto/restaurantpb.proto`，Go 代码生成到独立包 `internal/rpb`（不要生成进 `internal/pb`，`SocialItem` 等消息名会和 `plantpb` 冲突）。重新生成需要 protoc（项目未内置，需下载 protoc 29.x 并配合 `protoc-gen-go`；`-I proto --go_opt=Mrestaurantpb.proto=qqfarm/internal/rpb;rpb --go_opt=Mcorepb.proto=qqfarm/internal/pb;pb --go_opt=Mshoppb.proto=qqfarm/internal/pb;pb`）。
+- 餐厅是独立场景 `global_scene_id=3`，所有餐厅 RPC 必须在切到场景 3 后发送，结束后必须切回场景 1（与牧场一致共享 `sceneNeedsFarm` 兜底）。
+- 菜品成本/名称来自 `gameConfig/RestaurantDishes.json`（由 fork 的 `restaurant/catalog.ts` 提取）；修改或更新菜品表后补货/上架计划会随 mtime 自动重载。`restaurantCoinReserve=10000` 为保留的美食金币（币种 1034）。
+- 餐厅开关为 `doRestaurantClean/Orders/Restock/Place/Staff/Tasks/Gifts`（optionsVersion 11 起默认开启）。
+
 ## 活动「琼酿换万金」注意事项
 
 - 活动组 `2026121700`；日种子节点 `2026121701`（领取 cmd=4，`field103.grant_id=5`，奖励 20017 种子 ×24；查询 cmd=7 在日种子节点不可用，会返回 `1034004 活动参数错误`）。
