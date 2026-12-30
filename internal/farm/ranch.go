@@ -291,8 +291,9 @@ func (a *Automation) patrolRanch() {
 
 	// Post-chore maintenance: place cubs, top up grass, use cans and feed animals.
 	maint := a.maintainRanches(ranches, facilities)
+	soldStacks := a.maybeSellRanchProducts()
 
-	parts := make([]string, 0, 8)
+	parts := make([]string, 0, 9)
 	if collected > 0 {
 		parts = append(parts, fmt.Sprintf("收产物%d栏", collected))
 	}
@@ -316,6 +317,9 @@ func (a *Automation) patrolRanch() {
 	}
 	if maint.Fed > 0 {
 		parts = append(parts, fmt.Sprintf("喂养%d", maint.Fed))
+	}
+	if soldStacks > 0 {
+		parts = append(parts, fmt.Sprintf("出售%d", soldStacks))
 	}
 	// Recompute totals after placement/feeding for the summary line.
 	totalAnimals = 0

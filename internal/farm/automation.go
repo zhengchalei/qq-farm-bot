@@ -75,6 +75,10 @@ type Options struct {
 	DoRestaurantStaff   bool // claim part-time wages and employment settlement rewards
 	DoRestaurantTasks   bool // claim completed restaurant daily/growth tasks
 	DoRestaurantGifts   bool // claim free daily gifts from the restaurant mall (slots 8/9)
+	// Auto-sell switches for bag items in each scene.
+	DoFarmSell       bool // sell non-event crop fruits from the farm bag for gold
+	DoRanchSell      bool // sell sellable ranch products from the ranch bag
+	DoRestaurantSell bool // sell sellable items from the restaurant bag
 	// DoFarmTasks claims completed farm daily/growth tasks, activity chest rewards and the
 	// farm mall daily free gift.
 	DoFarmTasks bool
@@ -131,6 +135,9 @@ func DefaultOptions() Options {
 		DoRestaurantStaff:   true,
 		DoRestaurantTasks:   true,
 		DoRestaurantGifts:   true,
+		DoFarmSell:          true,
+		DoRanchSell:         true,
+		DoRestaurantSell:    true,
 		DoFarmTasks:         true,
 		DoRanchTasks:        true,
 		FriendInterval:      180 * time.Second,
@@ -226,6 +233,9 @@ type Automation struct {
 	lastRestaurantPatrol  time.Time
 	restaurantCatalog     *restaurantDishCatalog
 	restaurantCatalogTime time.Time
+	// Auto-sell pacing for the farm and ranch bags; Patrol-owned.
+	lastFarmSell  time.Time
+	lastRanchSell time.Time
 	// Farm/ranch daily task check pacing; Patrol-owned.
 	lastFarmTaskCheck  time.Time
 	farmTaskBackoff    time.Time
@@ -516,6 +526,18 @@ func (a *Automation) Patrol() (*Analysis, error) {
 
 	// Refresh the cached active activity list so the console shows current farm/ranch events.
 	a.maybeRefreshActiveActivities()
+
+	// Sell harvested crop fruits from the farm bag for gold.
+	if a.opts.DoFarmSell {
+		func() {
+			defer func() {
+				if r := recover(); r != nil {
+					a.logger.Errorf("农场出售异常: %v", r)
+				}
+			}()
+			a.maybeSellFarmFruits()
+		}()
+	}
 
 	// Daily farm tasks and activity chests run in the farm scene.
 	if a.opts.DoFarmTasks {

@@ -262,9 +262,8 @@ func flattenRestaurantSlots(slots *rpb.DishSlots) []restaurantSlot {
 
 // restaurantCoinBalance reads 美食金币 (1034) from the restaurant-scene bag.
 func (a *Automation) restaurantCoinBalance() (int64, error) {
-	reply := &pb.Itemsys_GetBagReply{}
-	req := &pb.Itemsys_GetBagRequest{GlobalSceneId: restaurantSceneID, TabId: 0}
-	if err := call(a.client, ItemService, "GetBag", req, reply); err != nil {
+	reply, err := getSceneBag(a.client, restaurantSceneID)
+	if err != nil {
 		return 0, err
 	}
 	var total int64
@@ -735,6 +734,11 @@ func (a *Automation) patrolRestaurant() {
 				time.Sleep(restaurantStepDelay)
 			}
 		}
+	}
+
+	// 8. Sell sellable items from the restaurant bag (server show.sells metadata).
+	if n := a.maybeSellRestaurantItems(); n > 0 {
+		actions = append(actions, fmt.Sprintf("餐厅出售%d", n))
 	}
 
 	if len(actions) > 0 {

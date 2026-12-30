@@ -284,6 +284,13 @@ func normalizeAccount(account *Account) {
 		account.Options.DoRestaurantGifts = true
 		account.OptionsVersion = 11
 	}
+	if account.OptionsVersion < 12 {
+		// Version 11 accounts predate bag auto-selling in the farm/ranch/restaurant scenes.
+		account.Options.DoFarmSell = true
+		account.Options.DoRanchSell = true
+		account.Options.DoRestaurantSell = true
+		account.OptionsVersion = 12
+	}
 	if account.CreatedAt.IsZero() {
 		account.CreatedAt = time.Now()
 	}

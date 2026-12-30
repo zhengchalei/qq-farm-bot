@@ -67,6 +67,10 @@ type AccountOptions struct {
 	DoRestaurantStaff   bool `json:"doRestaurantStaff"`
 	DoRestaurantTasks   bool `json:"doRestaurantTasks"`
 	DoRestaurantGifts   bool `json:"doRestaurantGifts"`
+	// Auto-sell switches for the farm, ranch and restaurant bags.
+	DoFarmSell       bool `json:"doFarmSell"`
+	DoRanchSell      bool `json:"doRanchSell"`
+	DoRestaurantSell bool `json:"doRestaurantSell"`
 }
 
 // DefaultAccountOptions enables every self-farm action plus friend help for a newly added
@@ -80,6 +84,7 @@ func DefaultAccountOptions() AccountOptions {
 		DoQingmeiWine: true, DoTravel: true, DoFarmTasks: true, DoRanchTasks: true,
 		DoRestaurantClean: true, DoRestaurantOrders: true, DoRestaurantRestock: true, DoRestaurantPlace: true,
 		DoRestaurantStaff: true, DoRestaurantTasks: true, DoRestaurantGifts: true,
+		DoFarmSell: true, DoRanchSell: true, DoRestaurantSell: true,
 	}
 }
 
@@ -525,6 +530,9 @@ func (w *Worker) startAutomation(client *gateway.Client) {
 	opts.DoRestaurantStaff = account.Options.DoRestaurantStaff
 	opts.DoRestaurantTasks = account.Options.DoRestaurantTasks
 	opts.DoRestaurantGifts = account.Options.DoRestaurantGifts
+	opts.DoFarmSell = account.Options.DoFarmSell
+	opts.DoRanchSell = account.Options.DoRanchSell
+	opts.DoRestaurantSell = account.Options.DoRestaurantSell
 	opts.FriendGIDs = append([]int64(nil), account.FriendGIDs...)
 	opts.OnFriendGIDs = func(gids []int64) { w.mgr.onFriendGIDs(account.ID, gids) }
 	if w.mgr.cfg.PatrolInterval > 0 {

@@ -18,10 +18,13 @@ import (
 
 // Plant is one crop record from Plant.json or EventPlants.json.
 type Plant struct {
-	Id            int64  `json:"id"`
-	Name          string `json:"name"`
-	SeedId        int64  `json:"seed_id"`
-	FruitId       int64  `json:"fruit_id"`
+	Id      int64  `json:"id"`
+	Name    string `json:"name"`
+	SeedId  int64  `json:"seed_id"`
+	FruitId int64  `json:"fruit_id"`
+	Fruit   struct {
+		ID int64 `json:"id"`
+	} `json:"fruit"`
 	Seasons       int64  `json:"seasons"`
 	GrowPhases    string `json:"grow_phases"`
 	Exp           int64  `json:"exp"`
@@ -55,13 +58,14 @@ type Stats struct {
 type Store struct {
 	dir string
 
-	mu           sync.RWMutex
-	plantsBySeed map[int64]*Plant
-	plantsByID   map[int64]*Plant
-	itemsByID    map[int64]*Item
-	loadedAt     time.Time
-	lastReload   time.Time
-	reloadCount  int
+	mu            sync.RWMutex
+	plantsBySeed  map[int64]*Plant
+	plantsByID    map[int64]*Plant
+	plantsByFruit map[int64]*Plant
+	itemsByID     map[int64]*Item
+	loadedAt      time.Time
+	lastReload    time.Time
+	reloadCount   int
 
 	watchMu  sync.Mutex
 	mtimes   map[string]time.Time
@@ -104,6 +108,7 @@ func readJSONArray(path string) ([]json.RawMessage, bool, error) {
 func (s *Store) Reload() error {
 	plantsBySeed := map[int64]*Plant{}
 	plantsByID := map[int64]*Plant{}
+	plantsByFruit := map[int64]*Plant{}
 	itemsByID := map[int64]*Item{}
 	eventCount := 0
 	mtimes := map[string]time.Time{}
@@ -120,10 +125,16 @@ func (s *Store) Reload() error {
 		if p.Id <= 0 {
 			continue
 		}
+		if p.FruitId == 0 && p.Fruit.ID > 0 {
+			p.FruitId = p.Fruit.ID
+		}
 		cp := p
 		plantsByID[cp.Id] = &cp
 		if cp.SeedId > 0 {
 			plantsBySeed[cp.SeedId] = &cp
+		}
+		if cp.FruitId > 0 {
+			plantsByFruit[cp.FruitId] = &cp
 		}
 	}
 
@@ -157,6 +168,9 @@ func (s *Store) Reload() error {
 		if p.SeedId <= 0 {
 			continue
 		}
+		if p.FruitId == 0 && p.Fruit.ID > 0 {
+			p.FruitId = p.Fruit.ID
+		}
 		cp := p
 		cp.Event = true
 		if cp.Id <= 0 {
@@ -167,6 +181,9 @@ func (s *Store) Reload() error {
 		plantsBySeed[cp.SeedId] = &cp
 		if cp.Id > 0 {
 			plantsByID[cp.Id] = &cp
+		}
+		if cp.FruitId > 0 {
+			plantsByFruit[cp.FruitId] = &cp
 		}
 		eventCount++
 	}
@@ -181,6 +198,7 @@ func (s *Store) Reload() error {
 	s.mu.Lock()
 	s.plantsBySeed = plantsBySeed
 	s.plantsByID = plantsByID
+	s.plantsByFruit = plantsByFruit
 	s.itemsByID = itemsByID
 	s.loadedAt = now
 	s.reloadCount++
@@ -240,6 +258,14 @@ func (s *Store) PlantByID(plantID int64) (*Plant, bool) {
 	s.mu.RLock()
 	defer s.mu.RUnlock()
 	p, ok := s.plantsByID[plantID]
+	return p, ok
+}
+
+// PlantByFruitID returns the crop record whose harvest fruit has the given item id.
+func (s *Store) PlantByFruitID(fruitID int64) (*Plant, bool) {
+	s.mu.RLock()
+	defer s.mu.RUnlock()
+	p, ok := s.plantsByFruit[fruitID]
 	return p, ok
 }
 
