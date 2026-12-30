@@ -27,6 +27,8 @@ services:
       NAPCAT_WEBUI_URL: http://napcat:6099/api
       NAPCAT_OPENAUTH_URL: http://napcat:6099/plugin/qq-miniapp-openauth/api
       NAPCAT_TOKEN_FILE: /app/secrets/napcat-token
+      # true 时扫码换取 code 后保留 NapCat 的 QQ 登录态，farmd 重启/掉线后自动通过插件续取新 code
+      NAPCAT_KEEP_LOGIN: "${NAPCAT_KEEP_LOGIN:-false}"
       FARM_PATROL_INTERVAL_MS: "${FARM_PATROL_INTERVAL_MS:-5000}"
       FARM_PATROL_JITTER_MS: "${FARM_PATROL_JITTER_MS:-3000}"
       LOG_LEVEL: "${LOG_LEVEL:-info}"

@@ -2,6 +2,11 @@
 
 ## 2026-12-30
 
+### 免扫码自动续取登录 code
+- 新增 `NAPCAT_KEEP_LOGIN=true` 选项：扫码换取 code 后保留 NapCat 的 QQ 登录态（不再自动注销），并停用空闲注销巡检与停机注销。
+- 账号进入 `waiting_code`（例如重启、重建容器、掉线后旧 code 过期）时，`farmd` 自动通过 `qq-miniapp-openauth` 插件向常驻 QQ 会话请求新的农场 code，并走原有的「先验证再替换」流程重新连接，无需再重开农场小程序或内存扫描。
+- 控制台 NapCat 状态卡和文档说明该模式的代价：NapCat 会长期占用该 QQ 在线，可能顶掉电脑端 QQ；默认关闭，不影响原有行为。
+
 ### 口令码兑换
 - 新增口令码兑换：接入 `gamepb.giftcode.GiftCodeService.RedeemGiftCode`（游戏内「设置 → 口令码兑换」），请求为 `code` 字段原文；失败时展示网关返回的中文原因（如「礼包码无效或不存在」），成功回包结构未公开，按 `corepb.Item` 列表与文本三层兜底解析奖励。
 - 新增 `POST /api/accounts/{id}/giftcode`（`{code}` 或 `{codes:[...]}`，最多 50 个，按顺序兑换、间隔 600ms），返回每个码的成功/失败与奖励明细。

@@ -846,7 +846,7 @@
     const cap = s.napcat || {};
     $('sumNapcat').textContent = cap.configured ? '已就绪' : '未就绪';
     $('sumNapcat').style.color = cap.configured ? 'var(--accent)' : 'var(--gold)';
-    $('sumNapcatSub').textContent = cap.configured ? '可扫码添加 / 更新账号' : (cap.reasons || []).join('；');
+    $('sumNapcatSub').textContent = cap.configured ? (cap.keepLogin ? '常驻登录已开启：可自动续取 code' : '可扫码添加 / 更新账号') : (cap.reasons || []).join('；');
     $('btnQrNew').disabled = !cap.configured;
     $('capHint').textContent = cap.configured ? '' : `NapCat 尚未就绪：${(cap.reasons || []).join('；')}`;
 

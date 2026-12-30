@@ -124,6 +124,7 @@ wss://gate-obt.nqf.qq.com/prod/ws?platform=qq&os=iOS&ver=1.18.2.25_20261218&code
 2. `farmd` 通过 NapCat WebUI 创建扫码登录任务，手机 QQ 扫码确认后，NapCat 内的无头 QQNT 临时登录。
 3. `farmd` 请求 NapCat 插件 `qq-miniapp-openauth`，插件调用 QQNT 的 `NodeMiscService`（`checkSessionForMiniApp` / `loginWithAppId` / `getOpenCodeWithAppId` / `getOpenAuth`）获取农场小程序（appId `1112386029`）的授权 code。
 4. `farmd` 用该 code 连接游戏网关并验证成功，随后立即注销 NapCat 的临时 QQ 会话，避免长期占用你的 QQ 登录。
+5. 如果设置 `NAPCAT_KEEP_LOGIN=true`，扫码后 NapCat 会保持 QQ 登录不注销；之后 `farmd` 每次重启、容器重建或 code 过期时，会自动请求插件用这个常驻会话换取新的农场 code 并重新连接，不需要再重开小程序。代价是服务器上的 NapCat 会一直占着你的 QQ 在线，电脑端 QQ 可能被顶下线（手机 QQ 不受影响）；随时可把该变量改回 `false` 并重启恢复原行为。
 
 #### 方式二：Windows 本机小工具 `scripts/get-code.py`（无需 NapCat）
 
@@ -161,6 +162,7 @@ python scripts/get-code.py
 | `NAPCAT_WEBUI_URL` | `http://napcat:6099/api` | NapCat WebUI 地址 |
 | `NAPCAT_OPENAUTH_URL` | `http://napcat:6099/plugin/qq-miniapp-openauth/api` | 扫码插件地址 |
 | `NAPCAT_TOKEN_FILE` | — | 与 NapCat 共享的 Token 文件（compose 中为 `/app/secrets/napcat-token`） |
+| `NAPCAT_KEEP_LOGIN` | `false` | 设为 `true` 时扫码后保留 NapCat 的 QQ 登录态，farmd 重启 / 掉线 / code 过期时自动通过插件续取新 code（免去每次重开小程序；代价是 NapCat 长期占用该 QQ 在线，可能顶掉电脑端 QQ） |
 | `FARM_PATROL_INTERVAL_MS` / `FARM_PATROL_JITTER_MS` | `5000` / `3000` | 巡田间隔与随机抖动 |
 | `LOG_LEVEL` | `info` | `debug` / `info` / `warn` / `error` |
 

@@ -76,6 +76,7 @@ type Capability struct {
 	Reasons    []string `json:"reasons"`
 	WebUIURL   string   `json:"webuiUrl"`
 	PluginURL  string   `json:"pluginUrl"`
+	KeepLogin  bool     `json:"keepLogin"`
 }
 
 // Config is the resolved NapCat connection settings.
@@ -225,7 +226,31 @@ func (c *Client) Capability() Capability {
 	if cfg.PluginURL == "" {
 		reasons = append(reasons, "NAPCAT_OPENAUTH_URL 为空")
 	}
-	return Capability{Configured: len(reasons) == 0, Reasons: reasons, WebUIURL: cfg.WebUIURL, PluginURL: cfg.PluginURL}
+	return Capability{Configured: len(reasons) == 0, Reasons: reasons, WebUIURL: cfg.WebUIURL, PluginURL: cfg.PluginURL, KeepLogin: c.KeepLogin()}
+}
+
+// KeepLogin reports whether the NapCat QQ session should stay logged in after fetching a
+// miniapp code. When enabled, farmd can ask the plugin for fresh codes automatically after a
+// restart or code expiry instead of requiring the user to scan/reopen the miniapp again.
+// The trade-off is that NapCat holds the same QQ account online on the server, which may
+// displace a desktop QQ login.
+func (c *Client) KeepLogin() bool {
+	switch strings.ToLower(strings.TrimSpace(c.getenv("NAPCAT_KEEP_LOGIN"))) {
+	case "1", "true", "yes", "on":
+		return true
+	default:
+		return false
+	}
+}
+
+// releaseTask releases a scan task's slot after code exchange; in keep-login mode the QQ
+// session is preserved so later code refreshes work without another QR scan.
+func (c *Client) releaseTask(ctx context.Context, id string) error {
+	cleanup := "logout"
+	if c.KeepLogin() {
+		cleanup = ""
+	}
+	return c.release(ctx, id, cleanup)
 }
 
 // isAuthError recognises auth failures so callers can re-login to the NapCat WebUI once.
@@ -881,7 +906,7 @@ func (c *Client) requestMiniAppCode(ctx context.Context, task *Task) (*CodeResul
 	if !ready {
 		// Use a fresh context so logout cleanup still runs when the caller context is near expiry.
 		cleanupCtx, cancel := context.WithTimeout(context.Background(), 45*time.Second)
-		if err := c.release(cleanupCtx, task.ID, "logout"); err != nil {
+		if err := c.releaseTask(cleanupCtx, task.ID); err != nil {
 			c.logger.Warnf("NapCat 清理登录态失败：%v", err)
 		}
 		cancel()
@@ -892,7 +917,7 @@ func (c *Client) requestMiniAppCode(ctx context.Context, task *Task) (*CodeResul
 		"appId": cfg.AppID, "interactive": true,
 	}, cfg.TTL)
 	if err != nil {
-		_ = c.release(ctx, task.ID, "logout")
+		_ = c.releaseTask(ctx, task.ID)
 		return nil, fmt.Errorf("获取小程序授权 code 失败：%w", err)
 	}
 	code := firstString(result, "code")
@@ -904,7 +929,7 @@ func (c *Client) requestMiniAppCode(ctx context.Context, task *Task) (*CodeResul
 		if msg == "" {
 			msg = "NapCat 插件未返回小程序授权 code"
 		}
-		_ = c.release(ctx, task.ID, "logout")
+		_ = c.releaseTask(ctx, task.ID)
 		return nil, errors.New(msg)
 	}
 	identity := &CodeResult{
@@ -926,6 +951,20 @@ func (c *Client) requestMiniAppCode(ctx context.Context, task *Task) (*CodeResul
 		task.timer = nil
 	}
 	c.mu.Unlock()
+
+	if c.KeepLogin() {
+		// Keep the headless QQ session online so FetchCodeFromSession can issue fresh miniapp
+		// codes after farmd restarts or a stored code expires without another QR scan.
+		c.mu.Lock()
+		if cur, ok := c.tasks[task.ID]; ok && cur == task {
+			delete(c.tasks, task.ID)
+			if c.activeTaskID == task.ID {
+				c.activeTaskID = ""
+			}
+		}
+		c.mu.Unlock()
+		return identity, nil
+	}
 
 	// Free the QQ session right away so the player's own QQ client is not displaced; cleanup
 	// failures mark the task cleanup_failed for diagnostics but still release the slot so the
@@ -950,10 +989,52 @@ func (c *Client) requestMiniAppCode(ctx context.Context, task *Task) (*CodeResul
 	return identity, nil
 }
 
+// FetchCodeFromSession requests a fresh farm miniapp code from the currently logged-in
+// NapCat QQ session (kept online by NAPCAT_KEEP_LOGIN) without any QR scan.
+func (c *Client) FetchCodeFromSession(ctx context.Context, expectedUIN string) (*CodeResult, error) {
+	cfg := c.resolve()
+	health, err := c.pluginRequest(ctx, "/status", http.MethodGet, nil, 8*time.Second)
+	if err != nil {
+		return nil, fmt.Errorf("扫码插件不可用：%w", err)
+	}
+	if !asBool(health, "ok") || !asBool(health, "ready") {
+		return nil, errors.New("NapCat 当前没有已登录的 QQ 会话")
+	}
+	uin := firstString(health, "uin")
+	if expectedUIN != "" && uin != "" && uin != expectedUIN {
+		return nil, fmt.Errorf("NapCat 当前登录的 QQ（%s）与账号（%s）不一致", uin, expectedUIN)
+	}
+	result, err := c.pluginRequest(ctx, "/miniapp", http.MethodPost, map[string]any{
+		"appId": cfg.AppID, "interactive": true,
+	}, cfg.TTL)
+	if err != nil {
+		return nil, fmt.Errorf("获取小程序授权 code 失败：%w", err)
+	}
+	code := firstString(result, "code")
+	if code == "" && asString(result, "operation") == "loginWithAppId" {
+		code = firstString(result, "result")
+	}
+	if !asBool(result, "ok") || code == "" {
+		msg := firstString(result, "error")
+		if msg == "" {
+			msg = "NapCat 插件未返回小程序授权 code"
+		}
+		return nil, errors.New(msg)
+	}
+	return &CodeResult{
+		Code:     code,
+		UIN:      firstString(result, "uin"),
+		Nickname: firstString(result, "nickname"),
+	}, nil
+}
+
 // EnsureLoggedOut logs out any QQ session lingering in NapCat when no scan task is active.
 // It returns true when a session was found and successfully logged out; the manager's idle
 // guard calls it periodically so a failed scan or cleanup never leaves the player's QQ displaced.
 func (c *Client) EnsureLoggedOut(ctx context.Context) (bool, error) {
+	if c.KeepLogin() {
+		return false, nil
+	}
 	c.mu.Lock()
 	active := c.activeTaskID != ""
 	c.mu.Unlock()
@@ -1000,6 +1081,9 @@ func (c *Client) Cancel(ctx context.Context, id string) error {
 
 // Dispose stops timers and best-effort logs out any QQ session held by NapCat during shutdown.
 func (c *Client) Dispose(ctx context.Context) {
+	if c.KeepLogin() {
+		return
+	}
 	c.mu.Lock()
 	for _, task := range c.tasks {
 		if task.timer != nil {

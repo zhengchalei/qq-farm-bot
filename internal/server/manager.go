@@ -102,6 +102,10 @@ type Manager struct {
 	taskMu sync.Mutex
 	tasks  map[string]*napcatTaskState
 
+	// autoRefreshLast throttles fresh-code fetches from the persistent NapCat session.
+	autoRefreshMu   sync.Mutex
+	autoRefreshLast map[string]time.Time
+
 	logsMu sync.RWMutex
 	logs   []logx.Entry
 
@@ -346,6 +350,56 @@ func (m *Manager) Start() {
 		w.Start()
 	}
 	go m.idleNapcatGuard()
+}
+
+// autoCodeRefreshCooldown limits how often an account may ask the persistent NapCat session
+// for a fresh login code while parked in waiting_code.
+const autoCodeRefreshCooldown = 45 * time.Second
+
+// maybeAutoRefreshCode triggers an asynchronous fresh-code fetch from the persistent NapCat
+// session when an account is parked in waiting_code. It only acts when NAPCAT_KEEP_LOGIN is on,
+// so normal deployments keep the existing "log in again after disconnect" behavior.
+func (m *Manager) maybeAutoRefreshCode(accountID string) {
+	if m.napcat == nil || !m.napcat.KeepLogin() {
+		return
+	}
+	m.autoRefreshMu.Lock()
+	if m.autoRefreshLast == nil {
+		m.autoRefreshLast = map[string]time.Time{}
+	}
+	if last, ok := m.autoRefreshLast[accountID]; ok && time.Since(last) < autoCodeRefreshCooldown {
+		m.autoRefreshMu.Unlock()
+		return
+	}
+	m.autoRefreshLast[accountID] = time.Now()
+	m.autoRefreshMu.Unlock()
+
+	go func() {
+		m.mu.Lock()
+		account, ok := m.accounts[accountID]
+		worker := m.workers[accountID]
+		enabled := ok && account.Enabled
+		uin := ""
+		if ok {
+			uin = account.UIN
+		}
+		m.mu.Unlock()
+		if !enabled || worker == nil {
+			return
+		}
+		ctx, cancel := context.WithTimeout(context.Background(), 90*time.Second)
+		defer cancel()
+		result, err := m.napcat.FetchCodeFromSession(ctx, uin)
+		if err != nil {
+			m.logger.Debugf("自动续期 code 跳过：%v", err)
+			return
+		}
+		logger := worker.newLogger("server")
+		logger.Infof("NapCat 常驻登录，自动获取新的登录 code…")
+		if err := worker.SubmitCode(result.Code); err != nil {
+			logger.Warnf("自动续期 code 失败：%v", err)
+		}
+	}()
 }
 
 // idleNapcatGuard logs out any NapCat QQ session left behind when no scan task is active.

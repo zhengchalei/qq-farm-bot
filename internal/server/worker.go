@@ -325,6 +325,9 @@ func (w *Worker) setWaiting(message string) {
 	if message != "" {
 		w.newLogger("server").Warnf("%s", message)
 	}
+	if w.mgr != nil {
+		w.mgr.maybeAutoRefreshCode(w.id)
+	}
 }
 
 // connectWith dials the gateway with code and starts automation on success.

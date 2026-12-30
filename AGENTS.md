@@ -50,6 +50,7 @@
 - 只关聊天窗口或把小程序切后台，内存里还是旧 code，`scripts/mem-scan-code.py` 会一直扫不到“新候选”。
 - 扫描 code 时要把历史 `data/session-candidates.json` 和最近用过的 code 加入 `--exclude`，否则容易把旧 code 当新 code 提交，触发 HTTP 400。
 - 获取 code 的两种方式：① 服务器 NapCat 扫码（控制台按钮，插件 `qq-miniapp-openauth` 调 QQNT `NodeMiscService` 拿 appId `1112386029` 的授权 code，随后注销 NapCat 会话）；② Windows 本机 `python scripts/get-code.py [--submit URL --token TOKEN]`（读取当前用户 `QQ.exe` 进程内存里的网关 WebSocket URL `...&code=...`，只读，无第三方依赖；`scripts/mem-scan-code.py` 是底层扫描器，Node `npm run capture` 复用它；macOS/Linux 不支持内存扫描）。修改扫描逻辑或启用参数时，注意保持 `mem-scan-code.py` 的 `FOUND_CODE=` 输出与 `--exclude/--candidates/--seconds/--interval` 参数兼容，Node `capture` 依赖这些约定。
+- `NAPCAT_KEEP_LOGIN=true` 时扫码后不注销 NapCat 会话（`EnsureLoggedOut` / `Dispose` 也跳过注销），账号进入 `waiting_code` 时 `Manager.maybeAutoRefreshCode` 会调用 `NapCat.FetchCodeFromSession` 用常驻 QQ 会话换取新的农场 code 并自动 `SubmitCode`（45 秒冷却避免循环）。代价是 NapCat 长期占用该 QQ 在线、可能顶掉电脑端 QQ；默认 `false`，改动该模式时注意保留手动扫码仍可重新登录（`CreateTask` 会清掉旧会话）。
 - 同一个 code 不要并发使用（会互踢或 HTTP 400/握手失败）；提交后等 10~15 秒再查状态。
 - 重启容器如果发生在原 code 仍有效的 2 分钟窗口内，可能直接恢复；超过时间窗则必须重新扫码。
 - SSH 密码认证可能失效/变更；线上管理 API 走公网 HTTPS 时可直接用管理员 Token 更新 code：
