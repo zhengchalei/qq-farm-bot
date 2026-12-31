@@ -257,9 +257,11 @@ func buildAttention(logs []logx.Entry, lastError string, now time.Time) []Attent
 			Tone: tone, Icon: iconName, Title: title, Detail: detail, Time: entry.Time.Format("15:04"),
 		})
 	}
-	if lastError != "" && !seen[lastError] {
+	if lastError != "" {
 		title, detail := splitEventText(lastError)
-		items = append([]AttentionItem{{Tone: "danger", Icon: "alert", Title: title, Detail: detail, Time: "现在"}}, items...)
+		if !seen[title] {
+			items = append([]AttentionItem{{Tone: "danger", Icon: "alert", Title: title, Detail: detail, Time: "现在"}}, items...)
+		}
 	}
 	return items
 }
@@ -300,7 +302,7 @@ func eventScene(message string) string {
 	}
 }
 
-// splitEventText splits "标题：详情" or "标题 → 结果" into a title and the remaining detail.
+// splitEventText splits "标题：详情", "标题 → 结果" or "标题（详情）" into a title and detail.
 func splitEventText(message string) (string, string) {
 	message = strings.TrimSpace(message)
 	if idx := strings.Index(message, "："); idx > 0 && idx < 24 {
@@ -308,6 +310,12 @@ func splitEventText(message string) (string, string) {
 	}
 	if idx := strings.Index(message, " → "); idx > 0 && idx < 24 {
 		return message[:idx], strings.TrimSpace(message[idx+len(" → "):])
+	}
+	if idx := strings.Index(message, "（"); idx > 0 && idx < 24 {
+		return message[:idx], strings.TrimSpace(message[idx:])
+	}
+	if idx := strings.Index(message, "，"); idx > 0 && idx < 24 {
+		return message[:idx], strings.TrimSpace(message[idx+len("，"):])
 	}
 	if utf8.RuneCountInString(message) <= 16 {
 		return message, ""

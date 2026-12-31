@@ -799,7 +799,7 @@
   function results(data) {
     const tone = data.health.tone;
     const healthText = tone === 'ok' ? '运行正常 · 0 个异常' : tone === 'warn' ? `运行中 · ${data.attention.length} 项提醒` : '等待重新登录';
-    const cards = data.wallet.map(([name, value, delta], index) => `<div class="result-card">${resultIcon(name, index)}<div class="copy"><span>${esc(name)}</span><b class="num">${fmt(value)}</b><small>${esc(delta)}</small></div></div>`).join('');
+    const cards = data.wallet.map(([name, value, delta], index) => `<div class="result-card">${resultIcon(name, index)}<div class="copy"><span>${esc(name)}</span><b class="num">${value == null ? '—' : fmt(value)}</b><small>${esc(delta)}</small></div></div>`).join('');
     const action = data.gains[3];
     return `<section class="results-panel">
       <div class="results-head"><div><div class="eyebrow">今日战果</div><h2>今天自动化帮你赚到了什么</h2><p>自然日 00:00 至今 · 当前资产与净变化</p></div><div class="results-health ${tone}">${icon(tone === 'ok' ? 'check' : tone === 'danger' ? 'alert' : 'info', 15)}<b>${esc(healthText)}</b></div></div>
@@ -1032,10 +1032,10 @@
         actions: account.state === 'waiting_code',
       },
       wallet: [
-        ['金币', user.gold || 0, fmtDelta(today.goldDelta)],
-        ['点券', user.coupon || 0, fmtDelta(today.couponDelta)],
-        ['金豆豆', user.goldBean || 0, fmtDelta(today.goldBeanDelta)],
-        ['美食金币', rest ? rest.coin || 0 : 0, fmtDelta(today.foodCoinDelta)],
+        ['金币', account.user ? user.gold || 0 : null, account.user ? fmtDelta(today.goldDelta) : '等待登录'],
+        ['点券', account.user ? user.coupon || 0 : null, account.user ? fmtDelta(today.couponDelta) : '等待登录'],
+        ['金豆豆', account.user ? user.goldBean || 0 : null, account.user ? fmtDelta(today.goldBeanDelta) : '等待登录'],
+        ['美食金币', rest ? rest.coin || 0 : null, account.user ? fmtDelta(today.foodCoinDelta) : '等待登录'],
       ],
       gains: [null, null, null, ['自动动作', today.actions || 0, `${today.errors || 0} 个异常`]],
       hourly: today.hourly && today.hourly.length === 24 ? today.hourly : new Array(24).fill(0),
