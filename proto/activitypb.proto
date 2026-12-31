@@ -198,6 +198,9 @@ message OperateRequest {
     ShareRewardShareReq share_reward_share = 153;
     ShareRewardClaimMilestonesReq share_reward_claim_milestones = 154;
     ShareRewardClaimDailyReq share_reward_claim_daily = 157;
+    TaskClaimReq task_claim = 182;
+    TaskTierClaimReq task_tier_claim = 183;
+    GrowthFundClaimReq growth_fund_claim = 200;
 }
 
 message ShareRewardShareReq {}
@@ -362,6 +365,105 @@ message QixiGiftInfo {
     QixiGiftRule rule = 4;
 }
 
+message ActivityTaskInfo {
+    int64 task_id = 1;
+    int64 progress = 2;
+    int64 target = 3;
+    int32 status = 4;
+    repeated corepb.Item reward = 5;
+    string desc = 6;
+    int64 unlock_day = 7;
+}
+
+message TaskTierInfo {
+    int64 tier_id = 1;
+    int64 threshold = 2;
+    repeated corepb.Item reward = 3;
+    int32 status = 4;
+}
+
+message ActivityBodyTask {
+    repeated ActivityTaskInfo tasks = 1;
+    int64 tier_points = 2;
+    repeated TaskTierInfo tiers = 3;
+}
+
+message TaskClaimReq {
+    int64 task_id = 1;
+}
+
+message TaskClaimRsp {
+    repeated int64 claimed_task_ids = 1 [packed = true];
+    repeated corepb.Item awards = 2;
+}
+
+message TaskTierClaimReq {
+    int64 tier_id = 1;
+}
+
+message TaskTierClaimRsp {
+    repeated int64 claimed_tier_ids = 1 [packed = true];
+    repeated corepb.Item awards = 2;
+}
+
+message GrowthFundConditionView {
+    string type = 1;
+    int64 current_value = 2;
+    int64 target_value = 3;
+    bool reached = 4;
+}
+
+message GrowthFundTierView {
+    int32 tier_id = 1;
+    repeated GrowthFundConditionView conditions = 2;
+    repeated corepb.Item reward = 3;
+    int32 state = 4;
+    repeated corepb.Item free_reward = 5;
+    bool free_claimed = 6;
+    bool paid_claimed = 7;
+    int32 group_id = 8;
+    bool reached = 9;
+    bool claimable = 10;
+}
+
+message GrowthFundGroupView {
+    int32 group_id = 1;
+    bool unlocked = 2;
+    repeated GrowthFundTierView tiers = 3;
+    int32 level = 4;
+    bool has_claimable_reward = 5;
+}
+
+message GrowthFundClaimReq {
+    int32 tier_id = 1;
+}
+
+message GrowthFundClaimedTier {
+    int32 group_id = 1;
+    int32 tier_id = 2;
+}
+
+message ActivityBodyGrowthFund {
+    bool unlocked = 1;
+    repeated corepb.Item unlock_cost = 2;
+    repeated GrowthFundTierView tiers = 3;
+    int64 score = 4;
+    int32 level = 5;
+    int32 pass_type = 6;
+    int64 exp_per_diamond = 7;
+    int64 score_item_id = 8;
+    map<int32, int32> anim_played_tiers = 9;
+    repeated GrowthFundGroupView groups = 10;
+}
+
+message UnlockGrowthFundRsp {}
+
+message ClaimGrowthFundRsp {
+    repeated int32 claimed_tier_ids = 1;
+    repeated corepb.Item awards = 2;
+    repeated GrowthFundClaimedTier claimed_tiers = 3;
+}
+
 message ActivityNode {
     SweetPotatoState sweet_potato = 130;
     ActivityInfo activity = 1;
@@ -378,6 +480,8 @@ message ActivityNode {
     ActivityBodyPetDiary pet_diary = 115;
     ActivityBodyWishSign wish_sign = 119;
     ActivityBodyShareReward share_reward = 120;
+    ActivityBodyGrowthFund growth_fund = 122;
+    ActivityBodyTask task = 124;
 }
 
 enum CharityFlowerShareStatus {
@@ -592,4 +696,8 @@ message OperateReply {
     ShareRewardShareRsp share_reward_share = 153;
     ShareRewardClaimMilestonesRsp share_reward_claim_milestones = 154;
     ShareRewardClaimDailyRsp share_reward_claim_daily = 157;
+    UnlockGrowthFundRsp growth_fund_unlock = 175;
+    ClaimGrowthFundRsp growth_fund_claim = 176;
+    TaskClaimRsp task_claim = 182;
+    TaskTierClaimRsp task_tier_claim = 183;
 }

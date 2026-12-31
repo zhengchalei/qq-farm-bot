@@ -74,11 +74,31 @@ type Options struct {
 	DoRestaurantPlace   bool // fill empty menu slots and upgrade active slots with better dishes
 	DoRestaurantStaff   bool // claim part-time wages and employment settlement rewards
 	DoRestaurantTasks   bool // claim completed restaurant daily/growth tasks
-	DoRestaurantGifts   bool // claim free daily gifts from the restaurant mall (slots 8/9)
+	DoRestaurantGifts   bool // claim free daily gifts / share-ready opening share from restaurant mall tabs
 	// Auto-sell switches for bag items in each scene.
 	DoFarmSell       bool // sell non-event crop fruits from the farm bag for gold
 	DoRanchSell      bool // sell sellable ranch products from the ranch bag
 	DoRestaurantSell bool // sell sellable items from the restaurant bag
+	// Land management switches (farm scene).
+	DoLandUnlock  bool // unlock unlocked=false lands marked could_unlock
+	DoLandUpgrade bool // upgrade lands marked could_upgrade
+	// Share switches: farm/ranch daily gift shares and the ShareReward activity.
+	DoDailyShare  bool // farm daily share gift (1/42)
+	DoRanchShare  bool // ranch daily share gift (share_id=102)
+	DoShareReward bool // ShareReward activity first share / daily / milestones
+	// Ranch upgrades: activate sheds/labs and upgrade main city + cooperation facilities.
+	DoRanchUpgrade bool
+	// Restaurant recipe research (trial + research).
+	DoRestaurantResearch bool
+	// Restaurant advanced automation: auto hire/rebalance staff, study dispatch/recall,
+	// decor/takeout item use and restaurant activity reward claims.
+	DoRestaurantHire     bool
+	DoRestaurantStudy    bool
+	DoRestaurantDecor    bool
+	DoRestaurantActivity bool
+	// Paused keeps the loop alive but skips every patrol round. It replaces the removed
+	// per-feature switches with one emergency stop for the whole account.
+	Paused bool
 	// DoFarmTasks claims completed farm daily/growth tasks, activity chest rewards and the
 	// farm mall daily free gift.
 	DoFarmTasks bool
@@ -105,44 +125,55 @@ type Options struct {
 // stays disabled until the account explicitly opts in.
 func DefaultOptions() Options {
 	return Options{
-		Interval:            5 * time.Second,
-		Jitter:              3 * time.Second,
-		Strategy:            "highest",
-		DoCare:              true,
-		DoHarvest:           true,
-		DoRemove:            true,
-		DoPlant:             true,
-		DoBuy:               true,
-		DoFertilize:         true,
-		DoFriendHelp:        true,
-		DoSteal:             false,
-		DoMischief:          true,
-		DoActivitySeed:      true,
-		DoRanchCollect:      true,
-		DoRanchClean:        true,
-		DoRanchProduce:      true,
-		DoRanchHarvest:      true,
-		DoRanchRestock:      true,
-		DoRanchGrass:        true,
-		DoRanchCans:         true,
-		DoRanchFeed:         true,
-		DoQingmeiWine:       true,
-		DoTravel:            true,
-		DoRestaurantClean:   true,
-		DoRestaurantOrders:  true,
-		DoRestaurantRestock: true,
-		DoRestaurantPlace:   true,
-		DoRestaurantStaff:   true,
-		DoRestaurantTasks:   true,
-		DoRestaurantGifts:   true,
-		DoFarmSell:          true,
-		DoRanchSell:         true,
-		DoRestaurantSell:    true,
-		DoFarmTasks:         true,
-		DoRanchTasks:        true,
-		FriendInterval:      180 * time.Second,
-		RanchInterval:       defaultRanchInterval,
-		Logger:              logx.New("auto"),
+		Interval:             5 * time.Second,
+		Jitter:               3 * time.Second,
+		Strategy:             "highest",
+		DoCare:               true,
+		DoHarvest:            true,
+		DoRemove:             true,
+		DoPlant:              true,
+		DoBuy:                true,
+		DoFertilize:          true,
+		DoFriendHelp:         true,
+		DoSteal:              false,
+		DoMischief:           true,
+		DoActivitySeed:       true,
+		DoRanchCollect:       true,
+		DoRanchClean:         true,
+		DoRanchProduce:       true,
+		DoRanchHarvest:       true,
+		DoRanchRestock:       true,
+		DoRanchGrass:         true,
+		DoRanchCans:          true,
+		DoRanchFeed:          true,
+		DoQingmeiWine:        true,
+		DoTravel:             true,
+		DoRestaurantClean:    true,
+		DoRestaurantOrders:   true,
+		DoRestaurantRestock:  true,
+		DoRestaurantPlace:    true,
+		DoRestaurantStaff:    true,
+		DoRestaurantTasks:    true,
+		DoRestaurantGifts:    true,
+		DoFarmSell:           true,
+		DoRanchSell:          true,
+		DoRestaurantSell:     true,
+		DoLandUnlock:         true,
+		DoLandUpgrade:        true,
+		DoDailyShare:         true,
+		DoRanchShare:         true,
+		DoShareReward:        true,
+		DoRanchUpgrade:       true,
+		DoRestaurantResearch: true,
+		DoRestaurantHire:     true,
+		DoRestaurantStudy:    true,
+		DoRestaurantDecor:    true,
+		DoRestaurantActivity: true,
+		DoFarmTasks:          true,
+		DoRanchTasks:         true,
+		FriendInterval:       180 * time.Second,
+		RanchInterval:        defaultRanchInterval,
+		Logger:               logx.New("auto"),
 	}
 }
 
@@ -236,6 +267,39 @@ type Automation struct {
 	// Auto-sell pacing for the farm and ranch bags; Patrol-owned.
 	lastFarmSell  time.Time
 	lastRanchSell time.Time
+	// Land unlock/upgrade failure cooldowns; Patrol-owned.
+	landActionFailUntil map[string]time.Time
+	// Share automation day markers, retry guards and pacing; Patrol-owned.
+	dailyShareDay        string
+	dailyShareNext       time.Time
+	ranchShareDay        string
+	ranchShareNext       time.Time
+	lastShareRewardCheck time.Time
+	shareRewardBackoff   time.Time
+	// Ranch upgrade catalog caches and failure cooldowns; Patrol-owned.
+	ranchFacilityCfg       map[int64]ranchFacilityCfg
+	ranchFacilityCfgTime   time.Time
+	ranchLevelTable        []ranchLevelRow
+	ranchLevelTableTime    time.Time
+	ranchUpgradeFailUntil  map[int64]time.Time
+	ranchMainCityFailUntil time.Time
+	// Restaurant recipe trial state and pacing; Patrol-owned.
+	recipeTrials          map[int64]*recipeTrialState
+	lastRecipeResearch    time.Time
+	recipeResearchBackoff time.Time
+	// Scene overviews captured for the status-first console; Patrol-owned.
+	ranchStatus      atomic.Pointer[RanchStatus]
+	restaurantStatus atomic.Pointer[RestaurantStatus]
+	// Restaurant advanced automation pacing, backoffs and blocked study dispatches; Patrol-owned.
+	lastRestaurantHire        time.Time
+	restaurantHireBackoff     time.Time
+	lastRestaurantStudy       time.Time
+	restaurantStudyBackoff    time.Time
+	restaurantStudyBlocked    map[int64]string
+	lastRestaurantActivity    time.Time
+	restaurantActivityBackoff time.Time
+	lastRestaurantDecor       time.Time
+	restaurantDecorBackoff    time.Time
 	// Farm/ranch daily task check pacing; Patrol-owned.
 	lastFarmTaskCheck  time.Time
 	farmTaskBackoff    time.Time
@@ -415,6 +479,10 @@ func (a *Automation) Patrol() (*Analysis, error) {
 	}
 	defer a.busy.Store(false)
 
+	if a.opts.Paused {
+		return a.lastAnalysis.Load(), nil
+	}
+
 	a.store.MaybeReload()
 	if err := a.ensureFarmScene(); err != nil {
 		return nil, err
@@ -428,13 +496,23 @@ func (a *Automation) Patrol() (*Analysis, error) {
 		a.logger.Infof("没有土地数据")
 		return nil, nil
 	}
+	actions := []string{}
+	if !a.opts.DryRun && (a.opts.DoLandUnlock || a.opts.DoLandUpgrade) {
+		if a.maybeMaintainLands(reply.Lands, &actions) {
+			if fresh, ferr := GetAllLands(a.client); ferr == nil && len(fresh.GetLands()) > 0 {
+				reply = fresh
+				a.applyOperationLimits(reply.GetOperationLimits())
+			} else if ferr != nil {
+				a.logger.Warnf("土地升级后刷新土地失败，使用旧数据：%v", ferr)
+			}
+		}
+	}
 	analysis := Analyze(reply.Lands, a.client.ServerNowSec())
 	count := a.patrolCount.Add(1)
 	a.logger.Debugf("巡田 #%d：%s", count, analysis.Summary())
 	a.lastAnalysis.Store(analysis)
 
 	careIDs := UniqueIDs(analysis.NeedWeed, analysis.NeedBug, analysis.NeedWater)
-	actions := []string{}
 
 	if a.opts.DryRun {
 		a.logger.Infof("[dry-run] 计划：务农%v 收获%v 铲除%v 空地%v", careIDs, analysis.Harvestable, analysis.Dead, analysis.Empty)
@@ -536,6 +614,29 @@ func (a *Automation) Patrol() (*Analysis, error) {
 				}
 			}()
 			a.maybeSellFarmFruits()
+		}()
+	}
+
+	// Daily farm share and the ShareReward activity run in the farm scene before tasks so
+	// any share-driven task progress is claimed in the same patrol.
+	if a.opts.DoDailyShare {
+		func() {
+			defer func() {
+				if r := recover(); r != nil {
+					a.logger.Errorf("每日分享异常: %v", r)
+				}
+			}()
+			a.maybeClaimDailyShare()
+		}()
+	}
+	if a.opts.DoShareReward {
+		func() {
+			defer func() {
+				if r := recover(); r != nil {
+					a.logger.Errorf("分享活动异常: %v", r)
+				}
+			}()
+			a.maybeClaimShareReward()
 		}()
 	}
 
@@ -643,7 +744,7 @@ func (a *Automation) Patrol() (*Analysis, error) {
 // ranchPatrolNeeded reports whether at least one ranch chore or ranch task is enabled, so the
 // patrol should switch into the ranch scene on its slower interval.
 func (a *Automation) ranchPatrolNeeded() bool {
-	return a.opts.DoRanchTasks || a.opts.DoRanchCollect || a.opts.DoRanchClean || a.opts.DoRanchProduce ||
+	return a.opts.DoRanchTasks || a.opts.DoRanchShare || a.opts.DoRanchUpgrade || a.opts.DoRanchCollect || a.opts.DoRanchClean || a.opts.DoRanchProduce ||
 		a.opts.DoRanchHarvest || a.opts.DoRanchRestock || a.opts.DoRanchGrass || a.opts.DoRanchCans || a.opts.DoRanchFeed
 }
 

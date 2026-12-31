@@ -28,13 +28,37 @@ func TestTaskClaimableAndCollect(t *testing.T) {
 		GrowthTasks: []*pb.Task{farmLocked, farmClaimed, farmIncomplete, ranchGrowth},
 		Tasks:       []*pb.Task{ranchType6},
 	}
-	farmTasks := collectClaimableTasks(info, false)
-	if len(farmTasks) != 2 || farmTasks[0].GetId() != 1 || farmTasks[1].GetId() != 7 {
-		t.Fatalf("farm claimable = %v, want [1 7]", idsOfTasks(farmTasks))
+	farmTasks := collectClaimableTasksByScope(info, taskScopeFarm)
+	if len(farmTasks) != 1 || farmTasks[0].GetId() != 1 {
+		t.Fatalf("farm claimable = %v, want [1]", idsOfTasks(farmTasks))
 	}
-	ranchTasks := collectClaimableTasks(info, true)
-	if len(ranchTasks) != 2 || ranchTasks[0].GetId() != 6 || ranchTasks[1].GetId() != 5 {
-		t.Fatalf("ranch claimable = %v, want [6 5]", idsOfTasks(ranchTasks))
+	ranchTasks := collectClaimableTasksByScope(info, taskScopeRanch)
+	if len(ranchTasks) != 3 || ranchTasks[0].GetId() != 6 || ranchTasks[1].GetId() != 5 || ranchTasks[2].GetId() != 7 {
+		t.Fatalf("ranch claimable = %v, want [6 5 7]", idsOfTasks(ranchTasks))
+	}
+	restaurantTask := mk(8, 7, 2, 2, false, true)
+	restInfo := &pb.TaskInfo{Tasks: []*pb.Task{farmDaily, ranchDaily, restaurantTask}}
+	restTasks := collectClaimableTasksByScope(restInfo, taskScopeRestaurant)
+	if len(restTasks) != 1 || restTasks[0].GetId() != 8 {
+		t.Fatalf("restaurant claimable = %v, want [8]", idsOfTasks(restTasks))
+	}
+}
+
+// TestClientReportedTaskSelection verifies cond_type 15/25 incomplete growth tasks are selected.
+func TestClientReportedTaskSelection(t *testing.T) {
+	mk := func(id int64, cond, progress, total int64, taskType int32) *pb.Task {
+		return &pb.Task{Id: id, CondType: cond, Progress: progress, TotalProgress: total, TaskType: taskType, IsUnlocked: true}
+	}
+	info := &pb.TaskInfo{GrowthTasks: []*pb.Task{
+		mk(1, 15, 0, 1, 1),
+		mk(2, 25, 0, 1, 1),
+		mk(3, 15, 1, 1, 1),
+		mk(4, 15, 0, 1, 2),
+		mk(5, 7, 0, 1, 1),
+	}}
+	picked := pickClientReportedTasks(info, taskScopeFarm)
+	if len(picked) != 2 || picked[0].GetId() != 1 || picked[1].GetId() != 2 {
+		t.Fatalf("pickClientReportedTasks = %v, want [1 2]", idsOfTasks(picked))
 	}
 }
 

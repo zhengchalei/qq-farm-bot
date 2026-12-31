@@ -15,7 +15,8 @@ type ActivitySummary struct {
 	ID        int64  `json:"id"`
 	Title     string `json:"title"`
 	Type      int32  `json:"type"`
-	Category  string `json:"category"` // "farm" or "ranch"
+	Category  string `json:"category"` // legacy bucket: "farm" or "ranch"
+	Scene     string `json:"scene"`    // "farm", "ranch" or "restaurant"
 	StartTime int64  `json:"startTime,omitempty"`
 	EndTime   int64  `json:"endTime,omitempty"`
 	Automated bool   `json:"automated,omitempty"`
@@ -30,6 +31,9 @@ const (
 
 // ranchActivityHints identifies activities handled on the ranch/pet/travel side.
 var ranchActivityHints = []string{"川蜀", "纪行", "宠物", "牧场", "狗狗", "travel", "pet", "dog"}
+
+// restaurantActivityHints identifies activities handled by the restaurant scene automation.
+var restaurantActivityHints = []string{"餐厅", "开业大吉", "爆单", "restaurant"}
 
 // maybeRefreshActiveActivities refreshes the cached active activity list every 15 minutes so
 // the console can show current events in the farm and ranch activity sections.
@@ -83,14 +87,16 @@ func summarizeActiveActivities(groups []*pb.ActivityNode, nowSec int64) []Activi
 		if title == "" {
 			continue
 		}
+		scene := classifyActivityScene(group)
 		items = append(items, ActivitySummary{
 			ID:        info.GetId(),
 			Title:     title,
 			Type:      activityMainType(group),
 			Category:  classifyActivity(group),
+			Scene:     scene,
 			StartTime: NormalizeTimeSec(info.GetStartTime()),
 			EndTime:   NormalizeTimeSec(info.GetEndTime()),
-			Automated: activityNodeAutomated(group),
+			Automated: activityNodeAutomated(group) || scene == "restaurant",
 		})
 	}
 	sort.Slice(items, func(i, j int) bool { return items[i].ID < items[j].ID })
@@ -98,27 +104,30 @@ func summarizeActiveActivities(groups []*pb.ActivityNode, nowSec int64) []Activi
 }
 
 // activityNodeAutomated reports whether the current bot already automates this activity
-// (QingMei daily seed/wine or the 川蜀纪行 travel battle pass).
+// (QingMei daily seed/wine, 川蜀纪行 travel battle pass or a ShareReward activity).
 func activityNodeAutomated(group *pb.ActivityNode) bool {
 	if subtreeMatchesQingmei(group) {
 		return true
 	}
-	var hasTravelPass func(node *pb.ActivityNode) bool
-	hasTravelPass = func(node *pb.ActivityNode) bool {
+	var hasTravelPassOrShare func(node *pb.ActivityNode) bool
+	hasTravelPassOrShare = func(node *pb.ActivityNode) bool {
 		if node == nil {
 			return false
+		}
+		if node.GetShareReward() != nil {
+			return true
 		}
 		if info := node.GetActivity(); info != nil && info.GetId() == travelPassActivityID {
 			return true
 		}
 		for _, child := range node.GetChildren() {
-			if hasTravelPass(child) {
+			if hasTravelPassOrShare(child) {
 				return true
 			}
 		}
 		return false
 	}
-	return hasTravelPass(group)
+	return hasTravelPassOrShare(group)
 }
 
 // activityMainType returns the first child's activity type (the playable node) or the root type.
@@ -134,13 +143,26 @@ func activityMainType(group *pb.ActivityNode) int32 {
 	return 0
 }
 
-// classifyActivity returns "ranch" for pet/travel/ranch activities and "farm" otherwise.
-func classifyActivity(group *pb.ActivityNode) string {
+// classifyActivityScene returns the scene that owns one activity group.
+func classifyActivityScene(group *pb.ActivityNode) string {
 	text := strings.ToLower(activityGroupText(group))
+	for _, hint := range restaurantActivityHints {
+		if strings.Contains(text, hint) {
+			return "restaurant"
+		}
+	}
 	for _, hint := range ranchActivityHints {
 		if strings.Contains(text, hint) {
 			return "ranch"
 		}
+	}
+	return "farm"
+}
+
+// classifyActivity keeps the legacy farm/ranch bucket used by older console builds.
+func classifyActivity(group *pb.ActivityNode) string {
+	if scene := classifyActivityScene(group); scene == "ranch" {
+		return "ranch"
 	}
 	return "farm"
 }

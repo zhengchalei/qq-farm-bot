@@ -71,6 +71,21 @@ type AccountOptions struct {
 	DoFarmSell       bool `json:"doFarmSell"`
 	DoRanchSell      bool `json:"doRanchSell"`
 	DoRestaurantSell bool `json:"doRestaurantSell"`
+	// Farm land management and share automation.
+	DoLandUnlock  bool `json:"doLandUnlock"`
+	DoLandUpgrade bool `json:"doLandUpgrade"`
+	DoDailyShare  bool `json:"doDailyShare"`
+	DoRanchShare  bool `json:"doRanchShare"`
+	DoShareReward bool `json:"doShareReward"`
+	// Ranch facility upgrades and restaurant recipe research.
+	DoRanchUpgrade       bool `json:"doRanchUpgrade"`
+	DoRestaurantResearch bool `json:"doRestaurantResearch"`
+	// Restaurant advanced automation: hiring/rebalancing staff, study dispatch/recall,
+	// decor/takeout item use and restaurant activity reward claims.
+	DoRestaurantHire     bool `json:"doRestaurantHire"`
+	DoRestaurantStudy    bool `json:"doRestaurantStudy"`
+	DoRestaurantDecor    bool `json:"doRestaurantDecor"`
+	DoRestaurantActivity bool `json:"doRestaurantActivity"`
 }
 
 // DefaultAccountOptions enables every self-farm action plus friend help for a newly added
@@ -85,6 +100,9 @@ func DefaultAccountOptions() AccountOptions {
 		DoRestaurantClean: true, DoRestaurantOrders: true, DoRestaurantRestock: true, DoRestaurantPlace: true,
 		DoRestaurantStaff: true, DoRestaurantTasks: true, DoRestaurantGifts: true,
 		DoFarmSell: true, DoRanchSell: true, DoRestaurantSell: true,
+		DoLandUnlock: true, DoLandUpgrade: true, DoDailyShare: true, DoRanchShare: true,
+		DoShareReward: true, DoRanchUpgrade: true, DoRestaurantResearch: true,
+		DoRestaurantHire: true, DoRestaurantStudy: true, DoRestaurantDecor: true, DoRestaurantActivity: true,
 	}
 }
 
@@ -101,6 +119,9 @@ type Account struct {
 	Strategy       string         `json:"strategy"`
 	Options        AccountOptions `json:"options"`
 	OptionsVersion int            `json:"optionsVersion"`
+	// Paused is the single emergency stop for the whole account; per-feature switches are no
+	// longer exposed in the console.
+	Paused bool `json:"paused,omitempty"`
 	// FriendGIDs caches friend GIDs discovered from visitor records so QQ friend previews stay
 	// queryable via GetGameFriends even before new visitors appear after a restart.
 	FriendGIDs []int64   `json:"friendGids,omitempty"`
@@ -122,6 +143,8 @@ type FarmStatus struct {
 	Summary    string               `json:"summary"`
 	Buckets    farm.SnapshotBuckets `json:"buckets"`
 	NextMature *farm.NextMature     `json:"nextMature,omitempty"`
+	Details    []farm.LandDetail    `json:"details,omitempty"`
+	NowSec     int64                `json:"nowSec,omitempty"`
 	SavedAt    *time.Time           `json:"savedAt,omitempty"`
 }
 
@@ -135,22 +158,30 @@ type AutomationStatus struct {
 
 // AccountStatus is the per-account block returned by GET /api/status.
 type AccountStatus struct {
-	ID               string             `json:"id"`
-	UIN              string             `json:"uin,omitempty"`
-	Name             string             `json:"name,omitempty"`
-	Label            string             `json:"label,omitempty"`
-	Enabled          bool               `json:"enabled"`
-	Strategy         string             `json:"strategy"`
-	Options          AccountOptions     `json:"options"`
-	State            string             `json:"state"`
-	User             *gateway.UserState `json:"user,omitempty"`
-	Farm             *FarmStatus        `json:"farm,omitempty"`
-	Automation       AutomationStatus   `json:"automation"`
-	LastError        string             `json:"lastError,omitempty"`
-	ReconnectAttempt int                `json:"reconnectAttempt"`
-	LastPatrolAt     *time.Time         `json:"lastPatrolAt,omitempty"`
-	CodeUpdatedAt    *time.Time         `json:"codeUpdatedAt,omitempty"`
-	Logs             []logx.Entry       `json:"logs"`
+	ID               string                 `json:"id"`
+	UIN              string                 `json:"uin,omitempty"`
+	Name             string                 `json:"name,omitempty"`
+	Label            string                 `json:"label,omitempty"`
+	Enabled          bool                   `json:"enabled"`
+	Strategy         string                 `json:"strategy"`
+	Options          AccountOptions         `json:"options"`
+	State            string                 `json:"state"`
+	User             *gateway.UserState     `json:"user,omitempty"`
+	Farm             *FarmStatus            `json:"farm,omitempty"`
+	Automation       AutomationStatus       `json:"automation"`
+	Paused           bool                   `json:"paused"`
+	Ranch            *farm.RanchStatus      `json:"ranch,omitempty"`
+	Restaurant       *farm.RestaurantStatus `json:"restaurant,omitempty"`
+	Today            TodayStatus            `json:"today"`
+	NextEvents       []NextEvent            `json:"nextEvents"`
+	Health           HealthStatus           `json:"health"`
+	Attention        []AttentionItem        `json:"attention"`
+	Events           []DashboardEvent       `json:"events"`
+	LastError        string                 `json:"lastError,omitempty"`
+	ReconnectAttempt int                    `json:"reconnectAttempt"`
+	LastPatrolAt     *time.Time             `json:"lastPatrolAt,omitempty"`
+	CodeUpdatedAt    *time.Time             `json:"codeUpdatedAt,omitempty"`
+	Logs             []logx.Entry           `json:"logs"`
 }
 
 // workerLogLimit bounds the per-account log ring returned to the console.
@@ -180,6 +211,8 @@ type Worker struct {
 	lastPatrolAt     time.Time
 	snapshot         *farm.Snapshot
 	logs             []logx.Entry
+	// today remembers the first observed asset values of the current day for delta display.
+	today todayBaseline
 }
 
 // newWorker creates a worker and its dedicated TSDK runtime; call Start to connect.
@@ -533,6 +566,18 @@ func (w *Worker) startAutomation(client *gateway.Client) {
 	opts.DoFarmSell = account.Options.DoFarmSell
 	opts.DoRanchSell = account.Options.DoRanchSell
 	opts.DoRestaurantSell = account.Options.DoRestaurantSell
+	opts.DoLandUnlock = account.Options.DoLandUnlock
+	opts.DoLandUpgrade = account.Options.DoLandUpgrade
+	opts.DoDailyShare = account.Options.DoDailyShare
+	opts.DoRanchShare = account.Options.DoRanchShare
+	opts.DoShareReward = account.Options.DoShareReward
+	opts.DoRanchUpgrade = account.Options.DoRanchUpgrade
+	opts.DoRestaurantResearch = account.Options.DoRestaurantResearch
+	opts.DoRestaurantHire = account.Options.DoRestaurantHire
+	opts.DoRestaurantStudy = account.Options.DoRestaurantStudy
+	opts.DoRestaurantDecor = account.Options.DoRestaurantDecor
+	opts.DoRestaurantActivity = account.Options.DoRestaurantActivity
+	opts.Paused = account.Paused
 	opts.FriendGIDs = append([]int64(nil), account.FriendGIDs...)
 	opts.OnFriendGIDs = func(gids []int64) { w.mgr.onFriendGIDs(account.ID, gids) }
 	if w.mgr.cfg.PatrolInterval > 0 {
@@ -683,13 +728,20 @@ func (w *Worker) Status(account *Account) AccountStatus {
 	reconnectAttempt := w.reconnectAttempt
 	lastPatrolAt := w.lastPatrolAt
 	logs := append([]logx.Entry{}, w.logs...)
+	baseline := w.today
 	w.mu.Unlock()
+
+	now := time.Now()
+	nowSec := now.Unix()
+	if client != nil {
+		nowSec = client.ServerNowSec()
+	}
 
 	status := AccountStatus{
 		ID: account.ID, UIN: account.UIN, Name: account.Name, Label: account.Label,
 		Enabled: account.Enabled, Strategy: account.Strategy, Options: account.Options,
 		State: state, User: user, LastError: lastError, ReconnectAttempt: reconnectAttempt,
-		Logs: logs,
+		Paused: account.Paused, Logs: logs,
 	}
 	if !account.CodeUpdatedAt.IsZero() {
 		t := account.CodeUpdatedAt
@@ -706,36 +758,43 @@ func (w *Worker) Status(account *Account) AccountStatus {
 			Strategy:    account.Strategy,
 			Activities:  auto.ActiveActivities(),
 		}
+		status.Ranch = auto.RanchStatus()
+		status.Restaurant = auto.RestaurantStatus()
 	} else {
 		status.Automation = AutomationStatus{Running: false, Strategy: account.Strategy}
 	}
 	if snapshot != nil {
-		nowSec := time.Now().Unix()
-		if client != nil {
-			nowSec = client.ServerNowSec()
-		}
-		total := 0
-		unlocked := 0
 		analysis := &farm.Analysis{
 			NowSec: nowSec, Harvestable: snapshot.Summary.Harvestable, NeedWater: snapshot.Summary.NeedWater,
 			NeedWeed: snapshot.Summary.NeedWeed, NeedBug: snapshot.Summary.NeedBug, Dead: snapshot.Summary.Dead,
 			Empty: snapshot.Summary.Empty, Growing: snapshot.Summary.Growing, Locked: snapshot.Summary.Locked,
 			Details: snapshot.Details,
 		}
-		for _, d := range snapshot.Details {
-			total++
-			if d.Unlocked {
-				unlocked++
-			}
-		}
 		savedAt := snapshot.SavedAt
 		status.Farm = &FarmStatus{
 			Summary: analysis.Summary(), Buckets: snapshot.Summary,
-			NextMature: analysis.NextMature(nowSec), SavedAt: &savedAt,
+			NextMature: analysis.NextMature(nowSec), Details: snapshot.Details,
+			NowSec: nowSec, SavedAt: &savedAt,
 		}
 	}
+
+	foodCoin := int64(0)
+	if status.Restaurant != nil {
+		foodCoin = status.Restaurant.Coin
+	}
+	status.Today = buildToday(logs, &baseline, user, foodCoin, now)
+	status.Attention = buildAttention(logs, lastError, now)
+	status.Health = buildHealth(state, account.Paused, lastError, len(status.Attention), status.Automation.PatrolCount, lastPatrolAt, now)
+	var nextMature *farm.NextMature
+	if status.Farm != nil {
+		nextMature = status.Farm.NextMature
+	}
+	status.NextEvents = buildNextEvents(nowSec, nextMature, status.Ranch, status.Restaurant, status.Automation.Activities)
+	status.Events = buildEvents(logs)
+
 	// Keep the worker's account snapshot in sync with manager-owned metadata like UIN/Name.
 	w.mu.Lock()
+	w.today = baseline
 	if w.account != nil {
 		if account.UIN != "" {
 			w.account.UIN = account.UIN

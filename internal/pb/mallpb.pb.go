@@ -21,6 +21,155 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
+// 场景商城入口（global_scene_id: 1=农场 2=牧场 3=餐厅）。
+type GetMallProfilesRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	GlobalSceneId int32                  `protobuf:"varint,1,opt,name=global_scene_id,json=globalSceneId,proto3" json:"global_scene_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetMallProfilesRequest) Reset() {
+	*x = GetMallProfilesRequest{}
+	mi := &file_mallpb_proto_msgTypes[0]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetMallProfilesRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetMallProfilesRequest) ProtoMessage() {}
+
+func (x *GetMallProfilesRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_mallpb_proto_msgTypes[0]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetMallProfilesRequest.ProtoReflect.Descriptor instead.
+func (*GetMallProfilesRequest) Descriptor() ([]byte, []int) {
+	return file_mallpb_proto_rawDescGZIP(), []int{0}
+}
+
+func (x *GetMallProfilesRequest) GetGlobalSceneId() int32 {
+	if x != nil {
+		return x.GlobalSceneId
+	}
+	return 0
+}
+
+type MallProfile struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            int64                  `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
+	MallType      int32                  `protobuf:"varint,2,opt,name=mall_type,json=mallType,proto3" json:"mall_type,omitempty"`
+	ShowName      string                 `protobuf:"bytes,3,opt,name=show_name,json=showName,proto3" json:"show_name,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MallProfile) Reset() {
+	*x = MallProfile{}
+	mi := &file_mallpb_proto_msgTypes[1]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MallProfile) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MallProfile) ProtoMessage() {}
+
+func (x *MallProfile) ProtoReflect() protoreflect.Message {
+	mi := &file_mallpb_proto_msgTypes[1]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MallProfile.ProtoReflect.Descriptor instead.
+func (*MallProfile) Descriptor() ([]byte, []int) {
+	return file_mallpb_proto_rawDescGZIP(), []int{1}
+}
+
+func (x *MallProfile) GetId() int64 {
+	if x != nil {
+		return x.Id
+	}
+	return 0
+}
+
+func (x *MallProfile) GetMallType() int32 {
+	if x != nil {
+		return x.MallType
+	}
+	return 0
+}
+
+func (x *MallProfile) GetShowName() string {
+	if x != nil {
+		return x.ShowName
+	}
+	return ""
+}
+
+type GetMallProfilesReply struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	MallProfiles  []*MallProfile         `protobuf:"bytes,1,rep,name=mall_profiles,json=mallProfiles,proto3" json:"mall_profiles,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetMallProfilesReply) Reset() {
+	*x = GetMallProfilesReply{}
+	mi := &file_mallpb_proto_msgTypes[2]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetMallProfilesReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetMallProfilesReply) ProtoMessage() {}
+
+func (x *GetMallProfilesReply) ProtoReflect() protoreflect.Message {
+	mi := &file_mallpb_proto_msgTypes[2]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetMallProfilesReply.ProtoReflect.Descriptor instead.
+func (*GetMallProfilesReply) Descriptor() ([]byte, []int) {
+	return file_mallpb_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *GetMallProfilesReply) GetMallProfiles() []*MallProfile {
+	if x != nil {
+		return x.MallProfiles
+	}
+	return nil
+}
+
 // Official field 2 indicates a manual opening; it is not a subcategory.
 type GetMallListBySlotTypeRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
@@ -33,7 +182,7 @@ type GetMallListBySlotTypeRequest struct {
 
 func (x *GetMallListBySlotTypeRequest) Reset() {
 	*x = GetMallListBySlotTypeRequest{}
-	mi := &file_mallpb_proto_msgTypes[0]
+	mi := &file_mallpb_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -45,7 +194,7 @@ func (x *GetMallListBySlotTypeRequest) String() string {
 func (*GetMallListBySlotTypeRequest) ProtoMessage() {}
 
 func (x *GetMallListBySlotTypeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_mallpb_proto_msgTypes[0]
+	mi := &file_mallpb_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -58,7 +207,7 @@ func (x *GetMallListBySlotTypeRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetMallListBySlotTypeRequest.ProtoReflect.Descriptor instead.
 func (*GetMallListBySlotTypeRequest) Descriptor() ([]byte, []int) {
-	return file_mallpb_proto_rawDescGZIP(), []int{0}
+	return file_mallpb_proto_rawDescGZIP(), []int{3}
 }
 
 func (x *GetMallListBySlotTypeRequest) GetSlotType() int32 {
@@ -94,7 +243,7 @@ type PurchaseLimit struct {
 
 func (x *PurchaseLimit) Reset() {
 	*x = PurchaseLimit{}
-	mi := &file_mallpb_proto_msgTypes[1]
+	mi := &file_mallpb_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -106,7 +255,7 @@ func (x *PurchaseLimit) String() string {
 func (*PurchaseLimit) ProtoMessage() {}
 
 func (x *PurchaseLimit) ProtoReflect() protoreflect.Message {
-	mi := &file_mallpb_proto_msgTypes[1]
+	mi := &file_mallpb_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -119,7 +268,7 @@ func (x *PurchaseLimit) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PurchaseLimit.ProtoReflect.Descriptor instead.
 func (*PurchaseLimit) Descriptor() ([]byte, []int) {
-	return file_mallpb_proto_rawDescGZIP(), []int{1}
+	return file_mallpb_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *PurchaseLimit) GetLimitType() int32 {
@@ -173,7 +322,7 @@ type MallGoods struct {
 
 func (x *MallGoods) Reset() {
 	*x = MallGoods{}
-	mi := &file_mallpb_proto_msgTypes[2]
+	mi := &file_mallpb_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -185,7 +334,7 @@ func (x *MallGoods) String() string {
 func (*MallGoods) ProtoMessage() {}
 
 func (x *MallGoods) ProtoReflect() protoreflect.Message {
-	mi := &file_mallpb_proto_msgTypes[2]
+	mi := &file_mallpb_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -198,7 +347,7 @@ func (x *MallGoods) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MallGoods.ProtoReflect.Descriptor instead.
 func (*MallGoods) Descriptor() ([]byte, []int) {
-	return file_mallpb_proto_rawDescGZIP(), []int{2}
+	return file_mallpb_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *MallGoods) GetGoodsId() int64 {
@@ -367,7 +516,7 @@ type MallShareInfo struct {
 
 func (x *MallShareInfo) Reset() {
 	*x = MallShareInfo{}
-	mi := &file_mallpb_proto_msgTypes[3]
+	mi := &file_mallpb_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -379,7 +528,7 @@ func (x *MallShareInfo) String() string {
 func (*MallShareInfo) ProtoMessage() {}
 
 func (x *MallShareInfo) ProtoReflect() protoreflect.Message {
-	mi := &file_mallpb_proto_msgTypes[3]
+	mi := &file_mallpb_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -392,7 +541,7 @@ func (x *MallShareInfo) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MallShareInfo.ProtoReflect.Descriptor instead.
 func (*MallShareInfo) Descriptor() ([]byte, []int) {
-	return file_mallpb_proto_rawDescGZIP(), []int{3}
+	return file_mallpb_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *MallShareInfo) GetShareId() int64 {
@@ -433,7 +582,7 @@ type GetMallListBySlotTypeResponse struct {
 
 func (x *GetMallListBySlotTypeResponse) Reset() {
 	*x = GetMallListBySlotTypeResponse{}
-	mi := &file_mallpb_proto_msgTypes[4]
+	mi := &file_mallpb_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -445,7 +594,7 @@ func (x *GetMallListBySlotTypeResponse) String() string {
 func (*GetMallListBySlotTypeResponse) ProtoMessage() {}
 
 func (x *GetMallListBySlotTypeResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_mallpb_proto_msgTypes[4]
+	mi := &file_mallpb_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -458,7 +607,7 @@ func (x *GetMallListBySlotTypeResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetMallListBySlotTypeResponse.ProtoReflect.Descriptor instead.
 func (*GetMallListBySlotTypeResponse) Descriptor() ([]byte, []int) {
-	return file_mallpb_proto_rawDescGZIP(), []int{4}
+	return file_mallpb_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *GetMallListBySlotTypeResponse) GetGoodsList() []*MallGoods {
@@ -485,7 +634,7 @@ type PurchaseRequest struct {
 
 func (x *PurchaseRequest) Reset() {
 	*x = PurchaseRequest{}
-	mi := &file_mallpb_proto_msgTypes[5]
+	mi := &file_mallpb_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -497,7 +646,7 @@ func (x *PurchaseRequest) String() string {
 func (*PurchaseRequest) ProtoMessage() {}
 
 func (x *PurchaseRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_mallpb_proto_msgTypes[5]
+	mi := &file_mallpb_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -510,7 +659,7 @@ func (x *PurchaseRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PurchaseRequest.ProtoReflect.Descriptor instead.
 func (*PurchaseRequest) Descriptor() ([]byte, []int) {
-	return file_mallpb_proto_rawDescGZIP(), []int{5}
+	return file_mallpb_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *PurchaseRequest) GetGoodsId() int64 {
@@ -542,7 +691,7 @@ type PurchaseResponse struct {
 
 func (x *PurchaseResponse) Reset() {
 	*x = PurchaseResponse{}
-	mi := &file_mallpb_proto_msgTypes[6]
+	mi := &file_mallpb_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -554,7 +703,7 @@ func (x *PurchaseResponse) String() string {
 func (*PurchaseResponse) ProtoMessage() {}
 
 func (x *PurchaseResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_mallpb_proto_msgTypes[6]
+	mi := &file_mallpb_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -567,7 +716,7 @@ func (x *PurchaseResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PurchaseResponse.ProtoReflect.Descriptor instead.
 func (*PurchaseResponse) Descriptor() ([]byte, []int) {
-	return file_mallpb_proto_rawDescGZIP(), []int{6}
+	return file_mallpb_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *PurchaseResponse) GetGoodsId() int64 {
@@ -627,7 +776,7 @@ type GetMonthCardInfosRequest struct {
 
 func (x *GetMonthCardInfosRequest) Reset() {
 	*x = GetMonthCardInfosRequest{}
-	mi := &file_mallpb_proto_msgTypes[7]
+	mi := &file_mallpb_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -639,7 +788,7 @@ func (x *GetMonthCardInfosRequest) String() string {
 func (*GetMonthCardInfosRequest) ProtoMessage() {}
 
 func (x *GetMonthCardInfosRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_mallpb_proto_msgTypes[7]
+	mi := &file_mallpb_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -652,7 +801,7 @@ func (x *GetMonthCardInfosRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetMonthCardInfosRequest.ProtoReflect.Descriptor instead.
 func (*GetMonthCardInfosRequest) Descriptor() ([]byte, []int) {
-	return file_mallpb_proto_rawDescGZIP(), []int{7}
+	return file_mallpb_proto_rawDescGZIP(), []int{10}
 }
 
 type MonthCardInfo struct {
@@ -666,7 +815,7 @@ type MonthCardInfo struct {
 
 func (x *MonthCardInfo) Reset() {
 	*x = MonthCardInfo{}
-	mi := &file_mallpb_proto_msgTypes[8]
+	mi := &file_mallpb_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -678,7 +827,7 @@ func (x *MonthCardInfo) String() string {
 func (*MonthCardInfo) ProtoMessage() {}
 
 func (x *MonthCardInfo) ProtoReflect() protoreflect.Message {
-	mi := &file_mallpb_proto_msgTypes[8]
+	mi := &file_mallpb_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -691,7 +840,7 @@ func (x *MonthCardInfo) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MonthCardInfo.ProtoReflect.Descriptor instead.
 func (*MonthCardInfo) Descriptor() ([]byte, []int) {
-	return file_mallpb_proto_rawDescGZIP(), []int{8}
+	return file_mallpb_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *MonthCardInfo) GetGoodsId() int32 {
@@ -724,7 +873,7 @@ type GetMonthCardInfosReply struct {
 
 func (x *GetMonthCardInfosReply) Reset() {
 	*x = GetMonthCardInfosReply{}
-	mi := &file_mallpb_proto_msgTypes[9]
+	mi := &file_mallpb_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -736,7 +885,7 @@ func (x *GetMonthCardInfosReply) String() string {
 func (*GetMonthCardInfosReply) ProtoMessage() {}
 
 func (x *GetMonthCardInfosReply) ProtoReflect() protoreflect.Message {
-	mi := &file_mallpb_proto_msgTypes[9]
+	mi := &file_mallpb_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -749,7 +898,7 @@ func (x *GetMonthCardInfosReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetMonthCardInfosReply.ProtoReflect.Descriptor instead.
 func (*GetMonthCardInfosReply) Descriptor() ([]byte, []int) {
-	return file_mallpb_proto_rawDescGZIP(), []int{9}
+	return file_mallpb_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *GetMonthCardInfosReply) GetInfos() []*MonthCardInfo {
@@ -768,7 +917,7 @@ type ClaimMonthCardRewardRequest struct {
 
 func (x *ClaimMonthCardRewardRequest) Reset() {
 	*x = ClaimMonthCardRewardRequest{}
-	mi := &file_mallpb_proto_msgTypes[10]
+	mi := &file_mallpb_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -780,7 +929,7 @@ func (x *ClaimMonthCardRewardRequest) String() string {
 func (*ClaimMonthCardRewardRequest) ProtoMessage() {}
 
 func (x *ClaimMonthCardRewardRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_mallpb_proto_msgTypes[10]
+	mi := &file_mallpb_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -793,7 +942,7 @@ func (x *ClaimMonthCardRewardRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ClaimMonthCardRewardRequest.ProtoReflect.Descriptor instead.
 func (*ClaimMonthCardRewardRequest) Descriptor() ([]byte, []int) {
-	return file_mallpb_proto_rawDescGZIP(), []int{10}
+	return file_mallpb_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *ClaimMonthCardRewardRequest) GetGoodsId() int32 {
@@ -812,7 +961,7 @@ type ClaimMonthCardRewardReply struct {
 
 func (x *ClaimMonthCardRewardReply) Reset() {
 	*x = ClaimMonthCardRewardReply{}
-	mi := &file_mallpb_proto_msgTypes[11]
+	mi := &file_mallpb_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -824,7 +973,7 @@ func (x *ClaimMonthCardRewardReply) String() string {
 func (*ClaimMonthCardRewardReply) ProtoMessage() {}
 
 func (x *ClaimMonthCardRewardReply) ProtoReflect() protoreflect.Message {
-	mi := &file_mallpb_proto_msgTypes[11]
+	mi := &file_mallpb_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -837,7 +986,7 @@ func (x *ClaimMonthCardRewardReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ClaimMonthCardRewardReply.ProtoReflect.Descriptor instead.
 func (*ClaimMonthCardRewardReply) Descriptor() ([]byte, []int) {
-	return file_mallpb_proto_rawDescGZIP(), []int{11}
+	return file_mallpb_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *ClaimMonthCardRewardReply) GetItems() []*Item {
@@ -856,7 +1005,7 @@ type ProductsHasChangedNotify struct {
 
 func (x *ProductsHasChangedNotify) Reset() {
 	*x = ProductsHasChangedNotify{}
-	mi := &file_mallpb_proto_msgTypes[12]
+	mi := &file_mallpb_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -868,7 +1017,7 @@ func (x *ProductsHasChangedNotify) String() string {
 func (*ProductsHasChangedNotify) ProtoMessage() {}
 
 func (x *ProductsHasChangedNotify) ProtoReflect() protoreflect.Message {
-	mi := &file_mallpb_proto_msgTypes[12]
+	mi := &file_mallpb_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -881,7 +1030,7 @@ func (x *ProductsHasChangedNotify) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProductsHasChangedNotify.ProtoReflect.Descriptor instead.
 func (*ProductsHasChangedNotify) Descriptor() ([]byte, []int) {
-	return file_mallpb_proto_rawDescGZIP(), []int{12}
+	return file_mallpb_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *ProductsHasChangedNotify) GetSlotType() int32 {
@@ -902,7 +1051,7 @@ type NeedNotify struct {
 
 func (x *NeedNotify) Reset() {
 	*x = NeedNotify{}
-	mi := &file_mallpb_proto_msgTypes[13]
+	mi := &file_mallpb_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -914,7 +1063,7 @@ func (x *NeedNotify) String() string {
 func (*NeedNotify) ProtoMessage() {}
 
 func (x *NeedNotify) ProtoReflect() protoreflect.Message {
-	mi := &file_mallpb_proto_msgTypes[13]
+	mi := &file_mallpb_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -927,7 +1076,7 @@ func (x *NeedNotify) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NeedNotify.ProtoReflect.Descriptor instead.
 func (*NeedNotify) Descriptor() ([]byte, []int) {
-	return file_mallpb_proto_rawDescGZIP(), []int{13}
+	return file_mallpb_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *NeedNotify) GetNeedType() int32 {
@@ -941,7 +1090,15 @@ var File_mallpb_proto protoreflect.FileDescriptor
 
 const file_mallpb_proto_rawDesc = "" +
 	"\n" +
-	"\fmallpb.proto\x12\rgamepb.mallpb\x1a\fcorepb.proto\"\x89\x01\n" +
+	"\fmallpb.proto\x12\rgamepb.mallpb\x1a\fcorepb.proto\"@\n" +
+	"\x16GetMallProfilesRequest\x12&\n" +
+	"\x0fglobal_scene_id\x18\x01 \x01(\x05R\rglobalSceneId\"W\n" +
+	"\vMallProfile\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\x03R\x02id\x12\x1b\n" +
+	"\tmall_type\x18\x02 \x01(\x05R\bmallType\x12\x1b\n" +
+	"\tshow_name\x18\x03 \x01(\tR\bshowName\"W\n" +
+	"\x14GetMallProfilesReply\x12?\n" +
+	"\rmall_profiles\x18\x01 \x03(\v2\x1a.gamepb.mallpb.MallProfileR\fmallProfiles\"\x89\x01\n" +
 	"\x1cGetMallListBySlotTypeRequest\x12\x1b\n" +
 	"\tslot_type\x18\x01 \x01(\x05R\bslotType\x12$\n" +
 	"\x0eis_manual_open\x18\x02 \x01(\bR\fisManualOpen\x12&\n" +
@@ -1015,8 +1172,9 @@ const file_mallpb_proto_rawDesc = "" +
 	"\tslot_type\x18\x01 \x01(\x05R\bslotType\")\n" +
 	"\n" +
 	"NeedNotify\x12\x1b\n" +
-	"\tneed_type\x18\x01 \x01(\x05R\bneedType2\xa1\x03\n" +
-	"\vMallService\x12r\n" +
+	"\tneed_type\x18\x01 \x01(\x05R\bneedType2\x80\x04\n" +
+	"\vMallService\x12]\n" +
+	"\x0fGetMallProfiles\x12%.gamepb.mallpb.GetMallProfilesRequest\x1a#.gamepb.mallpb.GetMallProfilesReply\x12r\n" +
 	"\x15GetMallListBySlotType\x12+.gamepb.mallpb.GetMallListBySlotTypeRequest\x1a,.gamepb.mallpb.GetMallListBySlotTypeResponse\x12K\n" +
 	"\bPurchase\x12\x1e.gamepb.mallpb.PurchaseRequest\x1a\x1f.gamepb.mallpb.PurchaseResponse\x12c\n" +
 	"\x11GetMonthCardInfos\x12'.gamepb.mallpb.GetMonthCardInfosRequest\x1a%.gamepb.mallpb.GetMonthCardInfosReply\x12l\n" +
@@ -1034,49 +1192,55 @@ func file_mallpb_proto_rawDescGZIP() []byte {
 	return file_mallpb_proto_rawDescData
 }
 
-var file_mallpb_proto_msgTypes = make([]protoimpl.MessageInfo, 14)
+var file_mallpb_proto_msgTypes = make([]protoimpl.MessageInfo, 17)
 var file_mallpb_proto_goTypes = []any{
-	(*GetMallListBySlotTypeRequest)(nil),  // 0: gamepb.mallpb.GetMallListBySlotTypeRequest
-	(*PurchaseLimit)(nil),                 // 1: gamepb.mallpb.PurchaseLimit
-	(*MallGoods)(nil),                     // 2: gamepb.mallpb.MallGoods
-	(*MallShareInfo)(nil),                 // 3: gamepb.mallpb.MallShareInfo
-	(*GetMallListBySlotTypeResponse)(nil), // 4: gamepb.mallpb.GetMallListBySlotTypeResponse
-	(*PurchaseRequest)(nil),               // 5: gamepb.mallpb.PurchaseRequest
-	(*PurchaseResponse)(nil),              // 6: gamepb.mallpb.PurchaseResponse
-	(*GetMonthCardInfosRequest)(nil),      // 7: gamepb.mallpb.GetMonthCardInfosRequest
-	(*MonthCardInfo)(nil),                 // 8: gamepb.mallpb.MonthCardInfo
-	(*GetMonthCardInfosReply)(nil),        // 9: gamepb.mallpb.GetMonthCardInfosReply
-	(*ClaimMonthCardRewardRequest)(nil),   // 10: gamepb.mallpb.ClaimMonthCardRewardRequest
-	(*ClaimMonthCardRewardReply)(nil),     // 11: gamepb.mallpb.ClaimMonthCardRewardReply
-	(*ProductsHasChangedNotify)(nil),      // 12: gamepb.mallpb.ProductsHasChangedNotify
-	(*NeedNotify)(nil),                    // 13: gamepb.mallpb.NeedNotify
-	(*Item)(nil),                          // 14: corepb.Item
+	(*GetMallProfilesRequest)(nil),        // 0: gamepb.mallpb.GetMallProfilesRequest
+	(*MallProfile)(nil),                   // 1: gamepb.mallpb.MallProfile
+	(*GetMallProfilesReply)(nil),          // 2: gamepb.mallpb.GetMallProfilesReply
+	(*GetMallListBySlotTypeRequest)(nil),  // 3: gamepb.mallpb.GetMallListBySlotTypeRequest
+	(*PurchaseLimit)(nil),                 // 4: gamepb.mallpb.PurchaseLimit
+	(*MallGoods)(nil),                     // 5: gamepb.mallpb.MallGoods
+	(*MallShareInfo)(nil),                 // 6: gamepb.mallpb.MallShareInfo
+	(*GetMallListBySlotTypeResponse)(nil), // 7: gamepb.mallpb.GetMallListBySlotTypeResponse
+	(*PurchaseRequest)(nil),               // 8: gamepb.mallpb.PurchaseRequest
+	(*PurchaseResponse)(nil),              // 9: gamepb.mallpb.PurchaseResponse
+	(*GetMonthCardInfosRequest)(nil),      // 10: gamepb.mallpb.GetMonthCardInfosRequest
+	(*MonthCardInfo)(nil),                 // 11: gamepb.mallpb.MonthCardInfo
+	(*GetMonthCardInfosReply)(nil),        // 12: gamepb.mallpb.GetMonthCardInfosReply
+	(*ClaimMonthCardRewardRequest)(nil),   // 13: gamepb.mallpb.ClaimMonthCardRewardRequest
+	(*ClaimMonthCardRewardReply)(nil),     // 14: gamepb.mallpb.ClaimMonthCardRewardReply
+	(*ProductsHasChangedNotify)(nil),      // 15: gamepb.mallpb.ProductsHasChangedNotify
+	(*NeedNotify)(nil),                    // 16: gamepb.mallpb.NeedNotify
+	(*Item)(nil),                          // 17: corepb.Item
 }
 var file_mallpb_proto_depIdxs = []int32{
-	14, // 0: gamepb.mallpb.MallGoods.reward_items:type_name -> corepb.Item
-	14, // 1: gamepb.mallpb.MallGoods.price:type_name -> corepb.Item
-	1,  // 2: gamepb.mallpb.MallGoods.purchase_limit:type_name -> gamepb.mallpb.PurchaseLimit
-	3,  // 3: gamepb.mallpb.MallGoods.share:type_name -> gamepb.mallpb.MallShareInfo
-	2,  // 4: gamepb.mallpb.GetMallListBySlotTypeResponse.goods_list:type_name -> gamepb.mallpb.MallGoods
-	14, // 5: gamepb.mallpb.PurchaseResponse.reward_items:type_name -> corepb.Item
-	1,  // 6: gamepb.mallpb.PurchaseResponse.purchase_limit:type_name -> gamepb.mallpb.PurchaseLimit
-	3,  // 7: gamepb.mallpb.PurchaseResponse.share:type_name -> gamepb.mallpb.MallShareInfo
-	14, // 8: gamepb.mallpb.MonthCardInfo.reward:type_name -> corepb.Item
-	8,  // 9: gamepb.mallpb.GetMonthCardInfosReply.infos:type_name -> gamepb.mallpb.MonthCardInfo
-	14, // 10: gamepb.mallpb.ClaimMonthCardRewardReply.items:type_name -> corepb.Item
-	0,  // 11: gamepb.mallpb.MallService.GetMallListBySlotType:input_type -> gamepb.mallpb.GetMallListBySlotTypeRequest
-	5,  // 12: gamepb.mallpb.MallService.Purchase:input_type -> gamepb.mallpb.PurchaseRequest
-	7,  // 13: gamepb.mallpb.MallService.GetMonthCardInfos:input_type -> gamepb.mallpb.GetMonthCardInfosRequest
-	10, // 14: gamepb.mallpb.MallService.ClaimMonthCardReward:input_type -> gamepb.mallpb.ClaimMonthCardRewardRequest
-	4,  // 15: gamepb.mallpb.MallService.GetMallListBySlotType:output_type -> gamepb.mallpb.GetMallListBySlotTypeResponse
-	6,  // 16: gamepb.mallpb.MallService.Purchase:output_type -> gamepb.mallpb.PurchaseResponse
-	9,  // 17: gamepb.mallpb.MallService.GetMonthCardInfos:output_type -> gamepb.mallpb.GetMonthCardInfosReply
-	11, // 18: gamepb.mallpb.MallService.ClaimMonthCardReward:output_type -> gamepb.mallpb.ClaimMonthCardRewardReply
-	15, // [15:19] is the sub-list for method output_type
-	11, // [11:15] is the sub-list for method input_type
-	11, // [11:11] is the sub-list for extension type_name
-	11, // [11:11] is the sub-list for extension extendee
-	0,  // [0:11] is the sub-list for field type_name
+	1,  // 0: gamepb.mallpb.GetMallProfilesReply.mall_profiles:type_name -> gamepb.mallpb.MallProfile
+	17, // 1: gamepb.mallpb.MallGoods.reward_items:type_name -> corepb.Item
+	17, // 2: gamepb.mallpb.MallGoods.price:type_name -> corepb.Item
+	4,  // 3: gamepb.mallpb.MallGoods.purchase_limit:type_name -> gamepb.mallpb.PurchaseLimit
+	6,  // 4: gamepb.mallpb.MallGoods.share:type_name -> gamepb.mallpb.MallShareInfo
+	5,  // 5: gamepb.mallpb.GetMallListBySlotTypeResponse.goods_list:type_name -> gamepb.mallpb.MallGoods
+	17, // 6: gamepb.mallpb.PurchaseResponse.reward_items:type_name -> corepb.Item
+	4,  // 7: gamepb.mallpb.PurchaseResponse.purchase_limit:type_name -> gamepb.mallpb.PurchaseLimit
+	6,  // 8: gamepb.mallpb.PurchaseResponse.share:type_name -> gamepb.mallpb.MallShareInfo
+	17, // 9: gamepb.mallpb.MonthCardInfo.reward:type_name -> corepb.Item
+	11, // 10: gamepb.mallpb.GetMonthCardInfosReply.infos:type_name -> gamepb.mallpb.MonthCardInfo
+	17, // 11: gamepb.mallpb.ClaimMonthCardRewardReply.items:type_name -> corepb.Item
+	0,  // 12: gamepb.mallpb.MallService.GetMallProfiles:input_type -> gamepb.mallpb.GetMallProfilesRequest
+	3,  // 13: gamepb.mallpb.MallService.GetMallListBySlotType:input_type -> gamepb.mallpb.GetMallListBySlotTypeRequest
+	8,  // 14: gamepb.mallpb.MallService.Purchase:input_type -> gamepb.mallpb.PurchaseRequest
+	10, // 15: gamepb.mallpb.MallService.GetMonthCardInfos:input_type -> gamepb.mallpb.GetMonthCardInfosRequest
+	13, // 16: gamepb.mallpb.MallService.ClaimMonthCardReward:input_type -> gamepb.mallpb.ClaimMonthCardRewardRequest
+	2,  // 17: gamepb.mallpb.MallService.GetMallProfiles:output_type -> gamepb.mallpb.GetMallProfilesReply
+	7,  // 18: gamepb.mallpb.MallService.GetMallListBySlotType:output_type -> gamepb.mallpb.GetMallListBySlotTypeResponse
+	9,  // 19: gamepb.mallpb.MallService.Purchase:output_type -> gamepb.mallpb.PurchaseResponse
+	12, // 20: gamepb.mallpb.MallService.GetMonthCardInfos:output_type -> gamepb.mallpb.GetMonthCardInfosReply
+	14, // 21: gamepb.mallpb.MallService.ClaimMonthCardReward:output_type -> gamepb.mallpb.ClaimMonthCardRewardReply
+	17, // [17:22] is the sub-list for method output_type
+	12, // [12:17] is the sub-list for method input_type
+	12, // [12:12] is the sub-list for extension type_name
+	12, // [12:12] is the sub-list for extension extendee
+	0,  // [0:12] is the sub-list for field type_name
 }
 
 func init() { file_mallpb_proto_init() }
@@ -1091,7 +1255,7 @@ func file_mallpb_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_mallpb_proto_rawDesc), len(file_mallpb_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   14,
+			NumMessages:   17,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

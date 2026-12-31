@@ -3,830 +3,882 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#07130f">
+<meta name="theme-color" content="#f4f1e8">
 <title>QQ经典农场 · 自动化控制台</title>
 <style>
+
   :root {
-    --bg-0: #060f0c;
-    --bg-1: #0a1813;
-    --panel: rgba(14, 31, 24, 0.82);
-    --panel-2: rgba(255, 255, 255, 0.035);
-    --panel-3: rgba(255, 255, 255, 0.06);
-    --border: rgba(148, 233, 184, 0.12);
-    --border-strong: rgba(148, 233, 184, 0.24);
-    --text: #e9f5ee;
-    --muted: #8bae9e;
-    --faint: #678878;
-    --accent: #4ade80;
-    --accent-strong: #22c55e;
-    --accent-soft: rgba(74, 222, 128, 0.12);
-    --gold: #fbbf24;
-    --blue: #60a5fa;
-    --purple: #c4b5fd;
-    --red: #f87171;
-    --orange: #fb923c;
-    --shadow: 0 16px 44px rgba(0, 0, 0, 0.34);
-    --radius: 16px;
+    --bg: #f4f1e8;
+    --surface: #fffdf8;
+    --surface-2: #f8f5ec;
+    --ink: #1f2a24;
+    --muted: #6b7a70;
+    --faint: #98a39a;
+    --line: #e6e0d2;
+    --line-strong: #d7cfbd;
+    --farm: #3a9b5f;
+    --farm-soft: #e6f4ea;
+    --ranch: #d9822b;
+    --ranch-soft: #fbeedd;
+    --rest: #c8504b;
+    --rest-soft: #fbe8e6;
+    --activity: #6b5bd2;
+    --activity-soft: #eeeafd;
+    --ok: #2e9e62;
+    --ok-soft: #e4f4ea;
+    --warn: #d98a1f;
+    --warn-soft: #fdf0d8;
+    --danger: #d64545;
+    --danger-soft: #fbe6e4;
+    --info: #3b82c4;
+    --info-soft: #e5f0fa;
+    --shadow: 0 12px 34px rgba(66, 55, 28, 0.08);
+    --shadow-strong: 0 18px 48px rgba(66, 55, 28, 0.14);
+    --radius-xl: 26px;
+    --radius-lg: 20px;
+    --radius-md: 14px;
+    --radius-sm: 10px;
   }
 
   * { box-sizing: border-box; }
-  html { color-scheme: dark; }
+  html { color-scheme: light; }
   body {
     margin: 0;
     min-height: 100vh;
-    color: var(--text);
-    font: 14px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    color: var(--ink);
+    font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
     background:
-      radial-gradient(1000px 520px at 8% -8%, rgba(74, 222, 128, 0.15), transparent 62%),
-      radial-gradient(900px 460px at 100% 0%, rgba(96, 165, 250, 0.10), transparent 58%),
-      radial-gradient(800px 500px at 50% 110%, rgba(251, 191, 36, 0.06), transparent 60%),
-      linear-gradient(180deg, #07130f 0%, #08130f 48%, #060d0b 100%);
-    background-attachment: fixed;
+      radial-gradient(900px 480px at -8% -12%, rgba(58, 155, 95, 0.10), transparent 60%),
+      radial-gradient(820px 460px at 108% 0%, rgba(217, 130, 43, 0.10), transparent 58%),
+      var(--bg);
     -webkit-font-smoothing: antialiased;
   }
-  body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    background-image: radial-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-    background-size: 22px 22px;
-    mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.55), transparent 70%);
-  }
 
-  .wrap {
-    position: relative;
-    max-width: 1120px;
-    margin: 0 auto;
-    padding: 22px 18px 64px;
-  }
-
-  /* ---------- top bar ---------- */
-  header.topbar {
-    position: sticky;
-    top: 12px;
-    z-index: 20;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 14px;
-    flex-wrap: wrap;
-    padding: 12px 16px;
-    margin-bottom: 18px;
-    background: rgba(9, 22, 17, 0.78);
-    border: 1px solid var(--border);
-    border-radius: 18px;
-    box-shadow: var(--shadow);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-  }
-  .brand { display: flex; align-items: center; gap: 12px; min-width: 200px; }
-  .brand-mark {
-    width: 42px;
-    height: 42px;
-    border-radius: 13px;
-    display: grid;
-    place-items: center;
-    font-size: 22px;
-    background: linear-gradient(145deg, rgba(74, 222, 128, 0.28), rgba(34, 197, 94, 0.10));
-    border: 1px solid rgba(134, 239, 172, 0.32);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 8px 22px rgba(34, 197, 94, 0.16);
-  }
-  .brand h1 { margin: 0; font-size: 18px; font-weight: 650; letter-spacing: 0.01em; line-height: 1.25; }
-  .brand-sub { margin: 2px 0 0; color: var(--muted); font-size: 12px; letter-spacing: 0.02em; }
-
-  .token-box {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 5px 6px 5px 12px;
-    border-radius: 12px;
-    background: var(--panel-2);
-    border: 1px solid var(--border);
-  }
-  .token-label { color: var(--muted); font-size: 12px; white-space: nowrap; }
-
-  input, select, button, textarea { font: inherit; color: inherit; }
-  input[type=password], input[type=text], select, textarea {
-    background: rgba(5, 13, 10, 0.62);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 8px 11px;
-    outline: none;
-    transition: border-color .18s, box-shadow .18s, background .18s;
-  }
-  input[type=password], input[type=text] { min-width: 190px; }
-  textarea { min-width: 280px; min-height: 96px; resize: vertical; line-height: 1.55; }
-  input::placeholder, textarea::placeholder { color: var(--faint); }
-  input:focus, select:focus, textarea:focus {
-    border-color: rgba(74, 222, 128, 0.55);
-    box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.12);
-    background: rgba(5, 13, 10, 0.82);
-  }
-  select { cursor: pointer; }
-  option { background: #0c1c16; color: var(--text); }
-
-  button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    background: var(--panel-2);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 8px 14px;
-    cursor: pointer;
-    white-space: nowrap;
-    transition: transform .15s, border-color .18s, background .18s, box-shadow .18s, color .18s;
-  }
-  button:hover { border-color: var(--border-strong); background: var(--panel-3); transform: translateY(-1px); }
-  button:active { transform: translateY(0); }
-  button.primary {
-    background: linear-gradient(135deg, #22c55e, #16a34a);
-    border-color: rgba(134, 239, 172, 0.45);
-    color: #fff;
-    font-weight: 600;
-    box-shadow: 0 8px 24px rgba(34, 197, 94, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.18);
-  }
-  button.primary:hover { background: linear-gradient(135deg, #34d369, #1cb655); box-shadow: 0 10px 28px rgba(34, 197, 94, 0.3); }
-  button.ghost { background: transparent; }
-  button.danger { border-color: rgba(248, 113, 113, 0.32); color: #fca5a5; background: rgba(248, 113, 113, 0.07); }
-  button.danger:hover { border-color: rgba(248, 113, 113, 0.55); background: rgba(248, 113, 113, 0.13); }
-  button.small { padding: 5px 11px; font-size: 12.5px; border-radius: 9px; }
-  button:disabled { opacity: .45; cursor: not-allowed; transform: none; }
-
-  /* ---------- errors ---------- */
-  .err {
-    display: none;
-    align-items: center;
-    gap: 9px;
-    margin: 0 0 16px;
-    padding: 11px 14px;
-    border-radius: 12px;
-    background: rgba(248, 113, 113, 0.10);
-    border: 1px solid rgba(248, 113, 113, 0.32);
-    color: #fecaca;
-    font-size: 13px;
-  }
-  .err.show { display: flex; }
-  .err::before { content: "⚠"; flex: none; }
-
-  /* ---------- summary cards ---------- */
-  .grid { display: grid; gap: 12px; }
-  .grid-4 { grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); }
-  .card {
-    position: relative;
-    overflow: hidden;
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 15px 16px;
-    box-shadow: 0 8px 26px rgba(0, 0, 0, 0.16);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-  }
-  .stat { display: flex; align-items: flex-start; gap: 12px; transition: transform .18s, border-color .18s, box-shadow .18s; }
-  .stat::after {
-    content: "";
-    position: absolute;
-    inset: 0 0 auto 0;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(134, 239, 172, 0.42), transparent);
-    opacity: .7;
-  }
-  .stat:hover { transform: translateY(-2px); border-color: var(--border-strong); box-shadow: 0 14px 34px rgba(0, 0, 0, 0.26); }
-  .stat-icon {
-    width: 38px;
-    height: 38px;
-    flex: none;
-    display: grid;
-    place-items: center;
-    border-radius: 12px;
-    font-size: 18px;
-    background: var(--panel-2);
-    border: 1px solid var(--border);
-  }
-  .stat-body { min-width: 0; }
-  .card h2 {
-    margin: 0 0 6px;
-    font-size: 11.5px;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    color: var(--muted);
-    text-transform: uppercase;
-  }
-  .big { font-size: 16.5px; font-weight: 650; line-height: 1.35; }
+  button { font: inherit; color: inherit; }
+  .num { font-variant-numeric: tabular-nums; }
   .muted { color: var(--muted); }
-  .mono { font-family: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace; }
-  .small-text { font-size: 12.5px; }
-  .hint { color: var(--muted); font-size: 12.5px; }
   .hidden { display: none !important; }
 
-  /* ---------- toolbar ---------- */
-  .actions {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    flex-wrap: wrap;
-    margin: 16px 0;
-    padding: 10px 12px;
-    background: rgba(11, 25, 19, 0.65);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    backdrop-filter: blur(10px);
-  }
-  .actions .hint { margin-left: auto; }
-
-  /* ---------- panels ---------- */
-  .panel {
-    display: none;
-    margin-bottom: 16px;
-    padding: 18px;
-    background: var(--panel);
-    border: 1px solid var(--border-strong);
-    border-radius: var(--radius);
-    box-shadow: var(--shadow);
-    animation: panelIn .22s ease-out;
-  }
-  .panel.show { display: block; }
-  @keyframes panelIn {
-    from { opacity: 0; transform: translateY(-6px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-  .panel-title { display: flex; align-items: center; gap: 8px; font-size: 15.5px; font-weight: 650; margin-bottom: 6px; }
-
-  .qr-flex { display: flex; gap: 20px; flex-wrap: wrap; align-items: flex-start; }
-  .qr-box {
-    width: 224px;
-    height: 224px;
-    flex: none;
+  /* Prototype-only switcher: it never ships in the final console. */
+  .proto-bar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
     display: flex;
     align-items: center;
     justify-content: center;
-    overflow: hidden;
-    background: #fff;
-    border-radius: 16px;
-    padding: 8px;
-    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12), 0 0 42px rgba(74, 222, 128, 0.16);
-  }
-  .qr-box img { width: 100%; height: 100%; object-fit: contain; border-radius: 8px; }
-  .qr-box .placeholder { color: #4b5f55; font-size: 13px; padding: 10px; text-align: center; }
-  .qr-info { flex: 1; min-width: 250px; }
-  .qr-info ol { margin: 10px 0 0; padding-left: 20px; color: var(--muted); }
-  .qr-info ol li { margin: 4px 0; }
-  .qr-info ol li::marker { color: var(--accent); font-weight: 600; }
-
-  .manual-form { display: flex; gap: 9px; flex-wrap: wrap; align-items: center; margin-top: 12px; }
-  .gift-result { margin-top: 10px; display: grid; gap: 6px; font-size: 12.5px; }
-  .gift-row { padding: 7px 10px; border-radius: 10px; background: rgba(5, 13, 10, 0.38); border: 1px solid rgba(148, 233, 184, 0.10); }
-  .gift-row.ok { color: #bbf7d0; border-color: rgba(74, 222, 128, 0.22); }
-  .gift-row.fail { color: #fecaca; border-color: rgba(248, 113, 113, 0.22); }
-
-  /* ---------- account cards ---------- */
-  .accounts-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
     gap: 10px;
-    margin: 22px 2px 10px;
-  }
-  .accounts-head h2 { margin: 0; font-size: 15px; font-weight: 650; letter-spacing: 0.01em; }
-
-  .account {
-    position: relative;
-    overflow: hidden;
-    margin-bottom: 14px;
-    padding: 16px 18px;
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    transition: border-color .18s, box-shadow .18s;
-  }
-  .account::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    top: 14px;
-    bottom: 14px;
-    width: 3px;
-    border-radius: 0 4px 4px 0;
-    background: linear-gradient(180deg, var(--accent), rgba(96, 165, 250, 0.55));
-    opacity: .8;
-  }
-  .account:hover { border-color: var(--border-strong); box-shadow: 0 14px 38px rgba(0, 0, 0, 0.28); }
-  .account.off { opacity: .72; }
-  .account.off::before { background: linear-gradient(180deg, #64748b, #475569); }
-  .account.dirty { border-color: rgba(251, 191, 36, 0.42); }
-  .account.dirty::before { background: linear-gradient(180deg, var(--gold), #f59e0b); }
-
-  .acc-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-  .acc-avatar {
-    width: 40px;
-    height: 40px;
-    flex: none;
-    display: grid;
-    place-items: center;
-    border-radius: 12px;
-    font-size: 19px;
-    background: linear-gradient(145deg, rgba(74, 222, 128, 0.2), rgba(96, 165, 250, 0.08));
-    border: 1px solid var(--border);
-  }
-  .acc-ident { min-width: 0; flex: 1; }
-  .acc-title-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-  .acc-title { font-size: 16px; font-weight: 650; letter-spacing: 0.01em; }
-  .acc-sub { margin-top: 2px; word-break: break-all; }
-  .acc-actions { margin-left: auto; display: flex; gap: 6px; flex-wrap: wrap; }
-
-  .badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    padding: 2px 9px;
-    border-radius: 999px;
-    font-size: 12px;
-    font-weight: 600;
-    white-space: nowrap;
-    border: 1px solid transparent;
-  }
-  .badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: .9; }
-  .st-running { background: rgba(74, 222, 128, 0.13); color: #7ef0a5; border-color: rgba(74, 222, 128, 0.25); }
-  .st-running::before { animation: pulse 1.8s ease-in-out infinite; box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.5); }
-  .st-connecting, .st-reconnecting { background: rgba(251, 191, 36, 0.12); color: #fcd34d; border-color: rgba(251, 191, 36, 0.24); }
-  .st-waiting_code { background: rgba(196, 181, 253, 0.12); color: #d8ccff; border-color: rgba(196, 181, 253, 0.24); }
-  .st-disabled, .st-stopped { background: rgba(139, 174, 158, 0.12); color: var(--muted); border-color: rgba(139, 174, 158, 0.2); }
-  @keyframes pulse {
-    0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.45); }
-    50% { opacity: .65; box-shadow: 0 0 0 4px rgba(74, 222, 128, 0); }
-  }
-
-  .acc-body { margin-top: 12px; display: grid; gap: 10px; }
-  .kv-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-  .user-strip {
-    display: flex;
-    gap: 8px;
     flex-wrap: wrap;
-    align-items: center;
-    padding: 10px 12px;
-    border-radius: 12px;
-    background: rgba(5, 13, 10, 0.38);
-    border: 1px solid rgba(148, 233, 184, 0.08);
+    padding: 9px 14px;
+    color: #f7f3e8;
+    background: #26312a;
+    font-size: 12.5px;
   }
-  .auto-meta { margin-left: auto; color: var(--muted); font-size: 12.5px; }
-  .chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    padding: 3px 10px;
+  .proto-bar strong { font-weight: 650; }
+  .proto-bar .seg { display: inline-flex; padding: 3px; border-radius: 999px; background: rgba(255,255,255,.1); }
+  .proto-bar button {
+    border: 0;
+    padding: 5px 12px;
     border-radius: 999px;
-    font-size: 12.5px;
-    color: var(--muted);
-    background: var(--panel-2);
-    border: 1px solid var(--border);
-    white-space: nowrap;
-  }
-  .chip b { color: var(--text); font-weight: 650; }
-  .chip-name { color: var(--text); background: rgba(74, 222, 128, 0.10); border-color: rgba(74, 222, 128, 0.22); }
-  .chip-gold { color: #fde68a; border-color: rgba(251, 191, 36, 0.22); background: rgba(251, 191, 36, 0.07); }
-  .chip-gold b { color: #fef3c7; }
-  .chip-blue { color: #bfdbfe; border-color: rgba(96, 165, 250, 0.22); background: rgba(96, 165, 250, 0.08); }
-  .chip-blue b { color: #dbeafe; }
-  .chip-green { color: #bbf7d0; border-color: rgba(74, 222, 128, 0.22); background: rgba(74, 222, 128, 0.08); }
-  .chip-green b { color: #dcfce7; }
-  .chip-orange { color: #fed7aa; border-color: rgba(251, 146, 60, 0.24); background: rgba(251, 146, 60, 0.08); }
-  .chip-orange b { color: #ffedd5; }
-  .chip-red { color: #fecaca; border-color: rgba(248, 113, 113, 0.24); background: rgba(248, 113, 113, 0.08); }
-  .chip-red b { color: #fee2e2; }
-  .chip-gray { color: var(--muted); }
-  .chip-mature { color: #d1fae5; border-color: rgba(74, 222, 128, 0.32); background: linear-gradient(135deg, rgba(74, 222, 128, 0.16), rgba(96, 165, 250, 0.08)); }
-
-  .farm-strip { min-height: 26px; display: flex; align-items: center; }
-
-  .settings-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-  .field { display: inline-flex; align-items: center; gap: 7px; }
-  .field label { color: var(--muted); font-size: 12.5px; white-space: nowrap; }
-  .code-time { margin-left: auto; }
-
-  details { margin-top: 2px; }
-  summary {
+    background: transparent;
+    color: #d9dfd8;
     cursor: pointer;
-    color: var(--muted);
-    font-size: 12.5px;
-    padding: 5px 2px;
-    list-style: none;
-    user-select: none;
-    transition: color .15s;
   }
-  summary::-webkit-details-marker { display: none; }
-  summary::before { content: "▸"; display: inline-block; margin-right: 6px; color: var(--faint); transition: transform .15s; }
-  details[open] > summary::before { transform: rotate(90deg); }
-  summary:hover { color: var(--text); }
+  .proto-bar button.active { background: #fffdf8; color: #26312a; font-weight: 650; }
+  .proto-bar .notes-btn { background: rgba(255,255,255,.12); color: #fff; }
 
-  .rule-box {
-    padding: 11px 13px;
-    border-radius: 12px;
-    background: linear-gradient(135deg, rgba(74, 222, 128, 0.09), rgba(96, 165, 250, 0.05));
-    border: 1px solid rgba(74, 222, 128, 0.22);
-  }
-  .rule-title {
-    font-size: 12px;
-    font-weight: 650;
-    color: #a7f3c4;
-    letter-spacing: 0.04em;
-    margin-bottom: 6px;
-  }
-  .rule-steps { display: flex; flex-wrap: wrap; gap: 6px 14px; }
-  .rule-steps span { display: inline-flex; align-items: flex-start; gap: 6px; color: #cfe9db; font-size: 12.5px; line-height: 1.5; }
-  .rule-steps b {
-    flex: none;
-    width: 17px;
-    height: 17px;
-    margin-top: 1px;
-    display: inline-grid;
-    place-items: center;
-    border-radius: 50%;
-    background: rgba(74, 222, 128, 0.18);
-    color: #86efac;
-    font-size: 11px;
-  }
+  .app { max-width: 1440px; margin: 0 auto; padding: 18px 22px 72px; }
 
-  .opt-section { display: grid; gap: 11px; }
-  .opt-section-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
-  .opt-section-title { font-size: 12.5px; font-weight: 650; color: var(--text); letter-spacing: 0.03em; }
-  .opt-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 11px; }
-  .opt-group { padding: 10px 11px; border-radius: 12px; background: rgba(5, 13, 10, 0.32); border: 1px solid rgba(148, 233, 184, 0.08); }
-  .opt-group-title { font-size: 11.5px; font-weight: 650; color: var(--muted); letter-spacing: 0.08em; margin: 0 0 7px 2px; }
-  .opt-list { display: grid; gap: 6px; }
-  .opt-item {
+  .topbar {
     display: flex;
-    align-items: flex-start;
-    gap: 9px;
-    padding: 7px 9px;
-    border-radius: 10px;
-    background: rgba(255, 255, 255, 0.022);
-    border: 1px solid transparent;
-    cursor: pointer;
-    user-select: none;
-    transition: border-color .15s, background .15s;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 14px;
+    margin-bottom: 16px;
+    background: rgba(255, 253, 248, 0.86);
+    border: 1px solid rgba(215, 207, 189, 0.8);
+    border-radius: 22px;
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
   }
-  .opt-item:hover { border-color: var(--border); background: rgba(74, 222, 128, 0.045); }
-  .opt-text { display: grid; gap: 1px; min-width: 0; }
-  .opt-text b { font-size: 12.5px; font-weight: 600; color: var(--text); }
-  .opt-text small { font-size: 11.5px; color: var(--muted); line-height: 1.45; }
-  .opt-item input[data-opt] {
-    appearance: none;
-    -webkit-appearance: none;
-    flex: none;
-    width: 34px;
-    height: 20px;
-    margin: 1px 0 0;
-    border-radius: 999px;
-    background: #22382f;
-    border: 1px solid rgba(148, 233, 184, 0.16);
-    position: relative;
-    cursor: pointer;
-    transition: background .18s, border-color .18s;
+  .brand { display: flex; align-items: center; gap: 11px; min-width: 0; }
+  .brand-mark {
+    width: 42px; height: 42px; flex: none; display: grid; place-items: center;
+    border-radius: 14px; color: #fff; background: linear-gradient(145deg, #4fb277, #2f8a52);
+    box-shadow: 0 8px 20px rgba(58,155,95,.26);
   }
-  .opt-item input[data-opt]::after {
-    content: "";
-    position: absolute;
-    top: 2px;
-    left: 2px;
-    width: 14px;
-    height: 14px;
-    border-radius: 50%;
-    background: #9db9ab;
-    transition: transform .18s, background .18s;
+  .brand-mark svg { width: 23px; height: 23px; }
+  .brand h1 { margin: 0; font-size: 16px; line-height: 1.2; font-weight: 720; }
+  .brand p { margin: 2px 0 0; color: var(--muted); font-size: 12px; }
+  .account-select {
+    display: flex; align-items: center; gap: 9px; min-width: 0;
+    padding: 7px 12px 7px 8px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface-2);
   }
-  .opt-item input[data-opt]:checked {
-    background: linear-gradient(135deg, #22c55e, #16a34a);
-    border-color: rgba(134, 239, 172, 0.45);
+  .avatar {
+    width: 30px; height: 30px; flex: none; display: grid; place-items: center; border-radius: 10px;
+    color: #fff; font-weight: 700; background: linear-gradient(145deg, #7c8cf0, #5b67c8);
   }
-  .opt-item input[data-opt]:checked::after { transform: translateX(14px); background: #fff; }
-  .opt-item input[data-opt]:focus-visible { outline: 2px solid rgba(74, 222, 128, 0.45); outline-offset: 2px; }
-  .opt-item:has(input[data-opt]:checked) { border-color: rgba(74, 222, 128, 0.16); background: rgba(74, 222, 128, 0.045); }
+  .account-select b { display: block; font-size: 13px; line-height: 1.2; white-space: nowrap; }
+  .account-select small { display: block; color: var(--muted); font-size: 11px; white-space: nowrap; }
+  .account-select svg { width: 15px; height: 15px; color: var(--faint); }
+  .top-status { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+  .live-pill {
+    display: inline-flex; align-items: center; gap: 7px; padding: 7px 12px; border-radius: 999px;
+    font-size: 12.5px; font-weight: 650; background: var(--ok-soft); color: var(--ok);
+  }
+  .live-pill::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; box-shadow: 0 0 0 4px rgba(46,158,98,.15); }
+  .live-pill.warn { background: var(--warn-soft); color: var(--warn); }
+  .live-pill.danger { background: var(--danger-soft); color: var(--danger); }
+  .icon-btn {
+    width: 38px; height: 38px; display: grid; place-items: center; border: 1px solid var(--line);
+    border-radius: 12px; background: var(--surface); cursor: pointer; transition: .16s ease;
+  }
+  .icon-btn:hover { border-color: var(--line-strong); transform: translateY(-1px); box-shadow: 0 6px 16px rgba(66,55,28,.08); }
+  .icon-btn svg { width: 18px; height: 18px; }
+  .menu-wrap { position: relative; }
+  .menu {
+    position: absolute; right: 0; top: calc(100% + 8px); z-index: 20; width: 220px; padding: 8px;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow-strong);
+  }
+  .menu button {
+    width: 100%; display: flex; align-items: center; gap: 9px; padding: 9px 10px; border: 0; border-radius: 10px;
+    background: transparent; text-align: left; cursor: pointer;
+  }
+  .menu button:hover { background: var(--surface-2); }
+  .menu button.danger { color: var(--danger); }
+  .menu .sep { height: 1px; margin: 6px 4px; background: var(--line); }
+  .menu svg { width: 16px; height: 16px; }
 
-  .zones { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 12px; align-items: start; }
-  .zone {
-    display: grid;
-    gap: 10px;
-    align-content: start;
-    padding: 12px;
-    border-radius: 14px;
-    background: rgba(5, 13, 10, 0.32);
-    border: 1px solid rgba(148, 233, 184, 0.10);
+  .hero {
+    display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(360px, 1fr); gap: 14px; margin-bottom: 14px;
   }
-  .zone-farm { border-color: rgba(74, 222, 128, 0.22); }
-  .zone-ranch { border-color: rgba(251, 191, 36, 0.22); }
-  .zone-restaurant { border-color: rgba(96, 165, 250, 0.24); grid-column: 1 / -1; }
-  .zone-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
-  .zone-title { font-size: 14px; font-weight: 650; letter-spacing: 0.01em; }
-  .zone-sub { display: grid; gap: 7px; padding-top: 9px; border-top: 1px dashed rgba(148, 233, 184, 0.10); }
-  .zone-head + .zone-sub { border-top: none; padding-top: 0; }
-  .sub-head { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 12px; font-weight: 650; color: var(--muted); letter-spacing: 0.05em; }
-  .activity-list { display: flex; flex-wrap: wrap; gap: 6px; }
-  .activity-card {
-    display: inline-flex;
-    flex-direction: column;
-    gap: 1px;
-    padding: 5px 9px;
-    border-radius: 10px;
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid var(--border);
-    font-size: 12px;
-    line-height: 1.4;
+  .hero-main, .wallet {
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-xl); box-shadow: var(--shadow);
   }
-  .activity-card b { font-weight: 600; color: var(--text); font-size: 12px; }
-  .activity-card small { color: var(--muted); font-size: 11px; }
-  .act-auto { font-style: normal; color: #86efac; margin-left: 4px; }
-  .chip-purple { color: #ddd6fe; border-color: rgba(196, 181, 253, 0.24); background: rgba(196, 181, 253, 0.08); }
-  .chip-purple b { color: #ede9fe; }
+  .hero-main { display: flex; align-items: center; gap: 22px; padding: 24px 26px; min-height: 190px; }
+  .health-orb {
+    width: 112px; height: 112px; flex: none; display: grid; place-items: center; border-radius: 50%;
+    background: conic-gradient(var(--ok) 0 100%, var(--ok-soft) 0); position: relative;
+  }
+  .health-orb::after { content: ""; position: absolute; inset: 9px; border-radius: 50%; background: var(--surface); }
+  .health-orb span { position: relative; z-index: 1; display: grid; place-items: center; width: 58px; height: 58px; border-radius: 50%; color: #fff; background: var(--ok); }
+  .health-orb svg { width: 30px; height: 30px; }
+  .health-orb.warn { background: conic-gradient(var(--warn) 0 82%, var(--warn-soft) 0); }
+  .health-orb.warn span { background: var(--warn); }
+  .health-orb.danger { background: conic-gradient(var(--danger) 0 28%, var(--danger-soft) 0); }
+  .health-orb.danger span { background: var(--danger); }
+  .hero-copy { min-width: 0; }
+  .eyebrow { color: var(--muted); font-size: 12px; font-weight: 650; letter-spacing: .08em; }
+  .hero-copy h2 { margin: 5px 0 6px; font-size: clamp(24px, 2.3vw, 34px); line-height: 1.18; letter-spacing: -.02em; }
+  .hero-copy p { margin: 0; color: var(--muted); font-size: 13.5px; }
+  .status-pills { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px; border-radius: 999px;
+    background: var(--surface-2); border: 1px solid var(--line); font-size: 12.5px; white-space: nowrap;
+  }
+  .pill b { font-weight: 700; }
+  .pill.ok { color: var(--ok); background: var(--ok-soft); border-color: rgba(46,158,98,.18); }
+  .pill.warn { color: var(--warn); background: var(--warn-soft); border-color: rgba(217,138,31,.20); }
+  .pill.danger { color: var(--danger); background: var(--danger-soft); border-color: rgba(214,69,69,.18); }
+  .hero-actions { display: flex; gap: 9px; flex-wrap: wrap; margin-top: 16px; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 9px 14px;
+    border: 1px solid var(--line); border-radius: 12px; background: var(--surface); cursor: pointer; font-weight: 650;
+  }
+  .btn:hover { border-color: var(--line-strong); }
+  .btn.primary { color: #fff; border-color: transparent; background: linear-gradient(145deg, #4fb277, #2f8a52); box-shadow: 0 8px 20px rgba(58,155,95,.22); }
+  .btn.danger { color: var(--danger); border-color: rgba(214,69,69,.24); background: var(--danger-soft); }
+  .btn svg { width: 16px; height: 16px; }
 
-  .logs {
-    margin-top: 7px;
-    padding: 10px 12px;
-    max-height: 230px;
-    overflow: auto;
-    white-space: pre-wrap;
-    word-break: break-all;
-    background: #050c09;
-    border: 1px solid rgba(148, 233, 184, 0.10);
-    border-radius: 12px;
-    box-shadow: inset 0 1px 8px rgba(0, 0, 0, 0.32);
+  .wallet { padding: 18px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .wallet-head { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; }
+  .wallet-head b { font-size: 13px; }
+  .wallet-head span { color: var(--muted); font-size: 12px; }
+  .currency {
+    min-width: 0; padding: 12px 13px; border-radius: 16px; background: var(--surface-2); border: 1px solid var(--line);
   }
-  .logs::-webkit-scrollbar, .qr-box::-webkit-scrollbar { width: 8px; height: 8px; }
-  .logs::-webkit-scrollbar-thumb { background: rgba(148, 233, 184, 0.16); border-radius: 999px; }
-  .logs::-webkit-scrollbar-track { background: transparent; }
-  .log-line { display: block; padding: 1px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.028); line-height: 1.6; }
-  .log-line:last-child { border-bottom: none; }
-  .l-warn { color: #fcd34d; }
-  .l-error { color: #fca5a5; }
-  .l-debug { color: #6f8d7e; }
-  .l-info { color: #b7d6c6; }
+  .currency .label { display: flex; align-items: center; gap: 7px; color: var(--muted); font-size: 12px; }
+  .currency .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--gold, #e0a82e); }
+  .currency .value { margin-top: 5px; font-size: 21px; line-height: 1.15; font-weight: 760; letter-spacing: -.02em; }
+  .currency .delta { margin-top: 3px; color: var(--ok); font-size: 11.5px; }
+  .currency .delta.down { color: var(--danger); }
 
-  .acc-error {
-    padding: 8px 11px;
-    border-radius: 10px;
-    color: #fecaca;
-    font-size: 12.5px;
-    background: rgba(248, 113, 113, 0.08);
-    border: 1px solid rgba(248, 113, 113, 0.22);
+  .section-head { display: flex; align-items: end; justify-content: space-between; gap: 12px; margin: 22px 2px 10px; }
+  .section-head h3 { margin: 0; font-size: 16px; }
+  .section-head p { margin: 2px 0 0; color: var(--muted); font-size: 12.5px; }
+  .section-head .hint { color: var(--muted); font-size: 12px; }
+
+  .next-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .next-card {
+    position: relative; overflow: hidden; padding: 15px 16px; background: var(--surface); border: 1px solid var(--line);
+    border-radius: var(--radius-lg); box-shadow: var(--shadow);
+  }
+  .next-card::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 4px; background: var(--scene, var(--info)); }
+  .next-card .scene { display: flex; align-items: center; gap: 7px; color: var(--scene, var(--info)); font-size: 12px; font-weight: 700; }
+  .next-card .scene svg { width: 15px; height: 15px; }
+  .next-card h4 { margin: 9px 0 2px; font-size: 15px; }
+  .next-card p { margin: 0; color: var(--muted); font-size: 12px; }
+  .next-card .countdown { margin-top: 11px; font-size: 24px; line-height: 1; font-weight: 780; letter-spacing: -.03em; }
+  .next-card .countdown small { margin-left: 4px; color: var(--muted); font-size: 12px; font-weight: 600; letter-spacing: 0; }
+
+  .scene-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .scene-card {
+    min-width: 0; display: flex; flex-direction: column; padding: 18px; background: var(--surface);
+    border: 1px solid var(--line); border-radius: var(--radius-xl); box-shadow: var(--shadow);
+  }
+  .scene-card-head { display: flex; align-items: center; gap: 11px; }
+  .scene-icon {
+    width: 44px; height: 44px; flex: none; display: grid; place-items: center; border-radius: 15px;
+    color: var(--scene); background: var(--scene-soft);
+  }
+  .scene-icon svg { width: 23px; height: 23px; }
+  .scene-title { min-width: 0; flex: 1; }
+  .scene-title h3 { margin: 0; font-size: 17px; }
+  .scene-title p { margin: 1px 0 0; color: var(--muted); font-size: 12px; }
+  .scene-state {
+    flex: none; padding: 5px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;
+    color: var(--scene); background: var(--scene-soft);
+  }
+  .scene-state.warn { color: var(--warn); background: var(--warn-soft); }
+  .scene-visual { margin: 16px 0 14px; min-height: 176px; padding: 14px; border-radius: 17px; background: var(--surface-2); border: 1px solid var(--line); }
+  .metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .metric { min-width: 0; padding: 9px 10px; border-radius: 13px; background: var(--surface-2); }
+  .metric span { display: block; color: var(--muted); font-size: 11px; white-space: nowrap; }
+  .metric b { display: block; margin-top: 2px; font-size: 17px; line-height: 1.2; white-space: nowrap; }
+  .scene-foot { display: flex; align-items: center; gap: 8px; margin-top: 12px; color: var(--muted); font-size: 12px; }
+  .scene-foot svg { width: 15px; height: 15px; flex: none; color: var(--scene); }
+  .scene-foot b { color: var(--ink); font-weight: 650; }
+
+  .plot-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
+  .plot {
+    position: relative; aspect-ratio: 1; overflow: hidden; border-radius: 9px; border: 1px solid rgba(58,155,95,.22);
+    background: linear-gradient(to top, var(--farm) var(--p), #dcefe2 var(--p));
+  }
+  .plot::after { content: ""; position: absolute; inset: 0; background: linear-gradient(145deg, rgba(255,255,255,.35), transparent 45%); }
+  .plot span { position: absolute; left: 5px; top: 3px; z-index: 1; color: rgba(31,42,36,.62); font-size: 9px; font-weight: 700; }
+  .plot.issue { border-color: rgba(217,138,31,.35); background: linear-gradient(to top, var(--warn) var(--p), #f8e7c7 var(--p)); }
+  .plot.ready { border-color: rgba(58,155,95,.5); background: linear-gradient(to top, #2f8a52 100%, #cfe9d7 0); }
+  .plot.empty { border-color: var(--line-strong); background: repeating-linear-gradient(135deg, #efe9da 0 6px, #e7dfcd 6px 12px); }
+  .visual-caption { display: flex; justify-content: space-between; gap: 10px; margin-top: 10px; color: var(--muted); font-size: 11.5px; }
+  .legend { display: flex; gap: 10px; flex-wrap: wrap; }
+  .legend i { display: inline-block; width: 8px; height: 8px; margin-right: 4px; border-radius: 3px; }
+
+  .animal-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .animal {
+    position: relative; height: 46px; border-radius: 13px; border: 1px solid rgba(217,130,43,.22); background: #fff7ea;
+    display: grid; place-items: center;
+  }
+  .animal .body { width: 22px; height: 17px; border-radius: 9px 9px 7px 7px; background: var(--ranch); position: relative; }
+  .animal .body::before, .animal .body::after { content: ""; position: absolute; top: -4px; width: 7px; height: 7px; border-radius: 50%; background: var(--ranch); }
+  .animal .body::before { left: 1px; } .animal .body::after { right: 1px; }
+  .animal.ready { background: #e9f5e9; border-color: rgba(46,158,98,.26); }
+  .animal.ready .body { background: var(--ok); } .animal.ready .body::before, .animal.ready .body::after { background: var(--ok); }
+  .animal.hungry { background: #fdeee8; border-color: rgba(214,69,69,.2); }
+  .animal.hungry .body { background: #d98a6a; } .animal.hungry .body::before, .animal.hungry .body::after { background: #d98a6a; }
+  .animal .tag { position: absolute; right: 5px; bottom: 3px; font-size: 8.5px; color: var(--muted); }
+  .bar { height: 9px; overflow: hidden; border-radius: 999px; background: #ebe4d3; }
+  .bar > i { display: block; height: 100%; width: var(--p); border-radius: inherit; background: var(--c, var(--farm)); }
+  .feed-row { margin-top: 12px; }
+  .feed-row .row { display: flex; justify-content: space-between; margin-bottom: 5px; color: var(--muted); font-size: 11.5px; }
+  .feed-row .row b { color: var(--ink); }
+
+  .stock-list { display: grid; gap: 9px; }
+  .stock-row { display: grid; grid-template-columns: minmax(0, 1fr) 74px; gap: 10px; align-items: center; }
+  .stock-row .name { min-width: 0; }
+  .stock-row .name b { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; }
+  .stock-row .name span { color: var(--muted); font-size: 10.5px; }
+  .stock-row .bar { height: 8px; }
+  .staff-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 13px; }
+  .staff-chip { padding: 4px 8px; border-radius: 999px; font-size: 11px; background: #fff; border: 1px solid var(--line); }
+  .staff-chip b { font-weight: 750; }
+  .study { margin-top: 12px; padding-top: 11px; border-top: 1px dashed var(--line-strong); }
+  .study .row { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 5px; font-size: 11.5px; }
+  .study .row span { color: var(--muted); }
+
+  .lower-grid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(320px, 1fr); gap: 14px; }
+  .panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-xl); box-shadow: var(--shadow); padding: 18px; }
+  .panel-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+  .panel-head h3 { margin: 0; font-size: 16px; }
+  .panel-head span { color: var(--muted); font-size: 12px; }
+  .gain-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px; }
+  .gain { padding: 12px; border-radius: 15px; background: var(--surface-2); border: 1px solid var(--line); }
+  .gain span { display: block; color: var(--muted); font-size: 11.5px; }
+  .gain b { display: block; margin-top: 3px; font-size: 20px; line-height: 1.15; letter-spacing: -.02em; }
+  .gain small { display: block; margin-top: 3px; color: var(--ok); font-size: 11px; }
+  .hourly { display: flex; align-items: end; gap: 5px; height: 92px; margin-top: 16px; padding: 10px 4px 0; border-bottom: 1px solid var(--line); }
+  .hourly i { flex: 1; min-width: 4px; height: var(--h); border-radius: 5px 5px 0 0; background: linear-gradient(to top, #4fb277, #a9d8b8); opacity: .9; }
+  .hourly i:nth-child(odd) { opacity: .65; }
+  .hourly-labels { display: flex; justify-content: space-between; margin-top: 6px; color: var(--faint); font-size: 10.5px; }
+
+  .attention-list { display: grid; gap: 9px; }
+  .attention {
+    display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 11px;
+    border-radius: 15px; background: var(--surface-2); border: 1px solid var(--line);
+  }
+  .attention .ico { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 11px; color: var(--warn); background: var(--warn-soft); }
+  .attention .ico svg { width: 17px; height: 17px; }
+  .attention.danger .ico { color: var(--danger); background: var(--danger-soft); }
+  .attention.info .ico { color: var(--info); background: var(--info-soft); }
+  .attention b { display: block; font-size: 13px; }
+  .attention span { display: block; color: var(--muted); font-size: 11.5px; }
+  .attention em { font-style: normal; color: var(--muted); font-size: 11px; white-space: nowrap; }
+  .all-clear { display: grid; place-items: center; min-height: 170px; text-align: center; color: var(--muted); }
+  .all-clear .check { width: 52px; height: 52px; display: grid; place-items: center; margin-bottom: 10px; border-radius: 50%; color: #fff; background: var(--ok); }
+  .all-clear .check svg { width: 26px; height: 26px; }
+
+  .activity-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 11px; }
+  .activity {
+    min-width: 0; padding: 14px; border-radius: 17px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow);
+  }
+  .activity .scene { display: inline-flex; padding: 3px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 700; color: var(--scene); background: var(--scene-soft); }
+  .activity h4 { margin: 10px 0 3px; font-size: 14.5px; }
+  .activity p { margin: 0; color: var(--muted); font-size: 11.5px; }
+  .activity .progress { margin-top: 12px; }
+  .activity .progress .row { display: flex; justify-content: space-between; margin-bottom: 5px; color: var(--muted); font-size: 10.5px; }
+  .activity .auto { display: inline-flex; align-items: center; gap: 4px; margin-top: 10px; color: var(--ok); font-size: 11px; font-weight: 650; }
+  .activity .auto svg { width: 13px; height: 13px; }
+
+  .filters { display: flex; gap: 6px; flex-wrap: wrap; }
+  .filters button { padding: 5px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--muted); cursor: pointer; font-size: 12px; }
+  .filters button.active { color: #fff; border-color: transparent; background: var(--ink); }
+  .event-list { display: grid; }
+  .event {
+    display: grid; grid-template-columns: 52px 34px minmax(0, 1fr) auto; gap: 11px; align-items: center; padding: 10px 2px;
+    border-bottom: 1px solid var(--line);
+  }
+  .event:last-child { border-bottom: 0; }
+  .event time { color: var(--muted); font-size: 12px; }
+  .event .ico { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 11px; color: var(--scene); background: var(--scene-soft); }
+  .event .ico svg { width: 16px; height: 16px; }
+  .event b { display: block; font-size: 13px; }
+  .event span { display: block; color: var(--muted); font-size: 11.5px; }
+  .event em { font-style: normal; font-size: 12px; font-weight: 700; color: var(--ok); white-space: nowrap; }
+  .event em.warn { color: var(--warn); }
+
+  .system-bar { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 16px; padding: 13px 16px; color: var(--muted); font-size: 11.5px; }
+  .system-bar span { display: inline-flex; align-items: center; gap: 6px; }
+  .system-bar svg { width: 14px; height: 14px; }
+  .system-bar b { color: var(--ink); font-weight: 650; }
+
+  .drawer-backdrop { position: fixed; inset: 0; z-index: 60; background: rgba(31,42,36,.28); }
+  .drawer {
+    position: fixed; top: 0; right: 0; z-index: 70; width: min(460px, 92vw); height: 100vh; overflow: auto; padding: 24px;
+    background: var(--surface); box-shadow: -18px 0 50px rgba(31,42,36,.18); transform: translateX(105%); transition: transform .22s ease;
+  }
+  .drawer.open { transform: translateX(0); }
+  .drawer h2 { margin: 0 0 4px; font-size: 20px; }
+  .drawer > p { margin: 0 0 18px; color: var(--muted); }
+  .drawer h3 { margin: 20px 0 8px; font-size: 14px; }
+  .drawer ul { margin: 0; padding-left: 18px; }
+  .drawer li { margin: 6px 0; }
+  .drawer code { padding: 1px 5px; border-radius: 6px; background: var(--surface-2); border: 1px solid var(--line); font-size: 12px; }
+  .drawer .close { position: sticky; top: 0; float: right; }
+
+  @media (max-width: 1180px) {
+    .hero { grid-template-columns: 1fr; }
+    .scene-grid { grid-template-columns: 1fr 1fr; }
+    .scene-card:last-child { grid-column: 1 / -1; }
+    .next-grid, .activity-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .lower-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 760px) {
+    .app { padding: 12px 12px 56px; }
+    .topbar { flex-wrap: wrap; }
+    .top-status { margin-left: 0; width: 100%; justify-content: space-between; }
+    .hero-main { align-items: flex-start; padding: 20px; }
+    .health-orb { width: 82px; height: 82px; }
+    .health-orb span { width: 44px; height: 44px; }
+    .scene-grid, .next-grid, .activity-grid { grid-template-columns: 1fr; }
+    .scene-card:last-child { grid-column: auto; }
+    .gain-grid { grid-template-columns: 1fr 1fr; }
+    .event { grid-template-columns: 44px 30px minmax(0, 1fr); }
+    .event em { grid-column: 3; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+
+  /* ---------- v3: results first + SVG scene art ---------- */
+  .results-panel {
+    margin-bottom: 14px;
+    padding: 22px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow);
+  }
+  .results-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+  .results-head h2 { margin: 4px 0 3px; font-size: clamp(22px, 2vw, 30px); line-height: 1.2; letter-spacing: -.02em; }
+  .results-head p { margin: 0; color: var(--muted); font-size: 13px; }
+  .results-health {
+    display: inline-flex; align-items: center; gap: 7px; flex: none; padding: 8px 12px; border-radius: 999px;
+    color: var(--ok); background: var(--ok-soft); font-size: 12.5px;
+  }
+  .results-health.warn { color: var(--warn); background: var(--warn-soft); }
+  .results-health.danger { color: var(--danger); background: var(--danger-soft); }
+  .results-health svg { width: 15px; height: 15px; }
+  .result-cards { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin-top: 18px; }
+  .result-card {
+    min-width: 0; display: flex; align-items: center; gap: 12px; padding: 14px;
+    border: 1px solid var(--line); border-radius: 17px; background: var(--surface-2);
+  }
+  .result-icon {
+    width: 42px; height: 42px; flex: none; display: grid; place-items: center; border-radius: 14px;
+    color: var(--result, var(--farm)); background: var(--result-soft, var(--farm-soft));
+  }
+  .result-icon svg { width: 21px; height: 21px; }
+  .result-card .copy { min-width: 0; }
+  .result-card span { display: block; color: var(--muted); font-size: 11.5px; }
+  .result-card b { display: block; margin-top: 1px; font-size: 21px; line-height: 1.15; letter-spacing: -.02em; white-space: nowrap; }
+  .result-card small { display: block; margin-top: 3px; color: var(--ok); font-size: 11.5px; white-space: nowrap; }
+  .result-card.action { background: linear-gradient(145deg, #f1f8f3, #e7f3ea); border-color: rgba(46,158,98,.2); }
+  .result-chart { margin-top: 12px; padding: 14px 16px 10px; border: 1px solid var(--line); border-radius: 17px; background: var(--surface-2); }
+  .chart-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 4px; }
+  .chart-head b { font-size: 13px; }
+  .chart-head span { color: var(--muted); font-size: 11.5px; }
+  .result-chart svg { display: block; width: 100%; height: auto; }
+  .chart-labels { display: flex; justify-content: space-between; margin-top: -4px; color: var(--faint); font-size: 10.5px; }
+
+  .status-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(320px, 1fr); gap: 14px; margin-bottom: 14px; }
+  .status-card {
+    min-width: 0; display: flex; align-items: center; gap: 22px; padding: 24px 26px;
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-xl); box-shadow: var(--shadow);
+  }
+  .status-ring { position: relative; width: 112px; height: 112px; flex: none; }
+  .status-ring svg { display: block; width: 100%; height: 100%; }
+  .status-ring span {
+    position: absolute; left: 50%; top: 50%; width: 58px; height: 58px; display: grid; place-items: center;
+    transform: translate(-50%, -50%); border-radius: 50%; color: #fff; background: var(--ok);
+  }
+  .status-ring.warn span { background: var(--warn); }
+  .status-ring.danger span { background: var(--danger); }
+  .status-ring span svg { width: 30px; height: 30px; }
+  .status-card .hero-copy { min-width: 0; }
+  .status-card .hero-copy h2 { font-size: clamp(22px, 2.1vw, 31px); }
+  .status-grid > .panel { min-height: 100%; }
+
+  .scene-art {
+    margin: 16px 0 14px; overflow: hidden; border: 1px solid var(--line); border-radius: 17px; background: var(--surface-2);
+  }
+  .scene-art svg { display: block; width: 100%; height: auto; }
+  .art-caption { display: flex; justify-content: space-between; gap: 10px; padding: 8px 12px 10px; color: var(--muted); font-size: 11.5px; background: var(--surface-2); }
+  .art-caption .legend { display: flex; gap: 10px; flex-wrap: wrap; }
+  .art-caption .legend i { display: inline-block; width: 8px; height: 8px; margin-right: 4px; border-radius: 3px; }
+  .svg-progress { display: block; width: 100%; height: 7px; }
+
+  @media (max-width: 1180px) {
+    .result-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .status-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 760px) {
+    .results-panel { padding: 18px; }
+    .results-head { align-items: flex-start; flex-direction: column; }
+    .result-cards { grid-template-columns: 1fr 1fr; }
+    .result-card { padding: 12px; }
+    .result-card b { font-size: 18px; }
+    .status-card { align-items: flex-start; padding: 20px; }
+    .status-ring { width: 82px; height: 82px; }
+    .status-ring span { width: 44px; height: 44px; }
   }
 
-  .empty {
-    text-align: center;
-    padding: 38px 18px;
-    color: var(--muted);
-    border: 1px dashed var(--border-strong);
-    border-radius: var(--radius);
-    background: rgba(14, 31, 24, 0.42);
-  }
 
-  .global-card { margin-top: 18px; }
-  .global-card h2 { margin-bottom: 8px; }
-
-  @media (max-width: 720px) {
-    .wrap { padding: 14px 12px 48px; }
-    header.topbar { position: static; padding: 12px; }
-    .token-box { width: 100%; padding-left: 10px; }
-    .token-box input { flex: 1; min-width: 0; }
-    .token-label { display: none; }
-    .actions .hint { margin-left: 0; flex-basis: 100%; }
-    .acc-actions { margin-left: 0; width: 100%; }
-    .auto-meta { margin-left: 0; flex-basis: 100%; }
-    .code-time { margin-left: 0; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { animation: none !important; transition: none !important; }
-  }
+  .token-gate { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; background: rgba(244, 241, 232, .94); backdrop-filter: blur(8px); }
+  .token-card { width: min(420px, 92vw); padding: 26px; background: var(--surface); border: 1px solid var(--line); border-radius: 24px; box-shadow: var(--shadow-strong); }
+  .token-card h2 { margin: 0 0 6px; font-size: 20px; }
+  .token-card p { margin: 0 0 16px; color: var(--muted); font-size: 13px; }
+  .token-card input, .panel-box input, .panel-box select, .panel-box textarea { padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-2); font: inherit; }
+  .token-card input { width: 100%; }
+  .token-card .btn { width: 100%; margin-top: 12px; }
+  .panel-host { margin-bottom: 14px; }
+  .panel-box { padding: 20px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-xl); box-shadow: var(--shadow); }
+  .panel-box h3 { margin: 0 0 4px; font-size: 17px; }
+  .panel-box p { margin: 0 0 14px; color: var(--muted); font-size: 13px; }
+  .panel-row { display: flex; gap: 9px; flex-wrap: wrap; align-items: center; }
+  .panel-box textarea { min-height: 110px; min-width: 280px; resize: vertical; }
+  .qr-box { width: 220px; height: 220px; padding: 8px; background: #fff; border: 1px solid var(--line); border-radius: 16px; display: grid; place-items: center; }
+  .qr-box img { width: 100%; height: 100%; object-fit: contain; }
+  .gift-row { padding: 8px 10px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--line); font-size: 12.5px; }
+  .gift-row.ok { color: var(--ok); }
+  .gift-row.fail { color: var(--danger); }
+  .account-select { position: relative; }
+  .account-select select { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; }
+  .error-box { display: none; margin-bottom: 14px; padding: 12px 14px; border-radius: 14px; color: var(--danger); background: var(--danger-soft); border: 1px solid rgba(214, 69, 69, .22); }
+  .error-box.show { display: block; }
+  .empty-state { padding: 48px 18px; text-align: center; color: var(--muted); background: var(--surface); border: 1px dashed var(--line-strong); border-radius: var(--radius-xl); }
 </style>
 </head>
 <body>
-<div class="wrap">
+<div class="app">
   <header class="topbar">
     <div class="brand">
-      <div class="brand-mark">🌱</div>
-      <div>
-        <h1>QQ经典农场</h1>
-        <p class="brand-sub">多账号自动化控制台</p>
-      </div>
+      <div class="brand-mark" id="brandIcon"></div>
+      <div><h1>QQ经典农场</h1><p>全自动状态中心</p></div>
     </div>
-    <div class="token-box">
-      <span class="token-label">管理员 Token</span>
-      <input id="token" type="password" placeholder="管理员 Token" autocomplete="off">
-      <button id="btnToken" class="primary">保存</button>
+    <div class="account-select">
+      <div class="avatar">主</div>
+      <div><b id="accountName">—</b><small id="accountSub">—</small></div>
+      <select id="accountSelect" aria-label="选择账号"></select>
+      <span id="chevron"></span>
+    </div>
+    <div class="top-status">
+      <span class="live-pill" id="livePill">连接中</span>
+      <button class="icon-btn" id="refreshButton" title="立即刷新"></button>
+      <div class="menu-wrap">
+        <button class="icon-btn" id="menuButton" title="账号菜单"></button>
+        <div class="menu hidden" id="accountMenu">
+          <button data-menu="scan"><span data-icon="qr"></span>扫码更新登录</button>
+          <button data-menu="add"><span data-icon="info"></span>手动添加账号</button>
+          <button data-menu="pause"><span data-icon="pause"></span><span id="pauseText">暂停全部自动化</span></button>
+          <div class="sep"></div>
+          <button data-menu="gift"><span data-icon="gift"></span>兑换口令码</button>
+          <button data-menu="system"><span data-icon="settings"></span>系统与诊断</button>
+          <div class="sep"></div>
+          <button class="danger" data-menu="delete"><span data-icon="trash"></span>删除账号</button>
+        </div>
+      </div>
     </div>
   </header>
 
-  <div id="err" class="err"></div>
+  <div id="errorBox" class="error-box"></div>
+  <div id="panelHost" class="panel-host hidden"></div>
+  <main id="appRoot"></main>
+  <footer class="system-bar" id="systemBar"></footer>
+</div>
 
-  <div class="grid grid-4">
-    <div class="card stat">
-      <div class="stat-icon">👤</div>
-      <div class="stat-body">
-        <h2>账号</h2>
-        <div class="big" id="sumAccounts">—</div>
-        <div class="muted small-text" id="sumAccountsSub">—</div>
-      </div>
-    </div>
-    <div class="card stat">
-      <div class="stat-icon">📱</div>
-      <div class="stat-body">
-        <h2>NapCat 扫码服务</h2>
-        <div class="big" id="sumNapcat">—</div>
-        <div class="muted small-text" id="sumNapcatSub">—</div>
-      </div>
-    </div>
-    <div class="card stat">
-      <div class="stat-icon">📗</div>
-      <div class="stat-body">
-        <h2>游戏配置表</h2>
-        <div class="big" id="sumConfig">—</div>
-        <div class="muted small-text" id="sumConfigSub">—</div>
-      </div>
-    </div>
-    <div class="card stat">
-      <div class="stat-icon">⏱️</div>
-      <div class="stat-body">
-        <h2>服务信息</h2>
-        <div class="big" id="sumInfo">—</div>
-        <div class="muted small-text" id="sumInfoSub">—</div>
-      </div>
-    </div>
-  </div>
-
-  <div class="actions">
-    <button id="btnRefresh">↻ 刷新状态</button>
-    <button id="btnQrNew" class="primary">＋ 扫码添加账号</button>
-    <button id="btnManualToggle">手动添加（填写 code）</button>
-    <button id="btnGiftToggle">🎁 口令码兑换</button>
-    <button id="btnReloadCfg">重载配置表</button>
-    <span id="capHint" class="hint"></span>
-  </div>
-
-  <div id="manualPanel" class="panel">
-    <div class="panel-title">🔑 手动添加账号</div>
-    <div class="hint">适合已有登录 code（例如手机抓包得到）的情况；提交后会先验证 code，再自动接入并开始挂机。</div>
-    <div class="manual-form">
-      <input id="manualLabel" type="text" placeholder="备注名称（可选）">
-      <input id="manualCode" type="text" placeholder="农场登录 code（32 位）" autocomplete="off" style="min-width:300px">
-      <button id="btnManualAdd" class="primary">验证并添加</button>
-      <span class="hint">添加后固定按「活动种子优先，否则最高等级作物」自动选种。</span>
-    </div>
-  </div>
-
-  <div id="giftPanel" class="panel">
-    <div class="panel-title">🎁 口令码兑换</div>
-    <div class="hint">每行一个口令码（也可用逗号分隔）；会按顺序发送到所选账号，等同于游戏内「设置 → 口令码兑换」。</div>
-    <div class="manual-form" style="align-items:flex-start">
-      <select id="giftAccount" style="min-width:200px"></select>
-      <textarea id="giftCodes" placeholder="每行一个口令码，例如：&#10;开饭了老友&#10;回来蹭饭啦" autocomplete="off"></textarea>
-      <button id="btnGiftRedeem" class="primary">开始兑换</button>
-    </div>
-    <div id="giftResult" class="gift-result mono"></div>
-  </div>
-
-  <div id="napcatPanel" class="panel">
-    <div class="qr-flex">
-      <div class="qr-box" id="qrBox"><div class="placeholder">二维码加载中…</div></div>
-      <div class="qr-info">
-        <div class="panel-title">📷 QQ 扫码授权</div>
-        <div class="big" id="qrTitle">准备中…</div>
-        <div class="muted" id="qrStatus" style="margin-top:4px"></div>
-        <div id="qrUser" class="mono" style="margin-top:6px; color: var(--accent-2, #86efac)"></div>
-        <ol>
-          <li>打开手机 QQ，扫描左侧二维码</li>
-          <li>在手机上确认登录（NapCat 会临时登录这个 QQ）</li>
-          <li>服务端自动获取农场登录 code、添加或更新账号并开始全自动挂机，随后立刻退出 NapCat 的 QQ 登录</li>
-        </ol>
-        <div class="hint" style="margin-top:8px">提示：扫码期间该 QQ 在电脑上的登录可能被短暂顶下线，完成后 NapCat 会自动注销。首次启动 NapCat 容器需 1~3 分钟初始化，若生成二维码失败请稍后重试。</div>
-        <div style="margin-top:12px"><button id="btnQrCancel" class="danger">取消扫码</button></div>
-      </div>
-    </div>
-  </div>
-
-  <div class="accounts-head">
-    <h2>🌿 我的农场账号</h2>
-    <span class="hint" id="accountsHint"></span>
-  </div>
-  <div id="accounts"></div>
-
-  <div class="card global-card">
-    <h2>全局运行日志</h2>
-    <div id="globalLogs" class="logs mono"></div>
+<div class="token-gate hidden" id="tokenGate">
+  <div class="token-card">
+    <h2>输入管理员 Token</h2>
+    <p>Token 保存在浏览器本地，用于访问控制台 API。</p>
+    <input id="gateToken" type="password" placeholder="管理员 Token" autocomplete="off">
+    <button class="btn primary" id="btnGateSave">进入控制台</button>
   </div>
 </div>
 
 <script>
 (() => {
-  const $ = (id) => document.getElementById(id);
-  const params = new URLSearchParams(location.search);
-  if (params.get('token')) localStorage.setItem('farm_admin_token', params.get('token'));
-  $('token').value = localStorage.getItem('farm_admin_token') || '';
-
-  const STATE_TEXT = {
-    starting: '启动中', connecting: '连接中', running: '运行中',
-    reconnecting: '重连中', waiting_code: '等待扫码', disabled: '已停用', stopped: '已停止',
+  const icon = (name, size = 20) => {
+    const paths = {
+      leaf: '<path d="M5 20c8-1 14-6 15-15C11 4 5 9 4 17c0 1 0 2 1 3Z"/><path d="M5 20c3-5 7-8 12-10"/>',
+      cow: '<path d="M4 9c0-2 2-4 4-4h8c2 0 4 2 4 4v5c0 3-2 5-5 5H9c-3 0-5-2-5-5V9Z"/><path d="M8 5 6 2M16 5l2-3M9 11h.01M15 11h.01M10 15c1.3 1 2.7 1 4 0"/>',
+      chef: '<path d="M6 10a4 4 0 0 1 2-7 5 5 0 0 1 8 0 4 4 0 0 1 2 7v9H6v-9Z"/><path d="M6 15h12M10 19v-4M14 19v-4"/>',
+      clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+      check: '<path d="m5 12 4 4L19 6"/>',
+      alert: '<path d="M12 3 2.8 19a1.5 1.5 0 0 0 1.3 2.2h15.8a1.5 1.5 0 0 0 1.3-2.2L12 3Z"/><path d="M12 9v4M12 17h.01"/>',
+      info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
+      refresh: '<path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/>',
+      menu: '<circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/>',
+      chevron: '<path d="m7 10 5 5 5-5"/>',
+      qr: '<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4z"/><path d="M14 14h2v2h-2zM18 14h2v2h-2zM14 18h6v2h-6z"/>',
+      pause: '<path d="M8 5v14M16 5v14"/>',
+      play: '<path d="m7 4 13 8-13 8V4Z"/>',
+      gift: '<path d="M4 10h16v10H4zM3 7h18v3H3zM12 7v13"/><path d="M12 7c-1-4-6-4-5 0M12 7c1-4 6-4 5 0"/>',
+      settings: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1-2 3.4-.2-.1a1.7 1.7 0 0 0-2 .1l-.3.3h-4l-.3-.3a1.7 1.7 0 0 0-2-.1l-.2.1-2-3.4.1-.1A1.7 1.7 0 0 0 4.6 15v-1a1.7 1.7 0 0 0-.9-1.6l-.2-.1 2-3.4.2.1a1.7 1.7 0 0 0 2 .1l.3-.3h4l.3.3a1.7 1.7 0 0 0 2-.1l.2-.1 2 3.4-.2.1a1.7 1.7 0 0 0-.9 1.6v1Z"/>',
+      trash: '<path d="M4 7h16M9 7V4h6v3M7 7l1 13h8l1-13M10 11v5M14 11v5"/>',
+      spark: '<path d="m12 3 1.6 5.4L19 10l-5.4 1.6L12 17l-1.6-5.4L5 10l5.4-1.6L12 3Z"/><path d="m19 16 .7 2.3L22 19l-2.3.7L19 22l-.7-2.3L16 19l2.3-.7L19 16Z"/>',
+      coin: '<circle cx="12" cy="12" r="9"/><path d="M12 7v10M9 9.5c0-1.4 1.3-2.5 3-2.5s3 1.1 3 2.5c0 3-6 1.5-6 4.5 0 1.4 1.3 2.5 3 2.5s3-1.1 3-2.5"/>',
+      ticket: '<path d="M4 7h16v4a2 2 0 0 0 0 4v4H4v-4a2 2 0 0 0 0-4V7Z"/><path d="M9 7v12"/>',
+      bean: '<path d="M6 15c0-6 4-10 10-10 1 6-3 12-10 12-1 0-2-.7-2-2Z"/><path d="M8 15c1-3 3-5 6-7"/>',
+      food: '<path d="M4 12h16a8 8 0 0 1-16 0Z"/><path d="M8 4c-1 2 1 3 0 5M12 3c-1 2 1 3 0 6M16 4c-1 2 1 3 0 5"/>',
+      close: '<path d="m6 6 12 12M18 6 6 18"/>',
+      arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+      users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/>',
+    };
+    return `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[name] || paths.info}</svg>`;
   };
-  const OPT_ZONES = [
-    { key: 'farm', title: '🌾 QQ农场', sections: [
-      { key: 'activity', title: '🎉 农场活动', activities: 'farm', items: [
-        ['doActivitySeed', '活动领种', '每天领取活动种子，并花 60 点券买一次黑布林点券礼包（12 个种子）'],
-        ['doQingmeiWine', '琼酿换万金', '黑布林自动酿造（最多 3 轮），分享后按 1.5 倍出售换金豆豆'],
-      ] },
-      { key: 'daily', title: '🌱 农场日常', items: [
-        ['doCare', '一键务农', '自动给作物浇水、除草、除虫'],
-        ['doHarvest', '收获', '成熟作物自动收获'],
-        ['doRemove', '铲除', '枯死作物自动铲除，腾出土地'],
-        ['doPlant', '播种', '空地自动播种（按上方固定规则选种）'],
-        ['doBuy', '自动买种', '背包没种子时买最高等级可买种子；并自动用金币购买稀有商店的稀有种子'],
-        ['doFertilize', '施肥', '新种下的土地自动用普通化肥（需背包有化肥）'],
-        ['doFarmSell', '自动出售果实', '自动出售农场背包里的普通作物果实（保留牧草和活动作物如黑布林）'],
-      ] },
-      { key: 'tasks', title: '📋 农场任务与福利', items: [
-        ['doFarmTasks', '每日任务与商城福利', '领取农场每日/成长任务、活跃宝箱，以及农场商城的每日免费福利'],
-      ] },
-      { key: 'friends', title: '🤝 农场好友', items: [
-        ['doFriendHelp', '好友帮忙', '巡查好友，自动帮忙浇水、除草、除虫'],
-        ['doSteal', '偷菜', '自动收获好友成熟的可偷作物'],
-        ['doMischief', '放草放虫', '给好友可放置的作物放虫/放草（遵守每日额度）'],
-      ] },
-    ] },
-    { key: 'ranch', title: '🐄 QQ牧场', sections: [
-      { key: 'activity', title: '🎉 牧场活动', activities: 'ranch', items: [
-        ['doTravel', '狗狗出游（川蜀纪行）', '自动领见面礼/来信/结算，补齐食物和玩具并自动出发（食物缺货用金币买 1 份）'],
-      ] },
-      { key: 'daily', title: '🐑 牧场日常', items: [
-        ['doRanchCollect', '收产物', '收取栏舍货架上已完成的产物'],
-        ['doRanchClean', '清洁', '清除栏舍里的草、虫等脏污'],
-        ['doRanchProduce', '触发生产', '让可生产的动物开始生产'],
-        ['doRanchHarvest', '收获动物', '收获动物已经完成的产出'],
-        ['doRanchRestock', '放养幼崽', '有空栏位时自动放养幼崽；幼崽不足时用金券购买补栏'],
-        ['doRanchGrass', '补充牧草', '牧草机不足时自动补充牧草；牧草不足时用金券购买'],
-        ['doRanchCans', '使用罐头', '把背包里的罐头转为饲料桶时长（需有可喂养的动物）'],
-        ['doRanchFeed', '喂养动物', '用普通/有机饲料桶自动喂养可喂养的动物'],
-        ['doRanchSell', '自动出售产物', '自动出售牧场背包里可出售的牧场产物（保留饲料、幼崽等）'],
-      ] },
-      { key: 'tasks', title: '📋 牧场任务与福利', items: [
-        ['doRanchTasks', '牧场任务与每日福利', '领取牧场每日/成长任务，以及牧场每日免费福利（罐头等）'],
-      ] },
-    ] },
-    { key: 'restaurant', title: '🍽️ QQ餐厅', sections: [
-      { key: 'daily', title: '🍳 餐厅日常', items: [
-        ['doRestaurantClean', '清理垃圾', '自动清理自己餐厅里的垃圾并领取奖励'],
-        ['doRestaurantOrders', '订单结账', '自动为已到结账时间的顾客订单结账'],
-        ['doRestaurantRestock', '自动补货', '菜品库存不足时用美食金币自动补货（保留 10000 美食金币）'],
-        ['doRestaurantPlace', '上架菜品', '有空槽位时自动上架已掌握菜谱或合适的配餐，并升级更好的菜品'],
-        ['doRestaurantStaff', '员工结算', '自动领取兼职工资与雇佣结算奖励'],
-        ['doRestaurantTasks', '餐厅任务', '自动领取已完成的餐厅每日/成长任务奖励'],
-        ['doRestaurantGifts', '餐厅商城福利', '自动领取餐厅商城（槽位 8/9）的每日免费福利'],
-        ['doRestaurantSell', '自动出售物品', '自动出售餐厅背包里标记为可出售的多余物品'],
-      ] },
-    ] },
-  ];
-  const ALL_OPTS = OPT_ZONES.flatMap((z) => z.sections.flatMap((s) => s.items));
-  const state = { status: null, taskId: '', taskMode: '', taskLabel: '', taskPollTimer: null, statusTimer: null, drafts: {}, openLogs: {} };
+  const fmt = (n) => Number(n).toLocaleString('zh-CN');
+  const duration = (sec) => {
+    sec = Math.max(0, sec);
+    const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
+    if (h) return [h, m + '分'];
+    if (m) return [m, s + '秒'];
+    return [s, '秒'];
+  };
+  const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-  function token() { return $('token').value.trim(); }
-  function esc(v) {
-    return String(v == null ? '' : v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const scenes = {
+    farm: { name: '农场', icon: 'leaf', color: 'var(--farm)', soft: 'var(--farm-soft)' },
+    ranch: { name: '牧场', icon: 'cow', color: 'var(--ranch)', soft: 'var(--ranch-soft)' },
+    rest: { name: '餐厅', icon: 'chef', color: 'var(--rest)', soft: 'var(--rest-soft)' },
+    activity: { name: '活动', icon: 'spark', color: 'var(--activity)', soft: 'var(--activity-soft)' },
+  };
+
+  function farmArt(farm) {
+    const cols = 8, cellW = 54, cellH = 58, gap = 6, startX = 3, startY = 16;
+    const palette = {
+      growing: ['#3a9b5f', '#eef6ee'],
+      ready: ['#c88a12', '#fff7d6'],
+      issue: ['#d98a1f', '#fdf0d8'],
+      empty: ['#98a39a', '#f4f1e8'],
+      locked: ['#b8b0a0', '#efe9da'],
+    };
+    const cells = (farm.plots || []).map((plot, index) => {
+      const col = index % cols, row = Math.floor(index / cols);
+      const x = startX + col * (cellW + gap), y = startY + row * (cellH + gap);
+      const [accent, background] = palette[plot.state] || palette.growing;
+      const ratio = Math.max(0, Math.min(1, (plot.progress || 0) / 100));
+      const bare = plot.state === 'empty' || plot.state === 'locked';
+      const height = bare ? 0 : 8 + ratio * 18;
+      const base = y + 40, cx = x + cellW / 2;
+      const marker = plot.state === 'issue'
+        ? `<circle cx="${x + 44}" cy="${y + 11}" r="5" fill="#fdf0d8"/><path d="M${x + 44} ${y + 6.5}c2.4 3 3.3 4.3 3.3 5.8a3.3 3.3 0 0 1-6.6 0c0-1.5.9-2.8 3.3-5.8Z" fill="#d98a1f"/>`
+        : plot.state === 'ready'
+          ? `<circle cx="${x + 44}" cy="${y + 11}" r="5" fill="#fff7d6"/><path d="m${x + 44} ${y + 6} 1.2 2.4 2.6.4-1.9 1.8.5 2.6-2.4-1.2-2.4 1.2.5-2.6-1.9-1.8 2.6-.4Z" fill="#c88a12"/>`
+          : '';
+      const plant = bare ? '' : `<path d="M${cx} ${base}V${base - height}" stroke="${accent}" stroke-width="2.4" stroke-linecap="round"/>
+        <ellipse cx="${cx - 4}" cy="${base - height}" rx="4.2" ry="2.2" fill="${accent}" transform="rotate(-28 ${cx - 4} ${base - height})"/>
+        <ellipse cx="${cx + 4}" cy="${base - height}" rx="4.2" ry="2.2" fill="${accent}" transform="rotate(28 ${cx + 4} ${base - height})"/>`;
+      return `<g>
+        <rect x="${x}" y="${y}" width="${cellW}" height="${cellH}" rx="11" fill="${background}" stroke="${accent}" stroke-opacity=".35" stroke-width="1.2"/>
+        ${index === farm.nextIndex ? `<rect x="${x - 1.5}" y="${y - 1.5}" width="${cellW + 3}" height="${cellH + 3}" rx="12" fill="none" stroke="${accent}" stroke-width="2.4"/>` : ''}
+        <text x="${x + 7}" y="${y + 14}" font-size="9" font-weight="700" fill="#6b7a70">#${index + 1}</text>
+        ${marker}
+        ${plant}
+        <rect x="${x + 7}" y="${y + 46}" width="40" height="5" rx="2.5" fill="#e6e0d2"/>
+        <rect x="${x + 7}" y="${y + 46}" width="${40 * ratio}" height="5" rx="2.5" fill="${accent}"/>
+      </g>`;
+    }).join('');
+    return `<svg viewBox="0 0 480 220" role="img" aria-label="农场土地状态矩阵">
+      <rect width="480" height="220" fill="#fbf8ef"/>
+      ${cells}
+    </svg>`;
   }
-  function fmtTime(value) {
-    if (!value) return '—';
-    const d = new Date(value);
-    if (Number.isNaN(d.getTime())) return '—';
-    return d.toLocaleTimeString('zh-CN', { hour12: false });
+
+  function ranchArt(ranch) {
+    const cols = 4, cellW = 108, cellH = 48, gap = 6, startX = 12, startY = 12;
+    const stateText = { producing: '生产中', ready: '可收获', hungry: '待喂养', idle: '可生产' };
+    const stateHint = { producing: '剩余', ready: '等待收获', hungry: '等待喂养', idle: '等待触发' };
+    const stateColor = { producing: '#d9822b', ready: '#2e9e62', hungry: '#d64545', idle: '#98a39a' };
+    const stateBg = { producing: '#fff7ea', ready: '#e9f5e9', hungry: '#fdeee8', idle: '#f4f1e8' };
+    const cards = (ranch.animals || []).map((animal, index) => {
+      const col = index % cols, row = Math.floor(index / cols);
+      const x = startX + col * (cellW + gap), y = startY + row * (cellH + gap);
+      const color = stateColor[animal.state] || stateColor.idle;
+      const hint = animal.state === 'producing' && animal.remainingSec > 0
+        ? '剩余 ' + fmtDuration(animal.remainingSec)
+        : stateHint[animal.state] || '';
+      return `<g>
+        <rect x="${x}" y="${y}" width="${cellW}" height="${cellH}" rx="12" fill="${stateBg[animal.state] || stateBg.idle}" stroke="${color}" stroke-opacity=".28"/>
+        <circle cx="${x + 19}" cy="${y + 18}" r="11" fill="${color}" opacity=".16"/>
+        <text x="${x + 19}" y="${y + 22}" text-anchor="middle" font-size="10" font-weight="700" fill="${color}">#${index + 1}</text>
+        <text x="${x + 38}" y="${y + 17}" font-size="11" font-weight="700" fill="#1f2a24">${esc(stateText[animal.state] || animal.state)}</text>
+        <text x="${x + 38}" y="${y + 30}" font-size="9" fill="#6b7a70">${esc(hint)}</text>
+      </g>`;
+    }).join('');
+    const capacity = ranch.feedCapacity || 0;
+    const ratio = capacity > 0 ? Math.max(0, Math.min(1, (ranch.feedCount || 0) / capacity)) : 0;
+    return `<svg viewBox="0 0 480 220" role="img" aria-label="牧场动物生产状态看板">
+      <rect width="480" height="220" fill="#fbf8ef"/>
+      ${cards}
+      <g transform="translate(12 190)">
+        <text x="0" y="11" font-size="11" fill="#6b7a70">牧草机</text>
+        <rect x="52" y="2" width="330" height="10" rx="5" fill="#e6e0d2"/>
+        <rect x="52" y="2" width="${330 * ratio}" height="10" rx="5" fill="#d9822b"/>
+        <text x="392" y="11" font-size="11" fill="#6b7a70">${Math.round(ratio * 100)}%</text>
+      </g>
+    </svg>`;
   }
-  function fmtDateTime(value) {
-    if (!value) return '—';
-    const d = new Date(value);
-    if (Number.isNaN(d.getTime())) return '—';
-    return d.toLocaleString('zh-CN', { hour12: false });
+
+  function restArt(rest) {
+    const dishCards = (rest.stocks || []).slice(0, 4).map((stock, index) => {
+      const x = 10 + index * 116, y = 10, width = 108, height = 78;
+      const capacity = stock.capacity || 0;
+      const ratio = capacity > 0 ? Math.max(0, Math.min(1, stock.stock / capacity)) : 0;
+      const low = ratio < 0.15;
+      const color = low ? '#d98a1f' : '#c8504b';
+      return `<g>
+        <rect x="${x}" y="${y}" width="${width}" height="${height}" rx="12" fill="#fff" stroke="#e6e0d2"/>
+        <text x="${x + 10}" y="${y + 19}" font-size="11" font-weight="700" fill="#1f2a24">${esc(stock.name || ('菜品#' + stock.dishId))}</text>
+        <text x="${x + 10}" y="${y + 36}" font-size="9" fill="#6b7a70">库存</text>
+        <text x="${x + width - 10}" y="${y + 36}" text-anchor="end" font-size="12" font-weight="700" fill="#1f2a24">${stock.stock}/${capacity}</text>
+        <rect x="${x + 10}" y="${y + 45}" width="${width - 20}" height="8" rx="4" fill="#ece4d3"/>
+        <rect x="${x + 10}" y="${y + 45}" width="${(width - 20) * ratio}" height="8" rx="4" fill="${color}"/>
+        <text x="${x + 10}" y="${y + 68}" font-size="9" fill="${low ? '#d98a1f' : '#6b7a70'}">${low ? '库存偏低' : '库存充足'}</text>
+      </g>`;
+    }).join('');
+    const staffCards = (rest.staff || []).slice(0, 3).map((member, index) => {
+      const x = 10 + index * 150, y = 100, width = 138, height = 44;
+      const target = member.target || member.count || 1;
+      const ratio = Math.max(0, Math.min(1, member.count / target));
+      const color = ratio < 1 ? '#d98a1f' : '#2e9e62';
+      return `<g>
+        <rect x="${x}" y="${y}" width="${width}" height="${height}" rx="12" fill="#fff" stroke="#e6e0d2"/>
+        <text x="${x + 10}" y="${y + 18}" font-size="11" font-weight="700" fill="#1f2a24">${esc(member.name)}</text>
+        <text x="${x + width - 10}" y="${y + 18}" text-anchor="end" font-size="11" font-weight="700" fill="${color}">${member.count}/${target}</text>
+        <rect x="${x + 10}" y="${y + 28}" width="${width - 20}" height="7" rx="3.5" fill="#ece4d3"/>
+        <rect x="${x + 10}" y="${y + 28}" width="${(width - 20) * ratio}" height="7" rx="3.5" fill="${color}"/>
+      </g>`;
+    }).join('');
+    const orderCount = Math.max(0, Math.min(5, rest.ordersDue || 0));
+    const tickets = Array.from({ length: orderCount }, (_, index) => `<g><rect x="${10 + index * 30}" y="174" width="24" height="26" rx="6" fill="#fbe8e6" stroke="#c8504b" stroke-opacity=".35"/><text x="${22 + index * 30}" y="191" text-anchor="middle" font-size="9" font-weight="700" fill="#c8504b">#${index + 1}</text></g>`).join('');
+    const progress = Math.max(0, Math.min(100, rest.studyProgress || 0));
+    return `<svg viewBox="0 0 480 220" role="img" aria-label="餐厅运营状态看板">
+      <rect width="480" height="220" fill="#fbf8ef"/>
+      ${dishCards}
+      ${staffCards}
+      <g>
+        <text x="10" y="164" font-size="10" fill="#6b7a70">待结账订单</text>
+        ${tickets}
+        <text x="176" y="164" font-size="10" fill="#6b7a70">偷师${rest.studyDish ? ' · ' + esc(rest.studyDish) : ''}</text>
+        <rect x="176" y="176" width="236" height="8" rx="4" fill="#ece4d3"/>
+        <rect x="176" y="176" width="${236 * progress / 100}" height="8" rx="4" fill="#6b5bd2"/>
+        <text x="422" y="184" font-size="10" font-weight="700" fill="#6b5bd2">${progress}%</text>
+      </g>
+    </svg>`;
   }
-  function fmtDay(sec) {
-    if (!sec) return '—';
-    const d = new Date(sec * 1000);
-    if (Number.isNaN(d.getTime())) return '—';
-    return `${d.getMonth() + 1}/${d.getDate()}`;
+
+  const sceneOf = (key) => scenes[key] || scenes.farm;
+  const sceneVars = (key) => `--scene:${sceneOf(key).color};--scene-soft:${sceneOf(key).soft}`;
+  const sceneIcon = (key) => icon(sceneOf(key).icon, 18);
+
+  function healthRing(tone) {
+    const pct = tone === 'ok' ? 100 : tone === 'warn' ? 82 : 28;
+    const color = tone === 'ok' ? '#2e9e62' : tone === 'warn' ? '#d98a1f' : '#d64545';
+    const soft = tone === 'ok' ? '#e4f4ea' : tone === 'warn' ? '#fdf0d8' : '#fbe6e4';
+    const circumference = 2 * Math.PI * 52;
+    return `<svg viewBox="0 0 120 120" role="img" aria-label="运行健康度 ${pct}%">
+      <circle cx="60" cy="60" r="52" fill="none" stroke="${soft}" stroke-width="10"/>
+      <circle cx="60" cy="60" r="52" fill="none" stroke="${color}" stroke-width="10" stroke-linecap="round"
+        stroke-dasharray="${(circumference * pct / 100).toFixed(2)} ${circumference.toFixed(2)}" transform="rotate(-90 60 60)"/>
+    </svg>`;
   }
-  function fmtDuration(sec) {
-    sec = Math.max(0, Math.floor(sec || 0));
-    const d = Math.floor(sec / 86400), h = Math.floor((sec % 86400) / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
-    if (d) return `${d}天${h}时`; if (h) return `${h}时${m}分`; if (m) return `${m}分${s}秒`; return `${s}秒`;
+
+  function areaChart(values) {
+    const width = 1000, height = 170, left = 10, right = 10, top = 18, bottom = 18;
+    const max = Math.max(...values, 1);
+    const points = values.map((value, index) => {
+      const x = left + (width - left - right) * index / (values.length - 1);
+      const y = top + (height - top - bottom) * (1 - value / max);
+      return [x, y];
+    });
+    const line = points.map(([x, y], index) => `${index ? 'L' : 'M'}${x.toFixed(1)},${y.toFixed(1)}`).join(' ');
+    const area = `${line} L${points[points.length - 1][0].toFixed(1)},${height - bottom} L${points[0][0].toFixed(1)},${height - bottom} Z`;
+    const peakIndex = values.indexOf(Math.max(...values));
+    const [peakX, peakY] = points[peakIndex];
+    const [lastX, lastY] = points[points.length - 1];
+    const grid = [0.25, 0.5, 0.75].map((ratio) => {
+      const y = top + (height - top - bottom) * ratio;
+      return `<line x1="${left}" y1="${y}" x2="${width - right}" y2="${y}" stroke="#e6e0d2" stroke-width="1" stroke-dasharray="4 6"/>`;
+    }).join('');
+    return `<svg viewBox="0 0 ${width} ${height}" role="img" aria-label="24 小时自动化动作趋势">
+      <defs><linearGradient id="resultArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4fb277" stop-opacity=".42"/><stop offset="1" stop-color="#4fb277" stop-opacity="0"/></linearGradient></defs>
+      ${grid}
+      <path d="${area}" fill="url(#resultArea)"/>
+      <path d="${line}" fill="none" stroke="#3a9b5f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="${peakX}" cy="${peakY}" r="5" fill="#fff" stroke="#3a9b5f" stroke-width="3"/>
+      <text x="${Math.min(peakX + 12, width - 90)}" y="${Math.max(peakY - 12, 14)}" font-size="13" fill="#2f8a52">峰值 ${values[peakIndex]}</text>
+      <circle cx="${lastX}" cy="${lastY}" r="6" fill="#3a9b5f"/>
+      <circle cx="${lastX}" cy="${lastY}" r="11" fill="none" stroke="#3a9b5f" stroke-opacity=".25" stroke-width="5"/>
+    </svg>`;
   }
-  function showError(msg) {
-    const el = $('err');
-    if (!msg) { el.classList.remove('show'); el.textContent = ''; return; }
-    el.textContent = msg; el.classList.add('show');
+
+  function resultIcon(name, index) {
+    const icons = ['coin', 'ticket', 'bean', 'food', 'spark'];
+    const colors = [['#c88a12', '#fbf1d6'], ['#6b5bd2', '#eeeafd'], ['#2e9e62', '#e4f4ea'], ['#c8504b', '#fbe8e6'], ['#2e9e62', '#e4f4ea']][index];
+    return `<div class="result-icon" style="--result:${colors[0]};--result-soft:${colors[1]}">${icon(icons[index], 21)}</div>`;
   }
+
+  function cowArt(x, y, state) {
+    const color = state === 'r' ? '#2e9e62' : state === 'h' ? '#d98a6a' : '#d9822b';
+    return `<g transform="translate(${x} ${y})">
+      <rect x="7" y="12" width="34" height="19" rx="9" fill="${color}"/>
+      <circle cx="44" cy="14" r="8" fill="${color}"/>
+      <ellipse cx="38" cy="8" rx="4" ry="2.4" fill="${color}"/>
+      <ellipse cx="50" cy="8" rx="4" ry="2.4" fill="${color}"/>
+      <rect x="11" y="29" width="5" height="9" rx="2" fill="${color}"/>
+      <rect x="31" y="29" width="5" height="9" rx="2" fill="${color}"/>
+      <circle cx="20" cy="20" r="3.2" fill="#fff" opacity=".5"/>
+      <circle cx="30" cy="17" r="2.2" fill="#fff" opacity=".5"/>
+      <circle cx="46" cy="13" r="1.5" fill="#fff"/>
+    </g>`;
+  }
+
+  function progressSvg(value, color) {
+    return `<svg class="svg-progress" viewBox="0 0 100 7" preserveAspectRatio="none" role="img" aria-label="进度 ${value}%"><rect width="100" height="7" rx="3.5" fill="#ebe4d3"/><rect width="${value}" height="7" rx="3.5" fill="${color}"/></svg>`;
+  }
+
+  function results(data) {
+    const tone = data.health.tone;
+    const healthText = tone === 'ok' ? '运行正常 · 0 个异常' : tone === 'warn' ? `运行中 · ${data.attention.length} 项提醒` : '等待重新登录';
+    const cards = data.wallet.map(([name, value, delta], index) => `<div class="result-card">${resultIcon(name, index)}<div class="copy"><span>${esc(name)}</span><b class="num">${fmt(value)}</b><small>${esc(delta)}</small></div></div>`).join('');
+    const action = data.gains[3];
+    return `<section class="results-panel">
+      <div class="results-head"><div><div class="eyebrow">今日战果</div><h2>今天自动化帮你赚到了什么</h2><p>自然日 00:00 至今 · 当前资产与净变化</p></div><div class="results-health ${tone}">${icon(tone === 'ok' ? 'check' : tone === 'danger' ? 'alert' : 'info', 15)}<b>${esc(healthText)}</b></div></div>
+      <div class="result-cards">${cards}<div class="result-card action">${resultIcon('spark', 4)}<div class="copy"><span>${esc(action[0])}</span><b class="num">${esc(action[1])}</b><small>${esc(action[2])}</small></div></div></div>
+      <div class="result-chart"><div class="chart-head"><b>自动化动作趋势</b><span>24 小时 · 面积图</span></div>${areaChart(data.hourly)}<div class="chart-labels"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>现在</span></div></div>
+    </section>`;
+  }
+
+  function statusCard(data) {
+    const tone = data.health.tone;
+    const pills = data.health.pills.map(([t, text]) => `<span class="pill ${t}">${icon(t === 'ok' ? 'check' : t === 'danger' ? 'alert' : 'info', 14)}<b>${esc(text)}</b></span>`).join('');
+    const actions = data.health.actions ? `<div class="hero-actions"><button class="btn primary">${icon('qr', 16)}扫码更新登录</button><button class="btn">${icon('info', 16)}查看原因</button></div>` : '';
+    return `<section class="status-card"><div class="status-ring ${tone === 'ok' ? '' : tone}">${healthRing(tone)}<span>${icon(tone === 'ok' ? 'check' : 'alert', 30)}</span></div><div class="hero-copy"><div class="eyebrow">当前状态</div><h2>${esc(data.health.title)}</h2><p>${esc(data.health.detail)}</p><div class="status-pills">${pills}</div>${actions}</div></section>`;
+  }
+  function nextEvents(data) {
+    return `<div class="section-head"><div><h3>接下来</h3><p>按时间排序的未来事件，不需要翻日志。</p></div><span class="hint">来自最近一轮场景巡查</span></div>
+    <section class="next-grid">${data.next.map((item) => {
+      const [value, unit] = duration(item.sec);
+      const countdown = item.sec ? `<div class="countdown num">${value}<small>${unit}</small></div>` : `<div class="countdown num">—<small>等待恢复</small></div>`;
+      return `<article class="next-card" style="${sceneVars(item.scene)}"><div class="scene">${sceneIcon(item.scene)}${sceneOf(item.scene).name}</div><h4>${esc(item.title)}</h4><p>${esc(item.detail)}</p>${countdown}</article>`;
+    }).join('')}</section>`;
+  }
+
+  function farmCard(farm) {
+    return `<article class="scene-card" style="${sceneVars('farm')}">
+      <div class="scene-card-head"><div class="scene-icon">${icon('leaf', 23)}</div><div class="scene-title"><h3>农场</h3><p>24 块土地 · 自动选种与务农</p></div><span class="scene-state ${farm.stateTone}">${esc(farm.state)}</span></div>
+      <div class="scene-art">${farmArt(farm)}<div class="art-caption"><span class="legend"><span><i style="background:var(--farm)"></i>生长</span><span><i style="background:var(--warn)"></i>待处理</span><span><i style="background:#c88a12"></i>可收获</span></span><span>高亮框 = 下一块成熟</span></div></div>
+      <div class="metrics">${farm.metrics.map(([k, v]) => `<div class="metric"><span>${esc(k)}</span><b class="num">${esc(v)}</b></div>`).join('')}</div>
+      <div class="scene-foot">${icon(farm.stateTone ? 'alert' : 'check', 15)}<span>${esc(farm.foot)}</span></div>
+    </article>`;
+  }
+  function ranchCard(ranch) {
+    return `<article class="scene-card" style="${sceneVars('ranch')}">
+      <div class="scene-card-head"><div class="scene-icon">${icon('cow', 23)}</div><div class="scene-title"><h3>牧场</h3><p>12 只动物 · 自动生产与喂养</p></div><span class="scene-state ${ranch.stateTone}">${esc(ranch.state)}</span></div>
+      <div class="scene-art">${ranchArt(ranch)}<div class="art-caption"><span class="legend"><span><i style="background:var(--ranch)"></i>生产中</span><span><i style="background:var(--ok)"></i>可收获</span><span><i style="background:#d98a6a"></i>待喂养</span></span><span>每格 = 一只动物 · 底部条 = 进度</span></div></div>
+      <div class="metrics">${ranch.metrics.map(([k, v]) => `<div class="metric"><span>${esc(k)}</span><b class="num">${esc(v)}</b></div>`).join('')}</div>
+      <div class="scene-foot">${icon(ranch.stateTone ? 'alert' : 'check', 15)}<span>${esc(ranch.foot)}</span></div>
+    </article>`;
+  }
+  function restCard(rest) {
+    return `<article class="scene-card" style="${sceneVars('rest')}">
+      <div class="scene-card-head"><div class="scene-icon">${icon('chef', 23)}</div><div class="scene-title"><h3>餐厅</h3><p>自动营业 · 员工 · 偷师</p></div><span class="scene-state ${rest.stateTone}">${esc(rest.state)}</span></div>
+      <div class="scene-art">${restArt(rest)}<div class="art-caption"><span class="legend"><span><i style="background:var(--rest)"></i>库存正常</span><span><i style="background:var(--warn)"></i>库存偏低</span></span><span>菜品库存 / 员工配比 / 订单与偷师</span></div></div>
+      <div class="metrics">${rest.metrics.map(([k, v]) => `<div class="metric"><span>${esc(k)}</span><b class="num">${esc(v)}</b></div>`).join('')}</div>
+      <div class="scene-foot">${icon(rest.stateTone ? 'alert' : 'check', 15)}<span>${esc(rest.foot)}</span></div>
+    </article>`;
+  }
+
+  function attention(data) {
+    const body = data.attention.length ? `<div class="attention-list">${data.attention.map((item) => `<div class="attention ${item.tone}"><div class="ico">${icon(item.icon, 17)}</div><div><b>${esc(item.title)}</b><span>${esc(item.detail)}</span></div><em>${esc(item.time)}</em></div>`).join('')}</div>` : `<div class="all-clear"><div class="check">${icon('check', 26)}</div><b>暂无需要处理的问题</b><span>所有场景都在自动运行</span></div>`;
+    return `<section class="panel"><div class="panel-head"><h3>需要关注</h3><span>${data.attention.length ? `${data.attention.length} 项` : '全部清空'}</span></div>${body}</section>`;
+  }
+
+  function activities(data) {
+    return `<div class="section-head"><div><h3>进行中的活动</h3><p>按所属场景分组；已接入自动化的活动直接标注。</p></div><span class="hint">结束日期来自游戏活动列表</span></div>
+    <section class="activity-grid">${data.activities.map((a) => `<article class="activity" style="${sceneVars(a.scene)}"><span class="scene">${sceneOf(a.scene).name}</span><h4>${esc(a.title)}</h4><p>${esc(a.end)} 结束</p><div class="progress"><div class="row"><span>活动进度</span><span class="num">${a.progress}%</span></div>${progressSvg(a.progress, sceneOf(a.scene).color)}</div>${a.auto ? `<span class="auto">${icon('check', 13)}已自动处理</span>` : ''}</article>`).join('')}</section>`;
+  }
+  function events(data) {
+    const filters = [['all', '全部'], ['farm', '农场'], ['ranch', '牧场'], ['rest', '餐厅']];
+    const rows = data.events.filter((e) => eventFilter === 'all' || e[1] === eventFilter).map(([time, scene, title, detail, result]) => `<div class="event" style="${sceneVars(scene)}"><time class="num">${time}</time><div class="ico">${sceneIcon(scene)}</div><div><b>${esc(title)}</b><span>${esc(detail)}</span></div><em class="${result.includes('关注') || result.includes('登录') ? 'warn' : ''}">${esc(result)}</em></div>`).join('');
+    return `<section class="panel" style="margin-top:14px"><div class="panel-head"><h3>最近做了什么</h3><div class="filters">${filters.map(([k, label]) => `<button data-filter="${k}" class="${eventFilter === k ? 'active' : ''}">${label}</button>`).join('')}</div></div><div class="event-list">${rows}</div></section>`;
+  }
+
+
+  // ---------- production state, API and view model ----------
+  const TOKEN_KEY = 'farm_admin_token';
+  const $ = (id) => document.getElementById(id);
+  const state = { status: null, accountId: '', data: null, taskId: '', taskMode: '', taskLabel: '', timer: null, panel: '' };
+  let eventFilter = 'all';
+
+  function token() { return localStorage.getItem(TOKEN_KEY) || ''; }
+  function saveToken(value) { localStorage.setItem(TOKEN_KEY, value); }
 
   async function api(path, options = {}) {
     const headers = { 'X-Admin-Token': token() };
     if (options.body !== undefined) headers['Content-Type'] = 'application/json';
     const res = await fetch(path, {
-      method: options.method || 'GET', headers,
+      method: options.method || 'GET',
+      headers,
       body: options.body === undefined ? undefined : JSON.stringify(options.body),
     });
     let payload = {};
@@ -835,412 +887,426 @@
     return payload.data;
   }
 
-  function stateBadge(st) {
-    return `<span class="badge st-${esc(st)}">${esc(STATE_TEXT[st] || st)}</span>`;
-  }
-  function chipsFromBuckets(b) {
-    const items = [
-      ['可收', b.harvestable, 'chip-gold'], ['草', b.needWeed, 'chip-green'], ['虫', b.needBug, 'chip-orange'], ['缺水', b.needWater, 'chip-blue'],
-      ['枯死', b.dead, 'chip-red'], ['空地', b.empty, 'chip-green'], ['生长中', b.growing, 'chip-green'], ['未解锁', b.locked, 'chip-gray'],
-    ];
-    return items.filter(([, arr]) => arr && arr.length).map(([name, arr, cls]) =>
-      `<span class="chip ${cls}">${name} <b>${arr.length}</b></span>`).join('');
-  }
-  function renderLogs(logs) {
-    return (logs || []).slice(-40).map((e) =>
-      `<span class="log-line l-${esc(e.level)}">[${fmtTime(e.time)}] [${esc(e.tag)}] ${esc(e.message)}</span>`).join('');
+  function fmtDelta(value) {
+    if (!value) return '今日持平';
+    return (value > 0 ? '+' : '') + fmt(value);
   }
 
-  function renderStatus(s) {
-    state.status = s;
-    const accounts = s.accounts || [];
-    const enabled = accounts.filter((a) => a.enabled).length;
-    $('sumAccounts').textContent = `${enabled} / ${accounts.length} 个启用`;
-    $('sumAccountsSub').textContent = accounts.length ? `运行中 ${accounts.filter((a) => a.state === 'running').length} 个` : '还没有账号，点击「扫码添加账号」开始';
-
-    const cap = s.napcat || {};
-    $('sumNapcat').textContent = cap.configured ? '已就绪' : '未就绪';
-    $('sumNapcat').style.color = cap.configured ? 'var(--accent)' : 'var(--gold)';
-    $('sumNapcatSub').textContent = cap.configured ? (cap.keepLogin ? '常驻登录已开启：可自动续取 code' : '可扫码添加 / 更新账号') : (cap.reasons || []).join('；');
-    $('btnQrNew').disabled = !cap.configured;
-    $('capHint').textContent = cap.configured ? '' : `NapCat 尚未就绪：${(cap.reasons || []).join('；')}`;
-
-    const cfg = s.config || {};
-    const gc = cfg.gameConfig || {};
-    $('sumConfig').textContent = `${gc.plants || 0} 种作物 · ${gc.eventSeeds || 0} 种活动作物`;
-    $('sumConfigSub').textContent = `物品表 ${gc.items || 0} 条 · 已重载 ${gc.reloadCount || 0} 次 · 更新于 ${fmtTime(gc.lastReload)}`;
-    $('sumInfo').textContent = `已运行 ${fmtDuration(s.uptimeSec)}`;
-    $('sumInfoSub').textContent = `客户端 ${cfg.clientVersion || '—'} · TSDK ${cfg.tsdkVersion || '—'}`;
-
-    renderAccounts(accounts, s);
-    $('globalLogs').innerHTML = renderLogs(s.logs);
+  function fmtDuration(sec) {
+    sec = Math.max(0, Math.floor(sec || 0));
+    const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
+    if (h) return `${h}时${m}分`;
+    if (m) return `${m}分${s}秒`;
+    return `${s}秒`;
   }
 
-  function activityCard(act) {
-    const period = (act.startTime || act.endTime) ? `${fmtDay(act.startTime)} ~ ${fmtDay(act.endTime)}` : '';
-    const auto = act.automated ? '<em class="act-auto">自动处理</em>' : '';
-    return `<span class="activity-card"><b>${esc(act.title)}</b><small>${esc(period)}${auto}</small></span>`;
+  function fmtDay(sec) {
+    if (!sec) return '';
+    const d = new Date(sec * 1000);
+    if (Number.isNaN(d.getTime())) return '';
+    return `${d.getMonth() + 1}月${d.getDate()}日`;
   }
 
-  function optItem(key, label, desc, isOn) {
-    return `<label class="opt-item" title="${esc(desc)}"><input type="checkbox" data-opt="${key}" ${isOn(key) ? 'checked' : ''}><span class="opt-text"><b>${esc(label)}</b><small>${esc(desc)}</small></span></label>`;
+  function placeholderCard(kind) {
+    const meta = scenes[kind];
+    return `<article class="scene-card" style="${sceneVars(kind)}">
+      <div class="scene-card-head"><div class="scene-icon">${icon(meta.icon, 23)}</div><div class="scene-title"><h3>${meta.name}</h3><p>等待第一轮巡查</p></div><span class="scene-state warn">暂无数据</span></div>
+      <div class="scene-art"><div class="art-caption"><span>自动化开始后这里会显示实时概览</span></div></div>
+      <div class="scene-foot">${icon('info', 15)}<span>暂无数据</span></div>
+    </article>`;
   }
 
-  function zoneHtml(zone, isOn, activities) {
-    const keys = zone.sections.flatMap((s) => s.items.map((it) => it[0]));
-    const zoneOn = keys.filter(isOn).length;
-    const sectionHtml = zone.sections.map((sec) => {
-      let head = `<div class="sub-head">${sec.title}</div>`;
-      if (sec.activities) {
-        const list = (activities || []).filter((x) => (sec.activities === 'ranch' ? x.category === 'ranch' : x.category !== 'ranch'));
-        const items = list.length ? list.map(activityCard).join('') : '<span class="muted small-text">当前没有进行中的活动</span>';
-        head = `<div class="sub-head">${sec.title} <span class="muted small-text">· 自动同步游戏活动</span></div>
-          <div class="activity-list">${items}</div>`;
+  function buildFarm(account) {
+    const farm = account.farm;
+    if (!farm) return null;
+    const details = farm.details || [];
+    const plots = details.map((detail) => {
+      let plotState = 'growing';
+      if (!detail.unlocked) plotState = 'locked';
+      else if (detail.phase === 6) plotState = 'ready';
+      else if (detail.needsWater || detail.needsWeed || detail.needsBug || detail.phase === 7) plotState = 'issue';
+      else if (!detail.plantId) plotState = 'empty';
+      let progress = plotState === 'ready' ? 100 : 0;
+      if (plotState === 'growing' && detail.growSec > 0 && detail.remainingSec !== undefined && detail.remainingSec !== null) {
+        progress = Math.round((1 - Math.min(1, Math.max(0, detail.remainingSec / detail.growSec))) * 100);
       }
-      return `<div class="zone-sub">
-        ${head}
-        <div class="opt-grid">${sec.items.map(([k, label, desc]) => optItem(k, label, desc, isOn)).join('')}</div>
-      </div>`;
-    }).join('');
-    return `<section class="zone zone-${zone.key}" data-zone="${zone.key}">
-      <div class="zone-head">
-        <span class="zone-title">${zone.title}</span>
-        <span class="chip" data-zone-count="${zone.key}">已开启 <b>${zoneOn}</b>/${keys.length}</span>
-      </div>
-      ${sectionHtml}
-    </section>`;
+      return { progress, state: plotState };
+    });
+    const growing = plots.filter((p) => p.state === 'growing').length;
+    const issues = plots.filter((p) => p.state === 'issue').length;
+    const ready = plots.filter((p) => p.state === 'ready').length;
+    let nextIndex = -1;
+    if (farm.nextMature && farm.nextMature.landId) {
+      nextIndex = details.findIndex((detail) => detail.id === farm.nextMature.landId);
+    }
+    const stateText = issues > 0 ? `${issues} 块待处理` : ready > 0 ? `${ready} 块可收获` : `${growing}/${plots.length} 生长中`;
+    return {
+      plots,
+      nextIndex,
+      state: stateText,
+      stateTone: issues > 0 ? 'warn' : '',
+      metrics: [
+        ['下一块成熟', farm.nextMature ? fmtDuration(farm.nextMature.inSec) : '—'],
+        ['生长中', `${growing} 块`],
+        ['待处理', `${issues} 块`],
+      ],
+      foot: issues > 0 ? `自动务农将在下一轮处理 ${issues} 块土地` : ready > 0 ? `${ready} 块土地已经成熟，等待收获` : '无缺水、无草、无虫，农场状态健康',
+    };
   }
 
-  function accountCard(a) {
-    const off = !a.enabled || a.state === 'disabled';
-    const user = a.user;
-    const farm = a.farm;
-    const auto = a.automation || {};
-    const opts = a.options || {};
-    const draft = state.drafts[a.id] || {};
-    const hasDraft = Object.keys(draft).length > 0;
-    const isOn = (k) => (Object.prototype.hasOwnProperty.call(draft, k) ? !!draft[k] : !!opts[k]);
-    const enabledCount = ALL_OPTS.filter(([k]) => isOn(k)).length;
-    const zonesHtml = OPT_ZONES.map((z) => zoneHtml(z, isOn, auto.activities || [])).join('');
-    let farmHtml = '<span class="muted small-text">暂无农田快照（连接后自动巡田）</span>';
-    if (farm) {
-      let next = '';
-      if (farm.nextMature) next = `<span class="chip chip-mature">⏳ 下一块成熟：#${farm.nextMature.landId} ${esc(farm.nextMature.name)} · 约 ${fmtDuration(farm.nextMature.inSec)} 后</span>`;
-      farmHtml = `<div class="kv-row">${chipsFromBuckets(farm.buckets || {})}${next}</div>`;
-    }
-    const title = esc(a.label || a.name || a.id);
-    const sub = [a.label && a.name ? a.name : '', a.uin ? `QQ ${esc(a.uin)}` : '', `ID ${esc(a.id)}`].filter(Boolean).join(' · ');
-    const logs = renderLogs(a.logs || []);
-    return `
-    <div class="account ${off ? 'off' : ''} ${hasDraft ? 'dirty' : ''}" data-account="${esc(a.id)}">
-      <div class="acc-head">
-        <div class="acc-avatar">${off ? '🍂' : '🌿'}</div>
-        <div class="acc-ident">
-          <div class="acc-title-row">
-            <span class="acc-title">${title}</span>
-            ${stateBadge(a.state)}
-            ${a.enabled ? '' : '<span class="badge st-disabled">已停用</span>'}
-          </div>
-          <div class="muted small-text acc-sub">${sub}</div>
-        </div>
-        <span class="acc-actions">
-          <button class="small" data-action="qr" ${a.enabled ? '' : 'disabled'}>扫码更新</button>
-          <button class="small" data-action="toggle">${a.enabled ? '停用' : '启用'}</button>
-          <button class="small danger" data-action="delete">删除</button>
-        </span>
-      </div>
-      <div class="acc-body">
-        <div class="user-strip">
-          ${user ? `<span class="chip chip-name"><b>${esc(user.name)}</b> Lv${user.level}</span>
-            <span class="chip chip-gold">金币 <b>${Number(user.gold).toLocaleString()}</b></span>
-            <span class="chip chip-blue">经验 <b>${Number(user.exp).toLocaleString()}</b></span>
-            <span class="chip chip-purple">点券 <b>${Number(user.coupon || 0).toLocaleString()}</b></span>
-            <span class="chip chip-purple">金豆豆 <b>${Number(user.goldBean || 0).toLocaleString()}</b></span>
-            <span class="chip">GID ${user.gid}</span>` : '<span class="muted small-text">尚未连接账号</span>'}
-          <span class="auto-meta">自动循环：${auto.running ? '运行中' : '未运行'} · 已巡田 ${auto.patrolCount || 0} 轮 · 上次 ${fmtTime(a.lastPatrolAt)}</span>
-        </div>
-        <div class="farm-strip">${farmHtml}</div>
-        ${a.lastError ? `<div class="acc-error">⚠ ${esc(a.lastError)}</div>` : ''}
-        <div class="rule-box">
-          <div class="rule-title">固定选种规则</div>
-          <div class="rule-steps">
-            <span><b>1</b> 背包有活动种子 → 优先种活动种子</span>
-            <span><b>2</b> 否则 → 种可种的最高等级作物</span>
-            <span><b>3</b> 背包没种子且开启「自动买种」→ 自动买最高等级可买种子；关闭买种或金币不足 → 不播种</span>
-          </div>
-        </div>
-        <div class="settings-bar">
-          <span class="opt-section-title">自动化设置（已开启 ${enabledCount}/${ALL_OPTS.length}）</span>
-          <span class="kv-row">
-            <button class="small primary" data-action="save">${hasDraft ? '保存设置 *' : '保存设置'}</button>
-            <span class="muted small-text code-time">code 更新于 ${fmtDateTime(a.codeUpdatedAt)}</span>
-          </span>
-        </div>
-        <div class="zones">${zonesHtml}</div>
-        <details data-logs-id="${esc(a.id)}" ${state.openLogs[a.id] ? 'open' : ''}>
-          <summary>查看该账号日志（${(a.logs || []).length} 条）</summary>
-          <div class="logs mono">${logs || '<span class="muted">暂无日志</span>'}</div>
-        </details>
-      </div>
-    </div>`;
+  function buildRanch(account) {
+    const ranch = account.ranch;
+    if (!ranch) return null;
+    const animals = ranch.animals || [];
+    const stateText = ranch.hungry > 0 ? `${ranch.hungry} 只待喂养` : ranch.ready > 0 ? `${ranch.ready} 只可收获` : '生产顺利';
+    return {
+      animals,
+      feedCount: ranch.feedCount || 0,
+      feedCapacity: ranch.feedCapacity || 0,
+      state: stateText,
+      stateTone: ranch.hungry > 0 ? 'warn' : '',
+      metrics: [
+        ['可收获', `${ranch.ready || 0}`],
+        ['生产中', `${ranch.producing || 0}`],
+        ['下一产出', ranch.nextReadyIn > 0 ? fmtDuration(ranch.nextReadyIn) : '—'],
+      ],
+      foot: ranch.hungry > 0 ? `${ranch.hungry} 只动物等待喂养` : `共 ${animals.length} 只动物，牧草机 ${ranch.feedCount || 0}/${ranch.feedCapacity || 0}`,
+    };
   }
 
-  function renderGiftAccounts(accounts) {
-    const sel = $('giftAccount');
-    if (!sel) return;
-    const cur = sel.value;
-    const opts = accounts.map((a) => `<option value="${esc(a.id)}">${esc(a.label || a.name || a.id)}（${esc(STATE_TEXT[a.state] || a.state)}）</option>`).join('');
-    if (sel.dataset.opts !== opts) {
-      sel.innerHTML = opts;
-      sel.dataset.opts = opts;
-      if (cur && accounts.some((a) => a.id === cur)) sel.value = cur;
-    }
-    $('btnGiftRedeem').disabled = !accounts.length;
+  function buildRestaurant(account) {
+    const rest = account.restaurant;
+    if (!rest) return null;
+    const lowStock = (rest.stocks || []).filter((stock) => stock.capacity > 0 && stock.stock / stock.capacity < 0.15).length;
+    const shortStaff = (rest.staff || []).filter((member) => member.target > 0 && member.count < member.target).length;
+    const stateText = shortStaff > 0 ? `缺 ${shortStaff} 名员工` : lowStock > 0 ? `${lowStock} 个库存偏低` : '营业中';
+    return {
+      stocks: rest.stocks || [],
+      staff: rest.staff || [],
+      ordersDue: rest.ordersDue || 0,
+      studyDish: rest.studyDish || '',
+      studyProgress: rest.studyProgress || 0,
+      state: stateText,
+      stateTone: shortStaff > 0 || lowStock > 0 ? 'warn' : '',
+      metrics: [
+        ['待结账', `${rest.ordersDue || 0}`],
+        ['订单总数', `${rest.ordersTotal || 0}`],
+        ['餐厅金币', fmt(rest.coin || 0)],
+      ],
+      foot: rest.studyDish ? `偷师「${rest.studyDish}」进行中` : '当前没有进行中的偷师任务',
+    };
   }
 
-  function renderAccounts(accounts, s) {
-    const box = $('accounts');
-    renderGiftAccounts(accounts);
-    $('accountsHint').textContent = accounts.length ? `共 ${accounts.length} 个账号，每 3 秒自动刷新` : '';
-    if (!accounts.length) {
-      const ready = s.napcat && s.napcat.configured;
-      box.innerHTML = `<div class="empty">还没有账号。${ready ? '点击上方「＋ 扫码添加账号」，用手机 QQ 扫码后即可全自动挂机。' : '请先确认 NapCat 容器已启动并在服务器配置好共享 Token。'}</div>`;
-      return;
-    }
-    box.querySelectorAll('details[data-logs-id]').forEach((d) => { state.openLogs[d.dataset.logsId] = d.open; });
-    const html = accounts.map(accountCard).join('');
-    if (box.dataset.html !== html) {
-      box.innerHTML = html;
-      box.dataset.html = html;
+  function sceneKey(value) {
+    if (value === 'restaurant' || value === 'rest') return 'rest';
+    if (value === 'ranch') return 'ranch';
+    if (value === 'activity') return 'activity';
+    return 'farm';
+  }
+
+  function buildViewModel(status, account) {
+    const user = account.user || {};
+    const today = account.today || {};
+    const health = account.health || { tone: 'warn', title: '暂无状态', detail: '', pills: [] };
+    const rest = account.restaurant || null;
+    const activities = ((account.automation || {}).activities || []).map((activity) => {
+      const start = activity.startTime || 0;
+      const end = activity.endTime || 0;
+      const nowSec = Math.floor(Date.now() / 1000);
+      let progress = 0;
+      if (end > start && nowSec > start) progress = Math.round(Math.min(1, (nowSec - start) / (end - start)) * 100);
+      return {
+        scene: sceneKey(activity.scene || activity.category),
+        title: activity.title,
+        end: end ? `${fmtDay(end)} 结束` : '长期活动',
+        progress,
+        auto: !!activity.automated,
+      };
+    });
+    return {
+      health: {
+        tone: health.tone,
+        title: health.title,
+        detail: health.detail,
+        pills: (health.pills || []).map((pill) => [pill.tone, pill.text]),
+        actions: account.state === 'waiting_code',
+      },
+      wallet: [
+        ['金币', user.gold || 0, fmtDelta(today.goldDelta)],
+        ['点券', user.coupon || 0, fmtDelta(today.couponDelta)],
+        ['金豆豆', user.goldBean || 0, fmtDelta(today.goldBeanDelta)],
+        ['美食金币', rest ? rest.coin || 0 : 0, fmtDelta(today.foodCoinDelta)],
+      ],
+      gains: [null, null, null, ['自动动作', today.actions || 0, `${today.errors || 0} 个异常`]],
+      hourly: today.hourly && today.hourly.length === 24 ? today.hourly : new Array(24).fill(0),
+      next: (account.nextEvents || []).map((event) => ({ scene: sceneKey(event.scene), title: event.title, detail: event.detail, sec: event.inSec })),
+      farm: buildFarm(account),
+      ranch: buildRanch(account),
+      rest: buildRestaurant(account),
+      attention: account.attention || [],
+      activities,
+      events: (account.events || []).map((event) => [event.time, sceneKey(event.scene), event.title, event.detail, event.result]),
+      system: [
+        `TSDK ${(status.config || {}).tsdkVersion || '—'}`,
+        `客户端 ${(status.config || {}).clientVersion || '—'}`,
+        (status.napcat || {}).keepLogin ? 'NapCat 常驻登录' : 'NapCat 扫码登录',
+        `配置表 ${(((status.config || {}).gameConfig) || {}).plants || 0} 种作物`,
+      ],
+    };
+  }
+
+  function currentAccount() {
+    const accounts = (state.status && state.status.accounts) || [];
+    return accounts.find((account) => account.id === state.accountId) || accounts[0] || null;
+  }
+
+  function render() {
+    const data = state.data;
+    if (!data) return;
+    $('appRoot').innerHTML = `${results(data)}
+      <section class="status-grid">${statusCard(data)}${attention(data)}</section>
+      ${nextEvents(data)}
+      <div class="section-head"><div><h3>三大场景</h3><p>同一套结构展示「状态 → 状态示意图 → 关键数字 → 结论」。</p></div><span class="hint">数据来自最近一轮场景巡查</span></div>
+      <section class="scene-grid">${data.farm ? farmCard(data.farm) : placeholderCard('farm')}${data.ranch ? ranchCard(data.ranch) : placeholderCard('ranch')}${data.rest ? restCard(data.rest) : placeholderCard('rest')}</section>
+      ${activities(data)}${events(data)}`;
+    const pill = $('livePill');
+    pill.className = `live-pill ${data.health.tone === 'ok' ? '' : data.health.tone}`;
+    pill.textContent = data.health.tone === 'ok' ? '运行中' : data.health.tone === 'warn' ? '运行中 · 有提醒' : '等待扫码';
+    $('systemBar').innerHTML = data.system.map((item) => `<span>${icon('check', 14)}<b>${esc(item)}</b></span>`).join('');
+    const account = currentAccount();
+    if (account) {
+      const label = account.label || account.name || account.id;
+      $('accountName').textContent = label;
+      $('accountSub').textContent = `${account.uin ? 'QQ ' + account.uin + ' · ' : ''}${(account.user || {}).level ? 'Lv' + account.user.level : '未连接'}`;
+      $('pauseText').textContent = account.paused ? '恢复全部自动化' : '暂停全部自动化';
     }
   }
 
-  async function refreshStatus() {
-    clearTimeout(state.statusTimer);
+  function renderAccountSelect() {
+    const accounts = (state.status && state.status.accounts) || [];
+    const select = $('accountSelect');
+    const options = accounts.map((account) => `<option value="${esc(account.id)}">${esc(account.label || account.name || account.id)}</option>`).join('');
+    if (select.dataset.options !== options) {
+      select.innerHTML = options;
+      select.dataset.options = options;
+    }
+    if (!state.accountId && accounts.length) state.accountId = accounts[0].id;
+    if (state.accountId) select.value = state.accountId;
+  }
+
+  async function refresh() {
+    clearTimeout(state.timer);
     if (!token()) {
-      showError('请输入管理员 Token（服务器 .env 里的 ADMIN_TOKEN）');
-      state.statusTimer = setTimeout(refreshStatus, 5000);
+      $('tokenGate').classList.remove('hidden');
       return;
     }
     try {
-      const s = await api('/api/status');
-      showError('');
-      renderStatus(s);
-    } catch (e) {
-      showError(e.message);
+      const status = await api('/api/status');
+      state.status = status;
+      renderAccountSelect();
+      const account = currentAccount();
+      state.data = account ? buildViewModel(status, account) : null;
+      $('tokenGate').classList.add('hidden');
+      $('errorBox').classList.add('hidden');
+      if (state.data) render();
+      else $('appRoot').innerHTML = '<div class="empty-state">还没有账号，请点击右上角菜单 → 扫码添加账号</div>';
+    } catch (error) {
+      const box = $('errorBox');
+      box.textContent = error.message;
+      box.classList.remove('hidden');
     }
-    state.statusTimer = setTimeout(refreshStatus, 3000);
+    state.timer = setTimeout(refresh, 3000);
   }
 
-  // ---------- NapCat QR flow ----------
-  function setQrPanelVisible(visible) { $('napcatPanel').classList.toggle('show', visible); }
-  function renderTask(t) {
-    if (t.qrImage) $('qrBox').innerHTML = `<img alt="QQ 登录二维码" src="${esc(t.qrImage)}">`;
-    const modeText = state.taskMode === 'refresh' ? `扫码更新 code · ${esc(state.taskLabel)}` : '扫码添加新账号';
-    $('qrTitle').textContent = modeText;
-    let status = '', sub = '';
-    if (t.status === 'waiting_scan') { status = '等待手机 QQ 扫码'; sub = `二维码有效期至 ${fmtTime(t.expiresAt)}`; }
-    else if (t.status === 'scanned') { status = '已扫码，请在手机上确认登录'; sub = '确认后会自动获取农场登录 code'; }
-    else if (t.status === 'confirmed') { status = '扫码成功，正在获取登录 code…'; sub = t.message || '请稍候'; }
-    else if (t.status === 'done') { status = '✅ 登录成功，自动循环已启动'; sub = t.user ? `${t.user.nickname || ''} ${t.user.uin ? 'QQ ' + t.user.uin : ''}` : ''; }
-    else if (t.status === 'failed') { status = '❌ 登录失败'; sub = t.error || ''; }
-    else if (t.status === 'expired') { status = '⌛ 二维码已过期'; sub = '请重新点击扫码按钮获取新二维码'; }
-    else if (t.status === 'cancelled') { status = '已取消'; sub = ''; }
-    else { status = t.status || '处理中'; sub = t.error || ''; }
-    $('qrStatus').textContent = status;
-    $('qrUser').textContent = sub;
-    if (t.status === 'done') $('qrBox').innerHTML = '<div class="placeholder" style="color:#1a7f37;font-size:48px">✓</div>';
+  // ---------- panels ----------
+  function openPanel(name) {
+    state.panel = name;
+    const host = $('panelHost');
+    host.classList.remove('hidden');
+    if (name === 'qr') {
+      host.innerHTML = `<section class="panel-box"><h3>QQ 扫码授权</h3><p>用手机 QQ 扫描二维码并确认登录，服务端会自动获取新的农场 code。</p>
+        <div class="panel-row"><div class="qr-box" id="qrBox"><span class="muted">二维码生成中…</span></div>
+        <div><div id="qrStatus" class="muted">正在向 NapCat 请求二维码…</div><div id="qrUser" class="muted" style="margin-top:6px"></div>
+        <div class="panel-row" style="margin-top:12px"><button class="btn" id="btnQrCancel">取消扫码</button></div></div></div></section>`;
+      $('btnQrCancel').addEventListener('click', cancelTask);
+    } else if (name === 'manual') {
+      host.innerHTML = `<section class="panel-box"><h3>手动添加账号</h3><p>粘贴已有的农场登录 code，服务端会先验证再接入。</p>
+        <div class="panel-row"><input id="manualLabel" type="text" placeholder="备注名称（可选）"><input id="manualCode" type="text" placeholder="农场登录 code（32 位）" style="min-width:280px"><button class="btn primary" id="btnManualAdd">验证并添加</button><button class="btn" id="btnPanelClose">关闭</button></div></section>`;
+      $('btnManualAdd').addEventListener('click', submitManual);
+      $('btnPanelClose').addEventListener('click', closePanel);
+    } else if (name === 'gift') {
+      const accounts = (state.status && state.status.accounts) || [];
+      host.innerHTML = `<section class="panel-box"><h3>口令码兑换</h3><p>每行一个口令码，按顺序发送到所选账号。</p>
+        <div class="panel-row"><select id="giftAccount">${accounts.map((account) => `<option value="${esc(account.id)}">${esc(account.label || account.name || account.id)}</option>`).join('')}</select>
+        <textarea id="giftCodes" placeholder="每行一个口令码"></textarea><button class="btn primary" id="btnGift">开始兑换</button><button class="btn" id="btnPanelClose">关闭</button></div>
+        <div id="giftResult" style="margin-top:12px;display:grid;gap:6px"></div></section>`;
+      $('btnGift').addEventListener('click', redeemGifts);
+      $('btnPanelClose').addEventListener('click', closePanel);
+    } else if (name === 'system') {
+      const config = (state.status && state.status.config) || {};
+      host.innerHTML = `<section class="panel-box"><h3>系统与诊断</h3><p>管理员 Token、配置表与扫码服务状态。</p>
+        <div class="panel-row"><input id="tokenInput" type="password" placeholder="管理员 Token" value="${esc(token())}" style="min-width:260px"><button class="btn primary" id="btnTokenSave">保存 Token</button><button class="btn" id="btnReloadCfg">重载配置表</button><button class="btn" id="btnPanelClose">关闭</button></div>
+        <div class="muted" style="margin-top:12px">客户端 ${esc(config.clientVersion || '—')} · TSDK ${esc(config.tsdkVersion || '—')} · 作物 ${(((config.gameConfig) || {}).plants) || 0} 种 · 物品 ${(((config.gameConfig) || {}).items) || 0} 条</div></section>`;
+      $('btnTokenSave').addEventListener('click', () => { saveToken($('tokenInput').value.trim()); refresh(); });
+      $('btnReloadCfg').addEventListener('click', reloadConfig);
+      $('btnPanelClose').addEventListener('click', closePanel);
+    }
   }
 
-  async function pollTask() {
-    clearTimeout(state.taskPollTimer);
-    if (!state.taskId) return;
-    const id = state.taskId;
-    try {
-      const t = await api(`/api/napcat/login/${id}`);
-      if (state.taskId !== id) return;
-      renderTask(t);
-      if (['done', 'failed', 'expired', 'cancelled'].includes(t.status)) {
-        state.taskId = '';
-        refreshStatus();
-        return;
-      }
-    } catch (e) {
-      $('qrUser').textContent = e.message;
-    }
-    state.taskPollTimer = setTimeout(pollTask, 2000);
+  function closePanel() {
+    state.panel = '';
+    $('panelHost').classList.add('hidden');
+    $('panelHost').innerHTML = '';
   }
 
   async function startNapcat(accountId, label) {
-    showError('');
-    if (!token()) { showError('请先填写管理员 Token'); return; }
+    openPanel('qr');
     state.taskMode = accountId ? 'refresh' : 'new';
     state.taskLabel = label || '';
-    setQrPanelVisible(true);
-    $('qrBox').innerHTML = '<div class="placeholder">二维码生成中…</div>';
-    $('qrTitle').textContent = accountId ? `扫码更新 code · ${label}` : '扫码添加新账号';
-    $('qrStatus').textContent = '正在向 NapCat 请求二维码…';
-    $('qrUser').textContent = '';
     try {
-      const t = await api('/api/napcat/login', { method: 'POST', body: { accountId: accountId || '', refresh: true } });
-      state.taskId = t.taskId;
-      renderTask(t);
+      const task = await api('/api/napcat/login', { method: 'POST', body: { accountId: accountId || '', refresh: true } });
+      state.taskId = task.taskId;
+      renderTask(task);
       pollTask();
-    } catch (e) {
-      $('qrBox').innerHTML = '<div class="placeholder">二维码生成失败</div>';
-      $('qrStatus').textContent = e.message;
-      showError(e.message);
+    } catch (error) {
+      $('qrStatus').textContent = error.message;
     }
+  }
+
+  function renderTask(task) {
+    if (task.qrImage) $('qrBox').innerHTML = `<img alt="QQ 登录二维码" src="${esc(task.qrImage)}">`;
+    const status = {
+      waiting_scan: '等待手机 QQ 扫码',
+      scanned: '已扫码，请在手机上确认登录',
+      confirmed: '扫码成功，正在获取登录 code…',
+      done: '登录成功，自动循环已启动',
+      failed: '登录失败',
+      expired: '二维码已过期',
+      cancelled: '已取消',
+    }[task.status] || task.status || '处理中';
+    $('qrStatus').textContent = status;
+    $('qrUser').textContent = task.error || task.message || '';
+    if (task.status === 'done') $('qrBox').innerHTML = '<span style="font-size:48px;color:#2e9e62">✓</span>';
+  }
+
+  async function pollTask() {
+    if (!state.taskId) return;
+    const id = state.taskId;
+    try {
+      const task = await api(`/api/napcat/login/${id}`);
+      if (state.taskId !== id) return;
+      renderTask(task);
+      if (['done', 'failed', 'expired', 'cancelled'].includes(task.status)) {
+        state.taskId = '';
+        refresh();
+        return;
+      }
+    } catch (error) {
+      if ($('qrUser')) $('qrUser').textContent = error.message;
+    }
+    setTimeout(pollTask, 2000);
   }
 
   async function cancelTask() {
-    if (!state.taskId) { setQrPanelVisible(false); return; }
     const id = state.taskId;
     state.taskId = '';
-    clearTimeout(state.taskPollTimer);
-    try { await api(`/api/napcat/login/${id}/cancel`, { method: 'POST', body: {} }); } catch (e) { /* ignore */ }
-    setQrPanelVisible(false);
-    refreshStatus();
+    if (id) { try { await api(`/api/napcat/login/${id}/cancel`, { method: 'POST', body: {} }); } catch (e) { /* ignore */ } }
+    closePanel();
+    refresh();
   }
 
-  // ---------- account actions ----------
-  async function onAccountsClick(event) {
-    const btn = event.target.closest('button[data-action]');
-    if (!btn) return;
-    const card = btn.closest('[data-account]');
-    if (!card) return;
-    const id = card.dataset.account;
-    const action = btn.dataset.action;
-    const acct = (state.status?.accounts || []).find((a) => a.id === id);
-    const label = (acct && (acct.label || acct.name)) || id;
-    try {
-      showError('');
-      if (action === 'qr') {
-        await startNapcat(id, label);
-      } else if (action === 'toggle') {
-        btn.disabled = true;
-        await api(`/api/accounts/${encodeURIComponent(id)}`, { method: 'PATCH', body: { enabled: !(acct && acct.enabled) } });
-        await refreshStatus();
-      } else if (action === 'delete') {
-        if (!confirm(`确定删除账号「${label}」吗？该账号的登录 code 与快照会被移除。`)) return;
-        btn.disabled = true;
-        await api(`/api/accounts/${encodeURIComponent(id)}`, { method: 'DELETE' });
-        await refreshStatus();
-      } else if (action === 'save') {
-        const draft = state.drafts[id] || {};
-        const base = (acct && acct.options) || {};
-        const options = {};
-        ALL_OPTS.forEach(([k]) => { options[k] = Object.prototype.hasOwnProperty.call(draft, k) ? !!draft[k] : !!base[k]; });
-        btn.disabled = true;
-        await api(`/api/accounts/${encodeURIComponent(id)}`, { method: 'PATCH', body: { options } });
-        delete state.drafts[id];
-        btn.textContent = '已保存';
-        await refreshStatus();
-      }
-    } catch (e) {
-      showError(e.message);
-      btn.disabled = false;
-    }
-  }
-
-  function onAccountsChange(event) {
-    const el = event.target.closest && event.target.closest('input[data-opt]');
-    if (!el) return;
-    const card = el.closest('[data-account]');
-    if (!card) return;
-    const id = card.dataset.account;
-    const draft = state.drafts[id] || (state.drafts[id] = {});
-    draft[el.dataset.opt] = el.checked;
-    const acct = (state.status?.accounts || []).find((a) => a.id === id) || {};
-    const opts = acct.options || {};
-    const isOn = (k) => (Object.prototype.hasOwnProperty.call(draft, k) ? !!draft[k] : !!opts[k]);
-    const totalOn = ALL_OPTS.filter(([k]) => isOn(k)).length;
-    const titleEl = card.querySelector('.opt-section-title');
-    if (titleEl) titleEl.textContent = `自动化设置（已开启 ${totalOn}/${ALL_OPTS.length}）`;
-    card.querySelectorAll('[data-zone]').forEach((zoneEl) => {
-      const zone = OPT_ZONES.find((z) => z.key === zoneEl.dataset.zone);
-      if (!zone) return;
-      const keys = zone.sections.flatMap((sec) => sec.items.map((it) => it[0]));
-      const countEl = zoneEl.querySelector('[data-zone-count]');
-      if (countEl) countEl.innerHTML = `已开启 <b>${keys.filter(isOn).length}</b>/${keys.length}`;
-    });
-    const saveBtn = card.querySelector('[data-action="save"]');
-    if (saveBtn) saveBtn.textContent = '保存设置 *';
-    card.classList.add('dirty');
-  }
-
-  async function submitManualAdd() {
+  async function submitManual() {
     const code = $('manualCode').value.trim();
     const label = $('manualLabel').value.trim();
-    if (!code) { showError('请填写登录 code'); return; }
-    $('btnManualAdd').disabled = true;
-    $('btnManualAdd').textContent = '验证并连接中…';
-    showError('');
+    if (!code) { $('manualCode').focus(); return; }
     try {
       await api('/api/accounts', { method: 'POST', body: { code, label } });
-      $('manualCode').value = '';
-      $('manualLabel').value = '';
-      $('manualPanel').classList.remove('show');
-      await refreshStatus();
-    } catch (e) {
-      showError(e.message);
-    } finally {
-      $('btnManualAdd').disabled = false;
-      $('btnManualAdd').textContent = '验证并添加';
+      closePanel();
+      refresh();
+    } catch (error) {
+      alert(error.message);
     }
   }
 
-  async function redeemGiftCodes() {
+  async function redeemGifts() {
     const accountId = $('giftAccount').value;
-    const raw = $('giftCodes').value;
-    const codes = raw.split(/[\n,，、;；]+/).map((s) => s.trim()).filter(Boolean);
-    if (!accountId) { showError('请先添加账号'); return; }
-    if (!codes.length) { showError('请输入口令码'); return; }
-    const btn = $('btnGiftRedeem');
-    btn.disabled = true; btn.textContent = `兑换中…(${codes.length})`;
-    showError('');
-    $('giftResult').innerHTML = '<span class="muted">正在逐个兑换，请稍候…</span>';
+    const codes = $('giftCodes').value.split(/[\n,，、;；]+/).map((item) => item.trim()).filter(Boolean);
+    if (!accountId || !codes.length) return;
+    $('giftResult').innerHTML = '<span class="muted">正在逐个兑换…</span>';
     try {
       const data = await api(`/api/accounts/${encodeURIComponent(accountId)}/giftcode`, { method: 'POST', body: { codes } });
-      const rows = (data.results || []).map((r) => {
-        const rewards = (r.rewards || []).map((it) => `${it.name || ('物品#' + it.id)}×${it.count}`).join('、');
-        const detail = r.ok ? (rewards ? `${r.message}：${rewards}` : r.message) : r.message;
-        return `<div class="gift-row ${r.ok ? 'ok' : 'fail'}">${r.ok ? '✅' : '⚠'} <b>${esc(r.code)}</b> — ${esc(detail)}</div>`;
+      $('giftResult').innerHTML = (data.results || []).map((result) => {
+        const rewards = (result.rewards || []).map((item) => `${item.name || ('物品#' + item.id)}×${item.count}`).join('、');
+        return `<div class="gift-row ${result.ok ? 'ok' : 'fail'}">${result.ok ? '✓' : '⚠'} <b>${esc(result.code)}</b> — ${esc(rewards || result.message)}</div>`;
       }).join('');
-      $('giftResult').innerHTML = rows + `<div class="hint">成功 ${data.successCount || 0} 个，失败 ${data.failedCount || 0} 个</div>`;
-      await refreshStatus();
-    } catch (e) {
-      $('giftResult').innerHTML = '';
-      showError(e.message);
-    } finally {
-      btn.disabled = false; btn.textContent = '开始兑换';
+      refresh();
+    } catch (error) {
+      $('giftResult').innerHTML = `<div class="gift-row fail">${esc(error.message)}</div>`;
     }
   }
 
   async function reloadConfig() {
-    $('btnReloadCfg').disabled = true;
-    try {
-      await api('/api/admin/reload-config', { method: 'POST', body: {} });
-      await refreshStatus();
-    } catch (e) { showError(e.message); }
-    finally { $('btnReloadCfg').disabled = false; }
+    try { await api('/api/admin/reload-config', { method: 'POST', body: {} }); refresh(); } catch (error) { alert(error.message); }
   }
 
-  $('btnToken').addEventListener('click', () => { localStorage.setItem('farm_admin_token', token()); refreshStatus(); });
-  $('token').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('btnToken').click(); });
-  $('btnRefresh').addEventListener('click', refreshStatus);
-  $('btnQrNew').addEventListener('click', () => startNapcat('', ''));
-  $('btnQrCancel').addEventListener('click', cancelTask);
-  $('btnManualToggle').addEventListener('click', () => $('manualPanel').classList.toggle('show'));
-  $('btnGiftToggle').addEventListener('click', () => $('giftPanel').classList.toggle('show'));
-  $('btnGiftRedeem').addEventListener('click', redeemGiftCodes);
-  $('btnManualAdd').addEventListener('click', submitManualAdd);
-  $('btnReloadCfg').addEventListener('click', reloadConfig);
-  $('accounts').addEventListener('click', onAccountsClick);
-  $('accounts').addEventListener('change', onAccountsChange);
+  // ---------- account actions ----------
+  async function togglePause() {
+    const account = currentAccount();
+    if (!account) return;
+    try {
+      await api(`/api/accounts/${encodeURIComponent(account.id)}`, { method: 'PATCH', body: { paused: !account.paused } });
+      refresh();
+    } catch (error) { alert(error.message); }
+  }
 
-  refreshStatus();
+  async function deleteAccount() {
+    const account = currentAccount();
+    if (!account) return;
+    if (!confirm(`确定删除账号「${account.label || account.name || account.id}」吗？`)) return;
+    try {
+      await api(`/api/accounts/${encodeURIComponent(account.id)}`, { method: 'DELETE' });
+      state.accountId = '';
+      refresh();
+    } catch (error) { alert(error.message); }
+  }
+
+  // ---------- wiring ----------
+  $('accountSelect').addEventListener('change', (event) => { state.accountId = event.target.value; refresh(); });
+  $('refreshButton').addEventListener('click', refresh);
+  $('menuButton').addEventListener('click', () => $('accountMenu').classList.toggle('hidden'));
+  $('accountMenu').addEventListener('click', (event) => {
+    const button = event.target.closest('button[data-menu]');
+    if (!button) return;
+    $('accountMenu').classList.add('hidden');
+    const account = currentAccount();
+    switch (button.dataset.menu) {
+      case 'scan': startNapcat(account ? account.id : '', account ? (account.label || account.name) : ''); break;
+      case 'add': openPanel('manual'); break;
+      case 'pause': togglePause(); break;
+      case 'gift': openPanel('gift'); break;
+      case 'system': openPanel('system'); break;
+      case 'delete': deleteAccount(); break;
+      default: break;
+    }
+  });
+  $('appRoot').addEventListener('click', (event) => {
+    const button = event.target.closest('button[data-filter]');
+    if (!button) return;
+    eventFilter = button.dataset.filter;
+    if (state.data) render();
+  });
+  $('btnGateSave').addEventListener('click', () => { saveToken($('gateToken').value.trim()); refresh(); });
+  $('gateToken').addEventListener('keydown', (event) => { if (event.key === 'Enter') $('btnGateSave').click(); });
+  $('brandIcon').innerHTML = icon('leaf', 23);
+  $('refreshButton').innerHTML = icon('refresh', 18);
+  $('menuButton').innerHTML = icon('menu', 18);
+  $('chevron').innerHTML = icon('chevron', 15);
+  document.querySelectorAll('[data-icon]').forEach((el) => { el.innerHTML = icon(el.dataset.icon, 16); });
+  const params = new URLSearchParams(location.search);
+  if (params.get('token')) saveToken(params.get('token'));
+  refresh();
 })();
+
 </script>
 </body>
 </html>

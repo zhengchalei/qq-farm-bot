@@ -1,5 +1,32 @@
 # 更新日志
 
+## 2027-01-01
+
+### 任务补全、分享、土地/牧场/餐厅升级
+- **任务与进度**：
+  - 新增 `TaskService.ClientReportProgress`，自动补齐 `cond_type=15/25` 的客户端上报类成长任务（如“打开好友面板”），再刷新任务列表领取奖励。
+  - 修正任务场景过滤：农场（types 0-3）、牧场/家园（4/5/6）、餐厅（7/8/9 或 0）互不串领；牧场任务同时补领活跃奖励，餐厅任务也走同一领取/上报流程。
+- **分享**：
+  - 「每日分享礼包」`doDailyShare`：自动 `CheckCanShare → ReportShare(1/42) → ClaimShareReward(true)`，每日一次，失败 10 分钟退避。
+  - 「牧场每日分享礼包」`doRanchShare`：在牧场场景内按 `share_id=102 / doc_id=2101` 上报并领取，校验 `share_infos[102]` 状态。
+  - 「分享活动奖励」`doShareReward`：从活动树动态发现 ShareReward 活动（当前「雪乡围炉-有福同享」），自动完成首次分享（兼容新版礼包 `item_uid/item_id`）、每日奖励和可领档位奖励；活动列表标记为已自动化。
+- **土地升级/解锁**：`doLandUnlock` / `doLandUpgrade` 按服务端 `could_unlock/could_upgrade` 标记自动调用 `UnlockLand` / `UpgradeLand`，失败进入 10 分钟冷却，成功后刷新土地列表再规划种植。
+- **牧场升级**：新增官方配置 `gameConfig/ranch/MCFacilityConfig.json` 与 `BigFarmLevel.json`。`doRanchUpgrade` 自动激活待解锁棚/培育所、完成到期升级，并按等级/条件用金券升级主城、窝、棚、牧草机（仅允许消耗金券 1007，不花点券/钻石）。
+- **餐厅研发**：`doRestaurantResearch` 自动试配并研发可研究主菜菜谱（`TrialRecipe` / `ResearchRecipe`），只消耗美食金币并保留 10000 储备；`RestaurantDishes.json` 补充菜谱食材池。
+- **餐厅进阶自动化**：
+  - 「自动雇佣员工」`doRestaurantHire`：按餐厅布局灶台数（`18020001*`）计算厨师/服务员/安保目标人数，自动调整在岗岗位并雇佣可负担的 NPC 候选人（只雇佣 source=1 NPC，不雇佣好友）；只消耗美食金币并保留 10000 储备，每轮最多 2 人。
+  - 「自动偷师」`doRestaurantStudy`：自动召回已完成偷师并结清学费（只允许美食金币 1034，非金币/钻石学费跳过并提示）；无进行中任务时依次进入好友餐厅读取可学菜品并派遣，优先主菜/高等级/高熟练度/低学费，进入好友餐厅后始终离场。
+  - 「摆放道具」`doRestaurantDecor`：自动使用餐厅背包中的装饰道具（大麦 6021 / 满堂红 6022 / 彩蝶迎宾 6023，对应 `use_config_id` 602106/602206/602306）和外卖道具（80041/80042/80043，config 27/28/29）。
+  - 「餐厅活动奖励」`doRestaurantActivity`：在场景 3 活动树中领取「开业大吉」任务/阶段奖励（Operate cmd 82/83）与「爆单计划」成长基金奖励（cmd 76，失败回退逐档领取）。
+  - 餐厅清理开关同时清理社交物品（`CleanSocialItems`）；餐厅商城福利改为通过 `GetMallProfiles(scene=3)` 遍历页签领取免费每日福利，并支持领取 `share_status=2` 的开业分享。
+- **客户端 / TSDK 更新**：默认客户端版本升级为 `1.19.0.2_20261228`，TSDK 升级为 `v3.9.0.1798376485`（sha256 `354e69c49b7cfba706229a0adfd8aca46c235120d537913980670931c25d43d6`，161051 字节），同步更新 `src/config.js`、`cmd/farmd`/`cmd/farmprobe` 与测试。
+- **控制台重构（状态优先）**：
+  - 首屏改为「今日战果」（金币 / 点券 / 金豆豆 / 美食金币当前值与今日净变化、自动动作数、24 小时 SVG 面积趋势），其次是健康状态 + 需要关注、接下来事件、三大场景状态示意图、活动与结构化动作流。
+  - 三大场景改为 SVG 状态示意图：农场 24 块土地矩阵、牧场 12 只动物生产看板、餐厅菜品库存 / 员工配比 / 订单与偷师看板；不再使用逐项开关。
+  - `/api/status` 新增 `ranch`、`restaurant`、`today`、`nextEvents`、`health`、`attention`、`events` 与农田 `farm.details`；活动新增 `scene`（farm / ranch / restaurant）。
+  - 新增账号级 `paused`（暂停全部自动化），`PATCH /api/accounts/{id}` 支持 `{"paused":true}`；逐项开关仍保留在 API 中以兼容旧数据，但控制台不再展示。
+- 控制台与账号开关升级到 optionsVersion 14，旧账号自动开启上述新开关并保留后续手动修改。
+
 ## 2026-12-30
 
 ### 背包自动出售（农场 / 牧场 / 餐厅）

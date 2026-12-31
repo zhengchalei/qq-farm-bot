@@ -180,12 +180,13 @@ func (h *APIHandler) handleUpdateAccount(w http.ResponseWriter, r *http.Request)
 		Label    *string         `json:"label"`
 		UIN      *string         `json:"uin"`
 		Options  *AccountOptions `json:"options"`
+		Paused   *bool           `json:"paused"`
 	}
 	if err := decodeBody(r, &body); err != nil {
 		writeError(w, http.StatusBadRequest, err)
 		return
 	}
-	patch := AccountPatch{Enabled: body.Enabled, Strategy: body.Strategy, Label: body.Label, UIN: body.UIN, Options: body.Options}
+	patch := AccountPatch{Enabled: body.Enabled, Strategy: body.Strategy, Label: body.Label, UIN: body.UIN, Options: body.Options, Paused: body.Paused}
 	account, err := h.mgr.UpdateAccount(id, patch)
 	if err != nil {
 		writeError(w, http.StatusBadRequest, err)

@@ -84,6 +84,7 @@ type AccountPatch struct {
 	Label    *string
 	UIN      *string
 	Options  *AccountOptions
+	Paused   *bool
 }
 
 // Manager owns persisted accounts, their workers, game tables, NapCat tasks, and global logs.
@@ -290,6 +291,27 @@ func normalizeAccount(account *Account) {
 		account.Options.DoRanchSell = true
 		account.Options.DoRestaurantSell = true
 		account.OptionsVersion = 12
+	}
+	if account.OptionsVersion < 13 {
+		// Version 12 accounts predate land management, daily share rewards, ranch upgrades
+		// and restaurant recipe research. Enable them by default; explicit edits persist.
+		account.Options.DoLandUnlock = true
+		account.Options.DoLandUpgrade = true
+		account.Options.DoDailyShare = true
+		account.Options.DoRanchShare = true
+		account.Options.DoShareReward = true
+		account.Options.DoRanchUpgrade = true
+		account.Options.DoRestaurantResearch = true
+		account.OptionsVersion = 13
+	}
+	if account.OptionsVersion < 14 {
+		// Version 13 accounts predate restaurant advanced automation: enable staff hiring,
+		// study, decor/takeout item use and restaurant activity reward claims by default.
+		account.Options.DoRestaurantHire = true
+		account.Options.DoRestaurantStudy = true
+		account.Options.DoRestaurantDecor = true
+		account.Options.DoRestaurantActivity = true
+		account.OptionsVersion = 14
 	}
 	if account.CreatedAt.IsZero() {
 		account.CreatedAt = time.Now()
@@ -832,6 +854,9 @@ func (m *Manager) UpdateAccount(id string, patch AccountPatch) (*Account, error)
 	}
 	if patch.Options != nil {
 		account.Options = *patch.Options
+	}
+	if patch.Paused != nil {
+		account.Paused = *patch.Paused
 	}
 	if patch.Enabled != nil {
 		account.Enabled = *patch.Enabled

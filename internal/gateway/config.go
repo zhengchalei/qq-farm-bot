@@ -16,7 +16,7 @@ import (
 // Gateway defaults mirrored from the verified reference client for client 1.18.x.
 const (
 	DefaultServerURL         = "wss://gate-obt.nqf.qq.com/prod/ws"
-	DefaultClientVersion     = "1.18.2.25_20261218"
+	DefaultClientVersion     = "1.19.0.2_20261228"
 	DefaultPlatform          = "qq"
 	DefaultOS                = "iOS"
 	DefaultHeartbeatInterval = 25 * time.Second

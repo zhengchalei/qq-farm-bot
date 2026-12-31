@@ -18,8 +18,8 @@ func testConfig(t *testing.T) Config {
 	}
 	return Config{
 		WasmPath:              wasm,
-		Version:               "v3.9.0.1797539261",
-		SHA256:                "788149d355a1e16252cc38e6f1cbad2af1a8b2ea56aa43288348d2138e66a60a",
+		Version:               "v3.9.0.1798376485",
+		SHA256:                "354e69c49b7cfba706229a0adfd8aca46c235120d537913980670931c25d43d6",
 		AppID:                 "1112386029",
 		GameID:                3167,
 		AppKey:                "0",

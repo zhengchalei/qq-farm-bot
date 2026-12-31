@@ -41,6 +41,80 @@ func GetMallGoods(c *gateway.Client, slotType int32, manualOpen bool, sceneID in
 	return reply.GetGoodsList(), nil
 }
 
+// GetMallProfiles reads the scene's mall tabs (mall_type values map to slot types).
+func GetMallProfiles(c *gateway.Client, sceneID int32) ([]*pb.MallProfile, error) {
+	reply := &pb.GetMallProfilesReply{}
+	req := &pb.GetMallProfilesRequest{GlobalSceneId: sceneID}
+	if err := call(c, MallService, "GetMallProfiles", req, reply); err != nil {
+		return nil, err
+	}
+	return reply.GetMallProfiles(), nil
+}
+
+// restaurantMallSlotType maps a mall profile's mall_type to the restaurant slot type.
+func restaurantMallSlotType(mallType int32) int32 {
+	switch mallType {
+	case 8, 1, 6:
+		return 8
+	case 9, 5, 7:
+		return 9
+	default:
+		return 0
+	}
+}
+
+// restaurantMallSlots returns unique restaurant mall slots from profiles, defaulting to 8/9.
+func restaurantMallSlots(profiles []*pb.MallProfile) []int32 {
+	seen := map[int32]bool{}
+	out := make([]int32, 0, 2)
+	for _, p := range profiles {
+		if p == nil {
+			continue
+		}
+		slot := restaurantMallSlotType(p.GetMallType())
+		if slot == 0 || seen[slot] {
+			continue
+		}
+		seen[slot] = true
+		out = append(out, slot)
+	}
+	if len(out) == 0 {
+		return []int32{8, 9}
+	}
+	return out
+}
+
+// restaurantFreeDailyGifts extends freeDailyGifts with share-ready opening-share gifts
+// (share_only with share_status=2).
+func restaurantFreeDailyGifts(goods []*pb.MallGoods) []*pb.MallGoods {
+	out := freeDailyGifts(goods)
+	seen := map[int64]bool{}
+	for _, g := range out {
+		seen[g.GetGoodsId()] = true
+	}
+	for _, g := range goods {
+		if g == nil || g.GetGoodsId() <= 0 || seen[g.GetGoodsId()] {
+			continue
+		}
+		share := g.GetShare()
+		if share == nil || !share.GetShareOnly() || share.GetShareStatus() != 2 {
+			continue
+		}
+		if !g.GetIsFree() || g.GetAdOnly() || g.GetIsOwned() || len(g.GetRewardItems()) == 0 {
+			continue
+		}
+		if price := g.GetPrice(); price != nil && price.GetCount() != 0 {
+			continue
+		}
+		if g.GetDiscountPrice() != 0 || purchaseLimitExhausted(g.GetPurchaseLimit()) {
+			continue
+		}
+		seen[g.GetGoodsId()] = true
+		out = append(out, g)
+	}
+	return out
+}
+
 // PurchaseMallGoods buys count units of one mall goods entry.
 func PurchaseMallGoods(c *gateway.Client, goodsID, count int64) (*pb.PurchaseResponse, error) {
 	reply := &pb.PurchaseResponse{}

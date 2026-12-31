@@ -28,6 +28,7 @@ const (
 	RestaurantOrderService  = "gamepb.restaurantpb.RestaurantOrderService"
 	RestaurantStaffService  = "gamepb.restaurantpb.RestaurantStaffService"
 	RestaurantSocialService = "gamepb.restaurantpb.RestaurantSocialService"
+	RestaurantStudyService  = "gamepb.restaurantpb.RestaurantStudyService"
 
 	restaurantSceneID     int32 = 3
 	restaurantCoinID      int64 = 1034
@@ -39,12 +40,15 @@ const (
 
 // restaurantDish is one entry of gameConfig/RestaurantDishes.json.
 type restaurantDish struct {
-	Name         string `json:"name"`
-	Type         string `json:"type"` // "main" or "side"
-	Level        int64  `json:"level"`
-	Cost         int64  `json:"cost"`
-	Profit       int64  `json:"profit"`
-	ResearchCost int64  `json:"researchCost"`
+	Name         string   `json:"name"`
+	Type         string   `json:"type"` // "main" or "side"
+	Level        int64    `json:"level"`
+	Cost         int64    `json:"cost"`
+	Profit       int64    `json:"profit"`
+	ResearchCost int64    `json:"researchCost"`
+	Ingredients  []uint32 `json:"ingredients"`
+	CuisineID    int64    `json:"cuisineId"`
+	Cond         string   `json:"cond"`
 }
 
 // restaurantDishCatalog is the dish master table used for menu placement and restock budgeting.
@@ -100,7 +104,9 @@ func (a *Automation) restaurantDishCatalogForTick() *restaurantDishCatalog {
 // restaurantPatrolNeeded reports whether any restaurant chore switch is enabled.
 func (a *Automation) restaurantPatrolNeeded() bool {
 	return a.opts.DoRestaurantClean || a.opts.DoRestaurantOrders || a.opts.DoRestaurantRestock ||
-		a.opts.DoRestaurantPlace || a.opts.DoRestaurantStaff || a.opts.DoRestaurantTasks || a.opts.DoRestaurantGifts
+		a.opts.DoRestaurantPlace || a.opts.DoRestaurantStaff || a.opts.DoRestaurantTasks || a.opts.DoRestaurantGifts ||
+		a.opts.DoRestaurantResearch || a.opts.DoRestaurantHire || a.opts.DoRestaurantStudy ||
+		a.opts.DoRestaurantDecor || a.opts.DoRestaurantActivity
 }
 
 // GetRestaurant reads the player's own restaurant state.
@@ -481,6 +487,18 @@ func (a *Automation) patrolRestaurant() {
 		}
 	}
 
+	// 1.5. Clean social items placed in our own restaurant.
+	if a.opts.DoRestaurantClean && len(rest.GetSocial().GetSocialItems()) > 0 {
+		cleanReply, cerr := CleanRestaurantSocialItems(a.client)
+		if cerr != nil {
+			a.logger.Debugf("餐厅：清理社交物品失败：%v", cerr)
+		} else if n := cleanReply.GetCleanedCount(); n > 0 {
+			actions = append(actions, fmt.Sprintf("清理社交物品%d", n))
+			a.logger.Infof("餐厅：清理社交物品 %d 件", n)
+			time.Sleep(restaurantStepDelay)
+		}
+	}
+
 	// 2. Check out due orders (max six per round).
 	if a.opts.DoRestaurantOrders {
 		nowMs := a.client.ServerNowSec() * 1000
@@ -521,12 +539,14 @@ func (a *Automation) patrolRestaurant() {
 
 	slots := flattenRestaurantSlots(rest.GetDishSlots())
 
+	var recipeOverview *rpb.RecipeProgressOverview
 	// 3. Fill empty slots / upgrade active slots with better dishes.
 	if a.opts.DoRestaurantPlace && cat != nil {
 		overview, rerr := GetAllRecipeProgress(a.client)
 		if rerr != nil {
 			a.logger.Debugf("餐厅：读取菜谱进度失败：%v", rerr)
 		} else {
+			recipeOverview = overview
 			plan := restaurantPlacementPlan(slots, overview.GetRecipes(), rest.GetProfile().GetLevel(), cat, true, true)
 			for _, item := range plan {
 				if _, derr := ReplaceRestaurantDish(a.client, item.SlotID, item.DishID); derr != nil {
@@ -543,6 +563,20 @@ func (a *Automation) patrolRestaurant() {
 					slots = flattenRestaurantSlots(rest.GetDishSlots())
 				}
 			}
+		}
+	}
+
+	// 3.5. Trial and research researchable main dishes.
+	if a.opts.DoRestaurantResearch && cat != nil {
+		if recipeOverview == nil {
+			if overview, rerr := GetAllRecipeProgress(a.client); rerr == nil {
+				recipeOverview = overview
+			} else {
+				a.logger.Debugf("餐厅：读取菜谱进度失败：%v", rerr)
+			}
+		}
+		if recipeOverview != nil && a.maybeResearchRestaurantRecipes(rest.GetProfile().GetLevel(), cat, recipeOverview) {
+			actions = append(actions, "研发菜谱")
 		}
 	}
 
@@ -673,42 +707,38 @@ func (a *Automation) patrolRestaurant() {
 		}
 	}
 
-	// 6. Claim completed restaurant tasks (TaskService with global_scene_id=3).
+	// 5.5. Rebalance staff roles and hire affordable NPCs for vacant roles.
+	if a.opts.DoRestaurantHire {
+		actions = append(actions, a.runRestaurantHireStep(rest)...)
+	}
+
+	// 6. Complete and claim restaurant tasks (TaskService with global_scene_id=3).
 	if a.opts.DoRestaurantTasks {
 		if info, terr := GetTaskInfo(a.client, restaurantSceneID); terr != nil {
 			a.logger.Debugf("餐厅任务：读取任务失败：%v", terr)
-		} else {
-			claimed := 0
-			for _, task := range collectClaimableTasks(info, false) {
-				reply, _, cerr := a.claimOneTask(task)
-				if cerr != nil {
-					a.logger.Warnf("餐厅任务：领取「%s」失败：%v", taskDesc(task), cerr)
-					continue
-				}
-				claimed++
-				rewards := a.formatTravelRewards(reply.GetItems())
-				if rewards != "" {
-					a.logger.Infof("餐厅任务：领取「%s」→ %s", taskDesc(task), rewards)
-				} else {
-					a.logger.Infof("餐厅任务：领取「%s」", taskDesc(task))
-				}
-				time.Sleep(restaurantStepDelay)
-			}
-			if claimed > 0 {
-				actions = append(actions, fmt.Sprintf("餐厅任务%d", claimed))
-			}
+		} else if claimed := a.claimRestaurantTasks(info); claimed > 0 {
+			actions = append(actions, fmt.Sprintf("餐厅任务%d", claimed))
 		}
 	}
 
-	// 7. Claim free daily gifts from the restaurant mall (slots 8 and 9, scene 3).
+	// 6.5. Claim 开业大吉 / 爆单计划 activity rewards.
+	if a.opts.DoRestaurantActivity {
+		actions = append(actions, a.runRestaurantActivityStep()...)
+	}
+
+	// 7. Claim free daily gifts / share-ready opening share from all restaurant mall tabs.
 	if a.opts.DoRestaurantGifts {
-		for _, slot := range []int32{8, 9} {
-			goods, gerr := GetMallGoods(a.client, slot, false, restaurantSceneID)
+		profiles, perr := GetMallProfiles(a.client, restaurantSceneID)
+		if perr != nil {
+			a.logger.Debugf("餐厅商城：读取商城页签失败，使用默认槽位 8/9：%v", perr)
+		}
+		for _, slot := range restaurantMallSlots(profiles) {
+			goods, gerr := GetMallGoods(a.client, slot, true, restaurantSceneID)
 			if gerr != nil {
 				a.logger.Debugf("餐厅商城：读取槽位 %d 失败：%v", slot, gerr)
 				continue
 			}
-			for _, g := range freeDailyGifts(goods) {
+			for _, g := range restaurantFreeDailyGifts(goods) {
 				name := strings.TrimSpace(g.GetName())
 				if name == "" {
 					name = "免费礼包"
@@ -736,10 +766,23 @@ func (a *Automation) patrolRestaurant() {
 		}
 	}
 
-	// 8. Sell sellable items from the restaurant bag (server show.sells metadata).
+	// 8. Use decor/takeout items from the restaurant bag in our own restaurant.
+	if a.opts.DoRestaurantDecor {
+		actions = append(actions, a.runRestaurantDecorStep()...)
+	}
+
+	// 9. Sell sellable items from the restaurant bag (server show.sells metadata).
 	if n := a.maybeSellRestaurantItems(); n > 0 {
 		actions = append(actions, fmt.Sprintf("餐厅出售%d", n))
 	}
+
+	// 10. Recall finished study tasks and dispatch a new learnable dish.
+	if a.opts.DoRestaurantStudy {
+		actions = append(actions, a.runRestaurantStudyStep(rest.GetProfile().GetLevel(), cat)...)
+	}
+
+	// Publish a structured restaurant overview for the status-first console.
+	a.captureRestaurantStatus(rest, cat)
 
 	if len(actions) > 0 {
 		a.logger.Infof("餐厅巡查：%s", strings.Join(actions, " / "))

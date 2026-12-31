@@ -295,8 +295,8 @@ func main() {
 		log.Fatal("missing --code")
 	}
 	rt := tsdk.New(tsdk.Config{
-		WasmPath: *tsdkPath, Version: "v3.9.0.1793764291",
-		SHA256: "253033edbfa7bde60de71f198d207cc862b0db479ab843ec61099e1f24360165",
+		WasmPath: *tsdkPath, Version: "v3.9.0.1798376485",
+		SHA256: "354e69c49b7cfba706229a0adfd8aca46c235120d537913980670931c25d43d6",
 		AppID:  "1112386029", GameID: 3167, AppKey: "0", DataDir: *dataDir,
 		Logger: logx.New("tsdk"), DisableNetworkReports: true,
 	})

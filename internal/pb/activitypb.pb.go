@@ -2568,6 +2568,9 @@ type OperateRequest struct {
 	ShareRewardShare                 *ShareRewardShareReq                 `protobuf:"bytes,153,opt,name=share_reward_share,json=shareRewardShare,proto3" json:"share_reward_share,omitempty"`
 	ShareRewardClaimMilestones       *ShareRewardClaimMilestonesReq       `protobuf:"bytes,154,opt,name=share_reward_claim_milestones,json=shareRewardClaimMilestones,proto3" json:"share_reward_claim_milestones,omitempty"`
 	ShareRewardClaimDaily            *ShareRewardClaimDailyReq            `protobuf:"bytes,157,opt,name=share_reward_claim_daily,json=shareRewardClaimDaily,proto3" json:"share_reward_claim_daily,omitempty"`
+	TaskClaim                        *TaskClaimReq                        `protobuf:"bytes,182,opt,name=task_claim,json=taskClaim,proto3" json:"task_claim,omitempty"`
+	TaskTierClaim                    *TaskTierClaimReq                    `protobuf:"bytes,183,opt,name=task_tier_claim,json=taskTierClaim,proto3" json:"task_tier_claim,omitempty"`
+	GrowthFundClaim                  *GrowthFundClaimReq                  `protobuf:"bytes,200,opt,name=growth_fund_claim,json=growthFundClaim,proto3" json:"growth_fund_claim,omitempty"`
 	unknownFields                    protoimpl.UnknownFields
 	sizeCache                        protoimpl.SizeCache
 }
@@ -2759,6 +2762,27 @@ func (x *OperateRequest) GetShareRewardClaimMilestones() *ShareRewardClaimMilest
 func (x *OperateRequest) GetShareRewardClaimDaily() *ShareRewardClaimDailyReq {
 	if x != nil {
 		return x.ShareRewardClaimDaily
+	}
+	return nil
+}
+
+func (x *OperateRequest) GetTaskClaim() *TaskClaimReq {
+	if x != nil {
+		return x.TaskClaim
+	}
+	return nil
+}
+
+func (x *OperateRequest) GetTaskTierClaim() *TaskTierClaimReq {
+	if x != nil {
+		return x.TaskTierClaim
+	}
+	return nil
+}
+
+func (x *OperateRequest) GetGrowthFundClaim() *GrowthFundClaimReq {
+	if x != nil {
+		return x.GrowthFundClaim
 	}
 	return nil
 }
@@ -4368,6 +4392,986 @@ func (x *QixiGiftInfo) GetRule() *QixiGiftRule {
 	return nil
 }
 
+type ActivityTaskInfo struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	TaskId        int64                  `protobuf:"varint,1,opt,name=task_id,json=taskId,proto3" json:"task_id,omitempty"`
+	Progress      int64                  `protobuf:"varint,2,opt,name=progress,proto3" json:"progress,omitempty"`
+	Target        int64                  `protobuf:"varint,3,opt,name=target,proto3" json:"target,omitempty"`
+	Status        int32                  `protobuf:"varint,4,opt,name=status,proto3" json:"status,omitempty"`
+	Reward        []*Item                `protobuf:"bytes,5,rep,name=reward,proto3" json:"reward,omitempty"`
+	Desc          string                 `protobuf:"bytes,6,opt,name=desc,proto3" json:"desc,omitempty"`
+	UnlockDay     int64                  `protobuf:"varint,7,opt,name=unlock_day,json=unlockDay,proto3" json:"unlock_day,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ActivityTaskInfo) Reset() {
+	*x = ActivityTaskInfo{}
+	mi := &file_activitypb_proto_msgTypes[68]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ActivityTaskInfo) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ActivityTaskInfo) ProtoMessage() {}
+
+func (x *ActivityTaskInfo) ProtoReflect() protoreflect.Message {
+	mi := &file_activitypb_proto_msgTypes[68]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ActivityTaskInfo.ProtoReflect.Descriptor instead.
+func (*ActivityTaskInfo) Descriptor() ([]byte, []int) {
+	return file_activitypb_proto_rawDescGZIP(), []int{68}
+}
+
+func (x *ActivityTaskInfo) GetTaskId() int64 {
+	if x != nil {
+		return x.TaskId
+	}
+	return 0
+}
+
+func (x *ActivityTaskInfo) GetProgress() int64 {
+	if x != nil {
+		return x.Progress
+	}
+	return 0
+}
+
+func (x *ActivityTaskInfo) GetTarget() int64 {
+	if x != nil {
+		return x.Target
+	}
+	return 0
+}
+
+func (x *ActivityTaskInfo) GetStatus() int32 {
+	if x != nil {
+		return x.Status
+	}
+	return 0
+}
+
+func (x *ActivityTaskInfo) GetReward() []*Item {
+	if x != nil {
+		return x.Reward
+	}
+	return nil
+}
+
+func (x *ActivityTaskInfo) GetDesc() string {
+	if x != nil {
+		return x.Desc
+	}
+	return ""
+}
+
+func (x *ActivityTaskInfo) GetUnlockDay() int64 {
+	if x != nil {
+		return x.UnlockDay
+	}
+	return 0
+}
+
+type TaskTierInfo struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	TierId        int64                  `protobuf:"varint,1,opt,name=tier_id,json=tierId,proto3" json:"tier_id,omitempty"`
+	Threshold     int64                  `protobuf:"varint,2,opt,name=threshold,proto3" json:"threshold,omitempty"`
+	Reward        []*Item                `protobuf:"bytes,3,rep,name=reward,proto3" json:"reward,omitempty"`
+	Status        int32                  `protobuf:"varint,4,opt,name=status,proto3" json:"status,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *TaskTierInfo) Reset() {
+	*x = TaskTierInfo{}
+	mi := &file_activitypb_proto_msgTypes[69]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TaskTierInfo) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TaskTierInfo) ProtoMessage() {}
+
+func (x *TaskTierInfo) ProtoReflect() protoreflect.Message {
+	mi := &file_activitypb_proto_msgTypes[69]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TaskTierInfo.ProtoReflect.Descriptor instead.
+func (*TaskTierInfo) Descriptor() ([]byte, []int) {
+	return file_activitypb_proto_rawDescGZIP(), []int{69}
+}
+
+func (x *TaskTierInfo) GetTierId() int64 {
+	if x != nil {
+		return x.TierId
+	}
+	return 0
+}
+
+func (x *TaskTierInfo) GetThreshold() int64 {
+	if x != nil {
+		return x.Threshold
+	}
+	return 0
+}
+
+func (x *TaskTierInfo) GetReward() []*Item {
+	if x != nil {
+		return x.Reward
+	}
+	return nil
+}
+
+func (x *TaskTierInfo) GetStatus() int32 {
+	if x != nil {
+		return x.Status
+	}
+	return 0
+}
+
+type ActivityBodyTask struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Tasks         []*ActivityTaskInfo    `protobuf:"bytes,1,rep,name=tasks,proto3" json:"tasks,omitempty"`
+	TierPoints    int64                  `protobuf:"varint,2,opt,name=tier_points,json=tierPoints,proto3" json:"tier_points,omitempty"`
+	Tiers         []*TaskTierInfo        `protobuf:"bytes,3,rep,name=tiers,proto3" json:"tiers,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ActivityBodyTask) Reset() {
+	*x = ActivityBodyTask{}
+	mi := &file_activitypb_proto_msgTypes[70]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ActivityBodyTask) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ActivityBodyTask) ProtoMessage() {}
+
+func (x *ActivityBodyTask) ProtoReflect() protoreflect.Message {
+	mi := &file_activitypb_proto_msgTypes[70]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ActivityBodyTask.ProtoReflect.Descriptor instead.
+func (*ActivityBodyTask) Descriptor() ([]byte, []int) {
+	return file_activitypb_proto_rawDescGZIP(), []int{70}
+}
+
+func (x *ActivityBodyTask) GetTasks() []*ActivityTaskInfo {
+	if x != nil {
+		return x.Tasks
+	}
+	return nil
+}
+
+func (x *ActivityBodyTask) GetTierPoints() int64 {
+	if x != nil {
+		return x.TierPoints
+	}
+	return 0
+}
+
+func (x *ActivityBodyTask) GetTiers() []*TaskTierInfo {
+	if x != nil {
+		return x.Tiers
+	}
+	return nil
+}
+
+type TaskClaimReq struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	TaskId        int64                  `protobuf:"varint,1,opt,name=task_id,json=taskId,proto3" json:"task_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *TaskClaimReq) Reset() {
+	*x = TaskClaimReq{}
+	mi := &file_activitypb_proto_msgTypes[71]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TaskClaimReq) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TaskClaimReq) ProtoMessage() {}
+
+func (x *TaskClaimReq) ProtoReflect() protoreflect.Message {
+	mi := &file_activitypb_proto_msgTypes[71]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TaskClaimReq.ProtoReflect.Descriptor instead.
+func (*TaskClaimReq) Descriptor() ([]byte, []int) {
+	return file_activitypb_proto_rawDescGZIP(), []int{71}
+}
+
+func (x *TaskClaimReq) GetTaskId() int64 {
+	if x != nil {
+		return x.TaskId
+	}
+	return 0
+}
+
+type TaskClaimRsp struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	ClaimedTaskIds []int64                `protobuf:"varint,1,rep,packed,name=claimed_task_ids,json=claimedTaskIds,proto3" json:"claimed_task_ids,omitempty"`
+	Awards         []*Item                `protobuf:"bytes,2,rep,name=awards,proto3" json:"awards,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *TaskClaimRsp) Reset() {
+	*x = TaskClaimRsp{}
+	mi := &file_activitypb_proto_msgTypes[72]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TaskClaimRsp) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TaskClaimRsp) ProtoMessage() {}
+
+func (x *TaskClaimRsp) ProtoReflect() protoreflect.Message {
+	mi := &file_activitypb_proto_msgTypes[72]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TaskClaimRsp.ProtoReflect.Descriptor instead.
+func (*TaskClaimRsp) Descriptor() ([]byte, []int) {
+	return file_activitypb_proto_rawDescGZIP(), []int{72}
+}
+
+func (x *TaskClaimRsp) GetClaimedTaskIds() []int64 {
+	if x != nil {
+		return x.ClaimedTaskIds
+	}
+	return nil
+}
+
+func (x *TaskClaimRsp) GetAwards() []*Item {
+	if x != nil {
+		return x.Awards
+	}
+	return nil
+}
+
+type TaskTierClaimReq struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	TierId        int64                  `protobuf:"varint,1,opt,name=tier_id,json=tierId,proto3" json:"tier_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *TaskTierClaimReq) Reset() {
+	*x = TaskTierClaimReq{}
+	mi := &file_activitypb_proto_msgTypes[73]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TaskTierClaimReq) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TaskTierClaimReq) ProtoMessage() {}
+
+func (x *TaskTierClaimReq) ProtoReflect() protoreflect.Message {
+	mi := &file_activitypb_proto_msgTypes[73]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TaskTierClaimReq.ProtoReflect.Descriptor instead.
+func (*TaskTierClaimReq) Descriptor() ([]byte, []int) {
+	return file_activitypb_proto_rawDescGZIP(), []int{73}
+}
+
+func (x *TaskTierClaimReq) GetTierId() int64 {
+	if x != nil {
+		return x.TierId
+	}
+	return 0
+}
+
+type TaskTierClaimRsp struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	ClaimedTierIds []int64                `protobuf:"varint,1,rep,packed,name=claimed_tier_ids,json=claimedTierIds,proto3" json:"claimed_tier_ids,omitempty"`
+	Awards         []*Item                `protobuf:"bytes,2,rep,name=awards,proto3" json:"awards,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *TaskTierClaimRsp) Reset() {
+	*x = TaskTierClaimRsp{}
+	mi := &file_activitypb_proto_msgTypes[74]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TaskTierClaimRsp) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TaskTierClaimRsp) ProtoMessage() {}
+
+func (x *TaskTierClaimRsp) ProtoReflect() protoreflect.Message {
+	mi := &file_activitypb_proto_msgTypes[74]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TaskTierClaimRsp.ProtoReflect.Descriptor instead.
+func (*TaskTierClaimRsp) Descriptor() ([]byte, []int) {
+	return file_activitypb_proto_rawDescGZIP(), []int{74}
+}
+
+func (x *TaskTierClaimRsp) GetClaimedTierIds() []int64 {
+	if x != nil {
+		return x.ClaimedTierIds
+	}
+	return nil
+}
+
+func (x *TaskTierClaimRsp) GetAwards() []*Item {
+	if x != nil {
+		return x.Awards
+	}
+	return nil
+}
+
+type GrowthFundConditionView struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Type          string                 `protobuf:"bytes,1,opt,name=type,proto3" json:"type,omitempty"`
+	CurrentValue  int64                  `protobuf:"varint,2,opt,name=current_value,json=currentValue,proto3" json:"current_value,omitempty"`
+	TargetValue   int64                  `protobuf:"varint,3,opt,name=target_value,json=targetValue,proto3" json:"target_value,omitempty"`
+	Reached       bool                   `protobuf:"varint,4,opt,name=reached,proto3" json:"reached,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GrowthFundConditionView) Reset() {
+	*x = GrowthFundConditionView{}
+	mi := &file_activitypb_proto_msgTypes[75]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GrowthFundConditionView) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GrowthFundConditionView) ProtoMessage() {}
+
+func (x *GrowthFundConditionView) ProtoReflect() protoreflect.Message {
+	mi := &file_activitypb_proto_msgTypes[75]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GrowthFundConditionView.ProtoReflect.Descriptor instead.
+func (*GrowthFundConditionView) Descriptor() ([]byte, []int) {
+	return file_activitypb_proto_rawDescGZIP(), []int{75}
+}
+
+func (x *GrowthFundConditionView) GetType() string {
+	if x != nil {
+		return x.Type
+	}
+	return ""
+}
+
+func (x *GrowthFundConditionView) GetCurrentValue() int64 {
+	if x != nil {
+		return x.CurrentValue
+	}
+	return 0
+}
+
+func (x *GrowthFundConditionView) GetTargetValue() int64 {
+	if x != nil {
+		return x.TargetValue
+	}
+	return 0
+}
+
+func (x *GrowthFundConditionView) GetReached() bool {
+	if x != nil {
+		return x.Reached
+	}
+	return false
+}
+
+type GrowthFundTierView struct {
+	state         protoimpl.MessageState     `protogen:"open.v1"`
+	TierId        int32                      `protobuf:"varint,1,opt,name=tier_id,json=tierId,proto3" json:"tier_id,omitempty"`
+	Conditions    []*GrowthFundConditionView `protobuf:"bytes,2,rep,name=conditions,proto3" json:"conditions,omitempty"`
+	Reward        []*Item                    `protobuf:"bytes,3,rep,name=reward,proto3" json:"reward,omitempty"`
+	State         int32                      `protobuf:"varint,4,opt,name=state,proto3" json:"state,omitempty"`
+	FreeReward    []*Item                    `protobuf:"bytes,5,rep,name=free_reward,json=freeReward,proto3" json:"free_reward,omitempty"`
+	FreeClaimed   bool                       `protobuf:"varint,6,opt,name=free_claimed,json=freeClaimed,proto3" json:"free_claimed,omitempty"`
+	PaidClaimed   bool                       `protobuf:"varint,7,opt,name=paid_claimed,json=paidClaimed,proto3" json:"paid_claimed,omitempty"`
+	GroupId       int32                      `protobuf:"varint,8,opt,name=group_id,json=groupId,proto3" json:"group_id,omitempty"`
+	Reached       bool                       `protobuf:"varint,9,opt,name=reached,proto3" json:"reached,omitempty"`
+	Claimable     bool                       `protobuf:"varint,10,opt,name=claimable,proto3" json:"claimable,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GrowthFundTierView) Reset() {
+	*x = GrowthFundTierView{}
+	mi := &file_activitypb_proto_msgTypes[76]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GrowthFundTierView) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GrowthFundTierView) ProtoMessage() {}
+
+func (x *GrowthFundTierView) ProtoReflect() protoreflect.Message {
+	mi := &file_activitypb_proto_msgTypes[76]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GrowthFundTierView.ProtoReflect.Descriptor instead.
+func (*GrowthFundTierView) Descriptor() ([]byte, []int) {
+	return file_activitypb_proto_rawDescGZIP(), []int{76}
+}
+
+func (x *GrowthFundTierView) GetTierId() int32 {
+	if x != nil {
+		return x.TierId
+	}
+	return 0
+}
+
+func (x *GrowthFundTierView) GetConditions() []*GrowthFundConditionView {
+	if x != nil {
+		return x.Conditions
+	}
+	return nil
+}
+
+func (x *GrowthFundTierView) GetReward() []*Item {
+	if x != nil {
+		return x.Reward
+	}
+	return nil
+}
+
+func (x *GrowthFundTierView) GetState() int32 {
+	if x != nil {
+		return x.State
+	}
+	return 0
+}
+
+func (x *GrowthFundTierView) GetFreeReward() []*Item {
+	if x != nil {
+		return x.FreeReward
+	}
+	return nil
+}
+
+func (x *GrowthFundTierView) GetFreeClaimed() bool {
+	if x != nil {
+		return x.FreeClaimed
+	}
+	return false
+}
+
+func (x *GrowthFundTierView) GetPaidClaimed() bool {
+	if x != nil {
+		return x.PaidClaimed
+	}
+	return false
+}
+
+func (x *GrowthFundTierView) GetGroupId() int32 {
+	if x != nil {
+		return x.GroupId
+	}
+	return 0
+}
+
+func (x *GrowthFundTierView) GetReached() bool {
+	if x != nil {
+		return x.Reached
+	}
+	return false
+}
+
+func (x *GrowthFundTierView) GetClaimable() bool {
+	if x != nil {
+		return x.Claimable
+	}
+	return false
+}
+
+type GrowthFundGroupView struct {
+	state              protoimpl.MessageState `protogen:"open.v1"`
+	GroupId            int32                  `protobuf:"varint,1,opt,name=group_id,json=groupId,proto3" json:"group_id,omitempty"`
+	Unlocked           bool                   `protobuf:"varint,2,opt,name=unlocked,proto3" json:"unlocked,omitempty"`
+	Tiers              []*GrowthFundTierView  `protobuf:"bytes,3,rep,name=tiers,proto3" json:"tiers,omitempty"`
+	Level              int32                  `protobuf:"varint,4,opt,name=level,proto3" json:"level,omitempty"`
+	HasClaimableReward bool                   `protobuf:"varint,5,opt,name=has_claimable_reward,json=hasClaimableReward,proto3" json:"has_claimable_reward,omitempty"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
+}
+
+func (x *GrowthFundGroupView) Reset() {
+	*x = GrowthFundGroupView{}
+	mi := &file_activitypb_proto_msgTypes[77]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GrowthFundGroupView) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GrowthFundGroupView) ProtoMessage() {}
+
+func (x *GrowthFundGroupView) ProtoReflect() protoreflect.Message {
+	mi := &file_activitypb_proto_msgTypes[77]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GrowthFundGroupView.ProtoReflect.Descriptor instead.
+func (*GrowthFundGroupView) Descriptor() ([]byte, []int) {
+	return file_activitypb_proto_rawDescGZIP(), []int{77}
+}
+
+func (x *GrowthFundGroupView) GetGroupId() int32 {
+	if x != nil {
+		return x.GroupId
+	}
+	return 0
+}
+
+func (x *GrowthFundGroupView) GetUnlocked() bool {
+	if x != nil {
+		return x.Unlocked
+	}
+	return false
+}
+
+func (x *GrowthFundGroupView) GetTiers() []*GrowthFundTierView {
+	if x != nil {
+		return x.Tiers
+	}
+	return nil
+}
+
+func (x *GrowthFundGroupView) GetLevel() int32 {
+	if x != nil {
+		return x.Level
+	}
+	return 0
+}
+
+func (x *GrowthFundGroupView) GetHasClaimableReward() bool {
+	if x != nil {
+		return x.HasClaimableReward
+	}
+	return false
+}
+
+type GrowthFundClaimReq struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	TierId        int32                  `protobuf:"varint,1,opt,name=tier_id,json=tierId,proto3" json:"tier_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GrowthFundClaimReq) Reset() {
+	*x = GrowthFundClaimReq{}
+	mi := &file_activitypb_proto_msgTypes[78]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GrowthFundClaimReq) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GrowthFundClaimReq) ProtoMessage() {}
+
+func (x *GrowthFundClaimReq) ProtoReflect() protoreflect.Message {
+	mi := &file_activitypb_proto_msgTypes[78]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GrowthFundClaimReq.ProtoReflect.Descriptor instead.
+func (*GrowthFundClaimReq) Descriptor() ([]byte, []int) {
+	return file_activitypb_proto_rawDescGZIP(), []int{78}
+}
+
+func (x *GrowthFundClaimReq) GetTierId() int32 {
+	if x != nil {
+		return x.TierId
+	}
+	return 0
+}
+
+type GrowthFundClaimedTier struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	GroupId       int32                  `protobuf:"varint,1,opt,name=group_id,json=groupId,proto3" json:"group_id,omitempty"`
+	TierId        int32                  `protobuf:"varint,2,opt,name=tier_id,json=tierId,proto3" json:"tier_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GrowthFundClaimedTier) Reset() {
+	*x = GrowthFundClaimedTier{}
+	mi := &file_activitypb_proto_msgTypes[79]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GrowthFundClaimedTier) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GrowthFundClaimedTier) ProtoMessage() {}
+
+func (x *GrowthFundClaimedTier) ProtoReflect() protoreflect.Message {
+	mi := &file_activitypb_proto_msgTypes[79]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GrowthFundClaimedTier.ProtoReflect.Descriptor instead.
+func (*GrowthFundClaimedTier) Descriptor() ([]byte, []int) {
+	return file_activitypb_proto_rawDescGZIP(), []int{79}
+}
+
+func (x *GrowthFundClaimedTier) GetGroupId() int32 {
+	if x != nil {
+		return x.GroupId
+	}
+	return 0
+}
+
+func (x *GrowthFundClaimedTier) GetTierId() int32 {
+	if x != nil {
+		return x.TierId
+	}
+	return 0
+}
+
+type ActivityBodyGrowthFund struct {
+	state           protoimpl.MessageState `protogen:"open.v1"`
+	Unlocked        bool                   `protobuf:"varint,1,opt,name=unlocked,proto3" json:"unlocked,omitempty"`
+	UnlockCost      []*Item                `protobuf:"bytes,2,rep,name=unlock_cost,json=unlockCost,proto3" json:"unlock_cost,omitempty"`
+	Tiers           []*GrowthFundTierView  `protobuf:"bytes,3,rep,name=tiers,proto3" json:"tiers,omitempty"`
+	Score           int64                  `protobuf:"varint,4,opt,name=score,proto3" json:"score,omitempty"`
+	Level           int32                  `protobuf:"varint,5,opt,name=level,proto3" json:"level,omitempty"`
+	PassType        int32                  `protobuf:"varint,6,opt,name=pass_type,json=passType,proto3" json:"pass_type,omitempty"`
+	ExpPerDiamond   int64                  `protobuf:"varint,7,opt,name=exp_per_diamond,json=expPerDiamond,proto3" json:"exp_per_diamond,omitempty"`
+	ScoreItemId     int64                  `protobuf:"varint,8,opt,name=score_item_id,json=scoreItemId,proto3" json:"score_item_id,omitempty"`
+	AnimPlayedTiers map[int32]int32        `protobuf:"bytes,9,rep,name=anim_played_tiers,json=animPlayedTiers,proto3" json:"anim_played_tiers,omitempty" protobuf_key:"varint,1,opt,name=key" protobuf_val:"varint,2,opt,name=value"`
+	Groups          []*GrowthFundGroupView `protobuf:"bytes,10,rep,name=groups,proto3" json:"groups,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
+}
+
+func (x *ActivityBodyGrowthFund) Reset() {
+	*x = ActivityBodyGrowthFund{}
+	mi := &file_activitypb_proto_msgTypes[80]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ActivityBodyGrowthFund) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ActivityBodyGrowthFund) ProtoMessage() {}
+
+func (x *ActivityBodyGrowthFund) ProtoReflect() protoreflect.Message {
+	mi := &file_activitypb_proto_msgTypes[80]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ActivityBodyGrowthFund.ProtoReflect.Descriptor instead.
+func (*ActivityBodyGrowthFund) Descriptor() ([]byte, []int) {
+	return file_activitypb_proto_rawDescGZIP(), []int{80}
+}
+
+func (x *ActivityBodyGrowthFund) GetUnlocked() bool {
+	if x != nil {
+		return x.Unlocked
+	}
+	return false
+}
+
+func (x *ActivityBodyGrowthFund) GetUnlockCost() []*Item {
+	if x != nil {
+		return x.UnlockCost
+	}
+	return nil
+}
+
+func (x *ActivityBodyGrowthFund) GetTiers() []*GrowthFundTierView {
+	if x != nil {
+		return x.Tiers
+	}
+	return nil
+}
+
+func (x *ActivityBodyGrowthFund) GetScore() int64 {
+	if x != nil {
+		return x.Score
+	}
+	return 0
+}
+
+func (x *ActivityBodyGrowthFund) GetLevel() int32 {
+	if x != nil {
+		return x.Level
+	}
+	return 0
+}
+
+func (x *ActivityBodyGrowthFund) GetPassType() int32 {
+	if x != nil {
+		return x.PassType
+	}
+	return 0
+}
+
+func (x *ActivityBodyGrowthFund) GetExpPerDiamond() int64 {
+	if x != nil {
+		return x.ExpPerDiamond
+	}
+	return 0
+}
+
+func (x *ActivityBodyGrowthFund) GetScoreItemId() int64 {
+	if x != nil {
+		return x.ScoreItemId
+	}
+	return 0
+}
+
+func (x *ActivityBodyGrowthFund) GetAnimPlayedTiers() map[int32]int32 {
+	if x != nil {
+		return x.AnimPlayedTiers
+	}
+	return nil
+}
+
+func (x *ActivityBodyGrowthFund) GetGroups() []*GrowthFundGroupView {
+	if x != nil {
+		return x.Groups
+	}
+	return nil
+}
+
+type UnlockGrowthFundRsp struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *UnlockGrowthFundRsp) Reset() {
+	*x = UnlockGrowthFundRsp{}
+	mi := &file_activitypb_proto_msgTypes[81]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UnlockGrowthFundRsp) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UnlockGrowthFundRsp) ProtoMessage() {}
+
+func (x *UnlockGrowthFundRsp) ProtoReflect() protoreflect.Message {
+	mi := &file_activitypb_proto_msgTypes[81]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UnlockGrowthFundRsp.ProtoReflect.Descriptor instead.
+func (*UnlockGrowthFundRsp) Descriptor() ([]byte, []int) {
+	return file_activitypb_proto_rawDescGZIP(), []int{81}
+}
+
+type ClaimGrowthFundRsp struct {
+	state          protoimpl.MessageState   `protogen:"open.v1"`
+	ClaimedTierIds []int32                  `protobuf:"varint,1,rep,packed,name=claimed_tier_ids,json=claimedTierIds,proto3" json:"claimed_tier_ids,omitempty"`
+	Awards         []*Item                  `protobuf:"bytes,2,rep,name=awards,proto3" json:"awards,omitempty"`
+	ClaimedTiers   []*GrowthFundClaimedTier `protobuf:"bytes,3,rep,name=claimed_tiers,json=claimedTiers,proto3" json:"claimed_tiers,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *ClaimGrowthFundRsp) Reset() {
+	*x = ClaimGrowthFundRsp{}
+	mi := &file_activitypb_proto_msgTypes[82]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ClaimGrowthFundRsp) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ClaimGrowthFundRsp) ProtoMessage() {}
+
+func (x *ClaimGrowthFundRsp) ProtoReflect() protoreflect.Message {
+	mi := &file_activitypb_proto_msgTypes[82]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ClaimGrowthFundRsp.ProtoReflect.Descriptor instead.
+func (*ClaimGrowthFundRsp) Descriptor() ([]byte, []int) {
+	return file_activitypb_proto_rawDescGZIP(), []int{82}
+}
+
+func (x *ClaimGrowthFundRsp) GetClaimedTierIds() []int32 {
+	if x != nil {
+		return x.ClaimedTierIds
+	}
+	return nil
+}
+
+func (x *ClaimGrowthFundRsp) GetAwards() []*Item {
+	if x != nil {
+		return x.Awards
+	}
+	return nil
+}
+
+func (x *ClaimGrowthFundRsp) GetClaimedTiers() []*GrowthFundClaimedTier {
+	if x != nil {
+		return x.ClaimedTiers
+	}
+	return nil
+}
+
 type ActivityNode struct {
 	state           protoimpl.MessageState     `protogen:"open.v1"`
 	SweetPotato     *SweetPotatoState          `protobuf:"bytes,130,opt,name=sweet_potato,json=sweetPotato,proto3" json:"sweet_potato,omitempty"`
@@ -4385,13 +5389,15 @@ type ActivityNode struct {
 	PetDiary        *ActivityBodyPetDiary      `protobuf:"bytes,115,opt,name=pet_diary,json=petDiary,proto3" json:"pet_diary,omitempty"`
 	WishSign        *ActivityBodyWishSign      `protobuf:"bytes,119,opt,name=wish_sign,json=wishSign,proto3" json:"wish_sign,omitempty"`
 	ShareReward     *ActivityBodyShareReward   `protobuf:"bytes,120,opt,name=share_reward,json=shareReward,proto3" json:"share_reward,omitempty"`
+	GrowthFund      *ActivityBodyGrowthFund    `protobuf:"bytes,122,opt,name=growth_fund,json=growthFund,proto3" json:"growth_fund,omitempty"`
+	Task            *ActivityBodyTask          `protobuf:"bytes,124,opt,name=task,proto3" json:"task,omitempty"`
 	unknownFields   protoimpl.UnknownFields
 	sizeCache       protoimpl.SizeCache
 }
 
 func (x *ActivityNode) Reset() {
 	*x = ActivityNode{}
-	mi := &file_activitypb_proto_msgTypes[68]
+	mi := &file_activitypb_proto_msgTypes[83]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4403,7 +5409,7 @@ func (x *ActivityNode) String() string {
 func (*ActivityNode) ProtoMessage() {}
 
 func (x *ActivityNode) ProtoReflect() protoreflect.Message {
-	mi := &file_activitypb_proto_msgTypes[68]
+	mi := &file_activitypb_proto_msgTypes[83]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4416,7 +5422,7 @@ func (x *ActivityNode) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ActivityNode.ProtoReflect.Descriptor instead.
 func (*ActivityNode) Descriptor() ([]byte, []int) {
-	return file_activitypb_proto_rawDescGZIP(), []int{68}
+	return file_activitypb_proto_rawDescGZIP(), []int{83}
 }
 
 func (x *ActivityNode) GetSweetPotato() *SweetPotatoState {
@@ -4524,6 +5530,20 @@ func (x *ActivityNode) GetShareReward() *ActivityBodyShareReward {
 	return nil
 }
 
+func (x *ActivityNode) GetGrowthFund() *ActivityBodyGrowthFund {
+	if x != nil {
+		return x.GrowthFund
+	}
+	return nil
+}
+
+func (x *ActivityNode) GetTask() *ActivityBodyTask {
+	if x != nil {
+		return x.Task
+	}
+	return nil
+}
+
 type CharityFlowerPersonalReward struct {
 	state             protoimpl.MessageState `protogen:"open.v1"`
 	NeedPersonalScore int64                  `protobuf:"varint,1,opt,name=need_personal_score,json=needPersonalScore,proto3" json:"need_personal_score,omitempty"`
@@ -4536,7 +5556,7 @@ type CharityFlowerPersonalReward struct {
 
 func (x *CharityFlowerPersonalReward) Reset() {
 	*x = CharityFlowerPersonalReward{}
-	mi := &file_activitypb_proto_msgTypes[69]
+	mi := &file_activitypb_proto_msgTypes[84]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4548,7 +5568,7 @@ func (x *CharityFlowerPersonalReward) String() string {
 func (*CharityFlowerPersonalReward) ProtoMessage() {}
 
 func (x *CharityFlowerPersonalReward) ProtoReflect() protoreflect.Message {
-	mi := &file_activitypb_proto_msgTypes[69]
+	mi := &file_activitypb_proto_msgTypes[84]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4561,7 +5581,7 @@ func (x *CharityFlowerPersonalReward) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CharityFlowerPersonalReward.ProtoReflect.Descriptor instead.
 func (*CharityFlowerPersonalReward) Descriptor() ([]byte, []int) {
-	return file_activitypb_proto_rawDescGZIP(), []int{69}
+	return file_activitypb_proto_rawDescGZIP(), []int{84}
 }
 
 func (x *CharityFlowerPersonalReward) GetNeedPersonalScore() int64 {
@@ -4603,7 +5623,7 @@ type CharityFlowerGlobalReward struct {
 
 func (x *CharityFlowerGlobalReward) Reset() {
 	*x = CharityFlowerGlobalReward{}
-	mi := &file_activitypb_proto_msgTypes[70]
+	mi := &file_activitypb_proto_msgTypes[85]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4615,7 +5635,7 @@ func (x *CharityFlowerGlobalReward) String() string {
 func (*CharityFlowerGlobalReward) ProtoMessage() {}
 
 func (x *CharityFlowerGlobalReward) ProtoReflect() protoreflect.Message {
-	mi := &file_activitypb_proto_msgTypes[70]
+	mi := &file_activitypb_proto_msgTypes[85]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4628,7 +5648,7 @@ func (x *CharityFlowerGlobalReward) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CharityFlowerGlobalReward.ProtoReflect.Descriptor instead.
 func (*CharityFlowerGlobalReward) Descriptor() ([]byte, []int) {
-	return file_activitypb_proto_rawDescGZIP(), []int{70}
+	return file_activitypb_proto_rawDescGZIP(), []int{85}
 }
 
 func (x *CharityFlowerGlobalReward) GetNeedGlobalScore() int64 {
@@ -4664,7 +5684,7 @@ type CharityFlowerXhhSuccessOrder struct {
 
 func (x *CharityFlowerXhhSuccessOrder) Reset() {
 	*x = CharityFlowerXhhSuccessOrder{}
-	mi := &file_activitypb_proto_msgTypes[71]
+	mi := &file_activitypb_proto_msgTypes[86]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4676,7 +5696,7 @@ func (x *CharityFlowerXhhSuccessOrder) String() string {
 func (*CharityFlowerXhhSuccessOrder) ProtoMessage() {}
 
 func (x *CharityFlowerXhhSuccessOrder) ProtoReflect() protoreflect.Message {
-	mi := &file_activitypb_proto_msgTypes[71]
+	mi := &file_activitypb_proto_msgTypes[86]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4689,7 +5709,7 @@ func (x *CharityFlowerXhhSuccessOrder) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CharityFlowerXhhSuccessOrder.ProtoReflect.Descriptor instead.
 func (*CharityFlowerXhhSuccessOrder) Descriptor() ([]byte, []int) {
-	return file_activitypb_proto_rawDescGZIP(), []int{71}
+	return file_activitypb_proto_rawDescGZIP(), []int{86}
 }
 
 func (x *CharityFlowerXhhSuccessOrder) GetDay() int64 {
@@ -4749,7 +5769,7 @@ type ActivityBodyCharityFlower struct {
 
 func (x *ActivityBodyCharityFlower) Reset() {
 	*x = ActivityBodyCharityFlower{}
-	mi := &file_activitypb_proto_msgTypes[72]
+	mi := &file_activitypb_proto_msgTypes[87]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4761,7 +5781,7 @@ func (x *ActivityBodyCharityFlower) String() string {
 func (*ActivityBodyCharityFlower) ProtoMessage() {}
 
 func (x *ActivityBodyCharityFlower) ProtoReflect() protoreflect.Message {
-	mi := &file_activitypb_proto_msgTypes[72]
+	mi := &file_activitypb_proto_msgTypes[87]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4774,7 +5794,7 @@ func (x *ActivityBodyCharityFlower) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ActivityBodyCharityFlower.ProtoReflect.Descriptor instead.
 func (*ActivityBodyCharityFlower) Descriptor() ([]byte, []int) {
-	return file_activitypb_proto_rawDescGZIP(), []int{72}
+	return file_activitypb_proto_rawDescGZIP(), []int{87}
 }
 
 func (x *ActivityBodyCharityFlower) GetLoveItemId() int64 {
@@ -4933,7 +5953,7 @@ type CharityFlowerClaimShareRsp struct {
 
 func (x *CharityFlowerClaimShareRsp) Reset() {
 	*x = CharityFlowerClaimShareRsp{}
-	mi := &file_activitypb_proto_msgTypes[73]
+	mi := &file_activitypb_proto_msgTypes[88]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4945,7 +5965,7 @@ func (x *CharityFlowerClaimShareRsp) String() string {
 func (*CharityFlowerClaimShareRsp) ProtoMessage() {}
 
 func (x *CharityFlowerClaimShareRsp) ProtoReflect() protoreflect.Message {
-	mi := &file_activitypb_proto_msgTypes[73]
+	mi := &file_activitypb_proto_msgTypes[88]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4958,7 +5978,7 @@ func (x *CharityFlowerClaimShareRsp) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CharityFlowerClaimShareRsp.ProtoReflect.Descriptor instead.
 func (*CharityFlowerClaimShareRsp) Descriptor() ([]byte, []int) {
-	return file_activitypb_proto_rawDescGZIP(), []int{73}
+	return file_activitypb_proto_rawDescGZIP(), []int{88}
 }
 
 func (x *CharityFlowerClaimShareRsp) GetAwards() []*Item {
@@ -4981,7 +6001,7 @@ type CharityFlowerDonateAllRsp struct {
 
 func (x *CharityFlowerDonateAllRsp) Reset() {
 	*x = CharityFlowerDonateAllRsp{}
-	mi := &file_activitypb_proto_msgTypes[74]
+	mi := &file_activitypb_proto_msgTypes[89]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4993,7 +6013,7 @@ func (x *CharityFlowerDonateAllRsp) String() string {
 func (*CharityFlowerDonateAllRsp) ProtoMessage() {}
 
 func (x *CharityFlowerDonateAllRsp) ProtoReflect() protoreflect.Message {
-	mi := &file_activitypb_proto_msgTypes[74]
+	mi := &file_activitypb_proto_msgTypes[89]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5006,7 +6026,7 @@ func (x *CharityFlowerDonateAllRsp) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CharityFlowerDonateAllRsp.ProtoReflect.Descriptor instead.
 func (*CharityFlowerDonateAllRsp) Descriptor() ([]byte, []int) {
-	return file_activitypb_proto_rawDescGZIP(), []int{74}
+	return file_activitypb_proto_rawDescGZIP(), []int{89}
 }
 
 func (x *CharityFlowerDonateAllRsp) GetConsumedLoveCount() int64 {
@@ -5054,7 +6074,7 @@ type CharityFlowerClaimRewardRsp struct {
 
 func (x *CharityFlowerClaimRewardRsp) Reset() {
 	*x = CharityFlowerClaimRewardRsp{}
-	mi := &file_activitypb_proto_msgTypes[75]
+	mi := &file_activitypb_proto_msgTypes[90]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5066,7 +6086,7 @@ func (x *CharityFlowerClaimRewardRsp) String() string {
 func (*CharityFlowerClaimRewardRsp) ProtoMessage() {}
 
 func (x *CharityFlowerClaimRewardRsp) ProtoReflect() protoreflect.Message {
-	mi := &file_activitypb_proto_msgTypes[75]
+	mi := &file_activitypb_proto_msgTypes[90]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5079,7 +6099,7 @@ func (x *CharityFlowerClaimRewardRsp) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CharityFlowerClaimRewardRsp.ProtoReflect.Descriptor instead.
 func (*CharityFlowerClaimRewardRsp) Descriptor() ([]byte, []int) {
-	return file_activitypb_proto_rawDescGZIP(), []int{75}
+	return file_activitypb_proto_rawDescGZIP(), []int{90}
 }
 
 func (x *CharityFlowerClaimRewardRsp) GetNeedPersonalScore() int64 {
@@ -5109,7 +6129,7 @@ type CharityFlowerClaimXhhRsp struct {
 
 func (x *CharityFlowerClaimXhhRsp) Reset() {
 	*x = CharityFlowerClaimXhhRsp{}
-	mi := &file_activitypb_proto_msgTypes[76]
+	mi := &file_activitypb_proto_msgTypes[91]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5121,7 +6141,7 @@ func (x *CharityFlowerClaimXhhRsp) String() string {
 func (*CharityFlowerClaimXhhRsp) ProtoMessage() {}
 
 func (x *CharityFlowerClaimXhhRsp) ProtoReflect() protoreflect.Message {
-	mi := &file_activitypb_proto_msgTypes[76]
+	mi := &file_activitypb_proto_msgTypes[91]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5134,7 +6154,7 @@ func (x *CharityFlowerClaimXhhRsp) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CharityFlowerClaimXhhRsp.ProtoReflect.Descriptor instead.
 func (*CharityFlowerClaimXhhRsp) Descriptor() ([]byte, []int) {
-	return file_activitypb_proto_rawDescGZIP(), []int{76}
+	return file_activitypb_proto_rawDescGZIP(), []int{91}
 }
 
 func (x *CharityFlowerClaimXhhRsp) GetXhhNum() int32 {
@@ -5181,7 +6201,7 @@ type CharityFlowerSetComplianceAgreedRsp struct {
 
 func (x *CharityFlowerSetComplianceAgreedRsp) Reset() {
 	*x = CharityFlowerSetComplianceAgreedRsp{}
-	mi := &file_activitypb_proto_msgTypes[77]
+	mi := &file_activitypb_proto_msgTypes[92]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5193,7 +6213,7 @@ func (x *CharityFlowerSetComplianceAgreedRsp) String() string {
 func (*CharityFlowerSetComplianceAgreedRsp) ProtoMessage() {}
 
 func (x *CharityFlowerSetComplianceAgreedRsp) ProtoReflect() protoreflect.Message {
-	mi := &file_activitypb_proto_msgTypes[77]
+	mi := &file_activitypb_proto_msgTypes[92]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5206,7 +6226,7 @@ func (x *CharityFlowerSetComplianceAgreedRsp) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use CharityFlowerSetComplianceAgreedRsp.ProtoReflect.Descriptor instead.
 func (*CharityFlowerSetComplianceAgreedRsp) Descriptor() ([]byte, []int) {
-	return file_activitypb_proto_rawDescGZIP(), []int{77}
+	return file_activitypb_proto_rawDescGZIP(), []int{92}
 }
 
 func (x *CharityFlowerSetComplianceAgreedRsp) GetAgreed() bool {
@@ -5234,7 +6254,7 @@ type ActivityBodyPetDiary struct {
 
 func (x *ActivityBodyPetDiary) Reset() {
 	*x = ActivityBodyPetDiary{}
-	mi := &file_activitypb_proto_msgTypes[78]
+	mi := &file_activitypb_proto_msgTypes[93]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5246,7 +6266,7 @@ func (x *ActivityBodyPetDiary) String() string {
 func (*ActivityBodyPetDiary) ProtoMessage() {}
 
 func (x *ActivityBodyPetDiary) ProtoReflect() protoreflect.Message {
-	mi := &file_activitypb_proto_msgTypes[78]
+	mi := &file_activitypb_proto_msgTypes[93]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5259,7 +6279,7 @@ func (x *ActivityBodyPetDiary) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ActivityBodyPetDiary.ProtoReflect.Descriptor instead.
 func (*ActivityBodyPetDiary) Descriptor() ([]byte, []int) {
-	return file_activitypb_proto_rawDescGZIP(), []int{78}
+	return file_activitypb_proto_rawDescGZIP(), []int{93}
 }
 
 func (x *ActivityBodyPetDiary) GetPet() *PetDiaryPet {
@@ -5309,7 +6329,7 @@ type PetDiaryPet struct {
 
 func (x *PetDiaryPet) Reset() {
 	*x = PetDiaryPet{}
-	mi := &file_activitypb_proto_msgTypes[79]
+	mi := &file_activitypb_proto_msgTypes[94]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5321,7 +6341,7 @@ func (x *PetDiaryPet) String() string {
 func (*PetDiaryPet) ProtoMessage() {}
 
 func (x *PetDiaryPet) ProtoReflect() protoreflect.Message {
-	mi := &file_activitypb_proto_msgTypes[79]
+	mi := &file_activitypb_proto_msgTypes[94]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5334,7 +6354,7 @@ func (x *PetDiaryPet) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PetDiaryPet.ProtoReflect.Descriptor instead.
 func (*PetDiaryPet) Descriptor() ([]byte, []int) {
-	return file_activitypb_proto_rawDescGZIP(), []int{79}
+	return file_activitypb_proto_rawDescGZIP(), []int{94}
 }
 
 func (x *PetDiaryPet) GetStage() int64 {
@@ -5368,7 +6388,7 @@ type PetDiaryHome struct {
 
 func (x *PetDiaryHome) Reset() {
 	*x = PetDiaryHome{}
-	mi := &file_activitypb_proto_msgTypes[80]
+	mi := &file_activitypb_proto_msgTypes[95]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5380,7 +6400,7 @@ func (x *PetDiaryHome) String() string {
 func (*PetDiaryHome) ProtoMessage() {}
 
 func (x *PetDiaryHome) ProtoReflect() protoreflect.Message {
-	mi := &file_activitypb_proto_msgTypes[80]
+	mi := &file_activitypb_proto_msgTypes[95]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5393,7 +6413,7 @@ func (x *PetDiaryHome) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PetDiaryHome.ProtoReflect.Descriptor instead.
 func (*PetDiaryHome) Descriptor() ([]byte, []int) {
-	return file_activitypb_proto_rawDescGZIP(), []int{80}
+	return file_activitypb_proto_rawDescGZIP(), []int{95}
 }
 
 func (x *PetDiaryHome) GetState() int64 {
@@ -5415,7 +6435,7 @@ type PetDiaryEscort struct {
 
 func (x *PetDiaryEscort) Reset() {
 	*x = PetDiaryEscort{}
-	mi := &file_activitypb_proto_msgTypes[81]
+	mi := &file_activitypb_proto_msgTypes[96]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5427,7 +6447,7 @@ func (x *PetDiaryEscort) String() string {
 func (*PetDiaryEscort) ProtoMessage() {}
 
 func (x *PetDiaryEscort) ProtoReflect() protoreflect.Message {
-	mi := &file_activitypb_proto_msgTypes[81]
+	mi := &file_activitypb_proto_msgTypes[96]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5440,7 +6460,7 @@ func (x *PetDiaryEscort) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PetDiaryEscort.ProtoReflect.Descriptor instead.
 func (*PetDiaryEscort) Descriptor() ([]byte, []int) {
-	return file_activitypb_proto_rawDescGZIP(), []int{81}
+	return file_activitypb_proto_rawDescGZIP(), []int{96}
 }
 
 func (x *PetDiaryEscort) GetGuard() int64 {
@@ -5471,7 +6491,7 @@ type PetDiaryPhotoEntry struct {
 
 func (x *PetDiaryPhotoEntry) Reset() {
 	*x = PetDiaryPhotoEntry{}
-	mi := &file_activitypb_proto_msgTypes[82]
+	mi := &file_activitypb_proto_msgTypes[97]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5483,7 +6503,7 @@ func (x *PetDiaryPhotoEntry) String() string {
 func (*PetDiaryPhotoEntry) ProtoMessage() {}
 
 func (x *PetDiaryPhotoEntry) ProtoReflect() protoreflect.Message {
-	mi := &file_activitypb_proto_msgTypes[82]
+	mi := &file_activitypb_proto_msgTypes[97]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5496,7 +6516,7 @@ func (x *PetDiaryPhotoEntry) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PetDiaryPhotoEntry.ProtoReflect.Descriptor instead.
 func (*PetDiaryPhotoEntry) Descriptor() ([]byte, []int) {
-	return file_activitypb_proto_rawDescGZIP(), []int{82}
+	return file_activitypb_proto_rawDescGZIP(), []int{97}
 }
 
 func (x *PetDiaryPhotoEntry) GetId() int64 {
@@ -5543,7 +6563,7 @@ type PetDiaryPhotoWall struct {
 
 func (x *PetDiaryPhotoWall) Reset() {
 	*x = PetDiaryPhotoWall{}
-	mi := &file_activitypb_proto_msgTypes[83]
+	mi := &file_activitypb_proto_msgTypes[98]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5555,7 +6575,7 @@ func (x *PetDiaryPhotoWall) String() string {
 func (*PetDiaryPhotoWall) ProtoMessage() {}
 
 func (x *PetDiaryPhotoWall) ProtoReflect() protoreflect.Message {
-	mi := &file_activitypb_proto_msgTypes[83]
+	mi := &file_activitypb_proto_msgTypes[98]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5568,7 +6588,7 @@ func (x *PetDiaryPhotoWall) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PetDiaryPhotoWall.ProtoReflect.Descriptor instead.
 func (*PetDiaryPhotoWall) Descriptor() ([]byte, []int) {
-	return file_activitypb_proto_rawDescGZIP(), []int{83}
+	return file_activitypb_proto_rawDescGZIP(), []int{98}
 }
 
 func (x *PetDiaryPhotoWall) GetEntries() []*PetDiaryPhotoEntry {
@@ -5590,7 +6610,7 @@ type PetDiaryPouch struct {
 
 func (x *PetDiaryPouch) Reset() {
 	*x = PetDiaryPouch{}
-	mi := &file_activitypb_proto_msgTypes[84]
+	mi := &file_activitypb_proto_msgTypes[99]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5602,7 +6622,7 @@ func (x *PetDiaryPouch) String() string {
 func (*PetDiaryPouch) ProtoMessage() {}
 
 func (x *PetDiaryPouch) ProtoReflect() protoreflect.Message {
-	mi := &file_activitypb_proto_msgTypes[84]
+	mi := &file_activitypb_proto_msgTypes[99]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5615,7 +6635,7 @@ func (x *PetDiaryPouch) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PetDiaryPouch.ProtoReflect.Descriptor instead.
 func (*PetDiaryPouch) Descriptor() ([]byte, []int) {
-	return file_activitypb_proto_rawDescGZIP(), []int{84}
+	return file_activitypb_proto_rawDescGZIP(), []int{99}
 }
 
 func (x *PetDiaryPouch) GetFlag() string {
@@ -5650,7 +6670,7 @@ type PetDiaryPouchSlot struct {
 
 func (x *PetDiaryPouchSlot) Reset() {
 	*x = PetDiaryPouchSlot{}
-	mi := &file_activitypb_proto_msgTypes[85]
+	mi := &file_activitypb_proto_msgTypes[100]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5662,7 +6682,7 @@ func (x *PetDiaryPouchSlot) String() string {
 func (*PetDiaryPouchSlot) ProtoMessage() {}
 
 func (x *PetDiaryPouchSlot) ProtoReflect() protoreflect.Message {
-	mi := &file_activitypb_proto_msgTypes[85]
+	mi := &file_activitypb_proto_msgTypes[100]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5675,7 +6695,7 @@ func (x *PetDiaryPouchSlot) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PetDiaryPouchSlot.ProtoReflect.Descriptor instead.
 func (*PetDiaryPouchSlot) Descriptor() ([]byte, []int) {
-	return file_activitypb_proto_rawDescGZIP(), []int{85}
+	return file_activitypb_proto_rawDescGZIP(), []int{100}
 }
 
 func (x *PetDiaryPouchSlot) GetId() int64 {
@@ -5711,7 +6731,7 @@ type ActivityWindow struct {
 
 func (x *ActivityWindow) Reset() {
 	*x = ActivityWindow{}
-	mi := &file_activitypb_proto_msgTypes[86]
+	mi := &file_activitypb_proto_msgTypes[101]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5723,7 +6743,7 @@ func (x *ActivityWindow) String() string {
 func (*ActivityWindow) ProtoMessage() {}
 
 func (x *ActivityWindow) ProtoReflect() protoreflect.Message {
-	mi := &file_activitypb_proto_msgTypes[86]
+	mi := &file_activitypb_proto_msgTypes[101]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5736,7 +6756,7 @@ func (x *ActivityWindow) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ActivityWindow.ProtoReflect.Descriptor instead.
 func (*ActivityWindow) Descriptor() ([]byte, []int) {
-	return file_activitypb_proto_rawDescGZIP(), []int{86}
+	return file_activitypb_proto_rawDescGZIP(), []int{101}
 }
 
 func (x *ActivityWindow) GetId() int64 {
@@ -5777,7 +6797,7 @@ type ListReply struct {
 
 func (x *ListReply) Reset() {
 	*x = ListReply{}
-	mi := &file_activitypb_proto_msgTypes[87]
+	mi := &file_activitypb_proto_msgTypes[102]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5789,7 +6809,7 @@ func (x *ListReply) String() string {
 func (*ListReply) ProtoMessage() {}
 
 func (x *ListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_activitypb_proto_msgTypes[87]
+	mi := &file_activitypb_proto_msgTypes[102]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5802,7 +6822,7 @@ func (x *ListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListReply.ProtoReflect.Descriptor instead.
 func (*ListReply) Descriptor() ([]byte, []int) {
-	return file_activitypb_proto_rawDescGZIP(), []int{87}
+	return file_activitypb_proto_rawDescGZIP(), []int{102}
 }
 
 func (x *ListReply) GetGroups() []*ActivityNode {
@@ -5828,7 +6848,7 @@ type GetGroupReply struct {
 
 func (x *GetGroupReply) Reset() {
 	*x = GetGroupReply{}
-	mi := &file_activitypb_proto_msgTypes[88]
+	mi := &file_activitypb_proto_msgTypes[103]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5840,7 +6860,7 @@ func (x *GetGroupReply) String() string {
 func (*GetGroupReply) ProtoMessage() {}
 
 func (x *GetGroupReply) ProtoReflect() protoreflect.Message {
-	mi := &file_activitypb_proto_msgTypes[88]
+	mi := &file_activitypb_proto_msgTypes[103]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5853,7 +6873,7 @@ func (x *GetGroupReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetGroupReply.ProtoReflect.Descriptor instead.
 func (*GetGroupReply) Descriptor() ([]byte, []int) {
-	return file_activitypb_proto_rawDescGZIP(), []int{88}
+	return file_activitypb_proto_rawDescGZIP(), []int{103}
 }
 
 func (x *GetGroupReply) GetGroup() *ActivityNode {
@@ -5875,7 +6895,7 @@ type StarRecordReward struct {
 
 func (x *StarRecordReward) Reset() {
 	*x = StarRecordReward{}
-	mi := &file_activitypb_proto_msgTypes[89]
+	mi := &file_activitypb_proto_msgTypes[104]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5887,7 +6907,7 @@ func (x *StarRecordReward) String() string {
 func (*StarRecordReward) ProtoMessage() {}
 
 func (x *StarRecordReward) ProtoReflect() protoreflect.Message {
-	mi := &file_activitypb_proto_msgTypes[89]
+	mi := &file_activitypb_proto_msgTypes[104]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5900,7 +6920,7 @@ func (x *StarRecordReward) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StarRecordReward.ProtoReflect.Descriptor instead.
 func (*StarRecordReward) Descriptor() ([]byte, []int) {
-	return file_activitypb_proto_rawDescGZIP(), []int{89}
+	return file_activitypb_proto_rawDescGZIP(), []int{104}
 }
 
 func (x *StarRecordReward) GetId() int32 {
@@ -5944,7 +6964,7 @@ type StarRecordConfig struct {
 
 func (x *StarRecordConfig) Reset() {
 	*x = StarRecordConfig{}
-	mi := &file_activitypb_proto_msgTypes[90]
+	mi := &file_activitypb_proto_msgTypes[105]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5956,7 +6976,7 @@ func (x *StarRecordConfig) String() string {
 func (*StarRecordConfig) ProtoMessage() {}
 
 func (x *StarRecordConfig) ProtoReflect() protoreflect.Message {
-	mi := &file_activitypb_proto_msgTypes[90]
+	mi := &file_activitypb_proto_msgTypes[105]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5969,7 +6989,7 @@ func (x *StarRecordConfig) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StarRecordConfig.ProtoReflect.Descriptor instead.
 func (*StarRecordConfig) Descriptor() ([]byte, []int) {
-	return file_activitypb_proto_rawDescGZIP(), []int{90}
+	return file_activitypb_proto_rawDescGZIP(), []int{105}
 }
 
 func (x *StarRecordConfig) GetId() int32 {
@@ -6019,7 +7039,7 @@ type StarRecordInfo struct {
 
 func (x *StarRecordInfo) Reset() {
 	*x = StarRecordInfo{}
-	mi := &file_activitypb_proto_msgTypes[91]
+	mi := &file_activitypb_proto_msgTypes[106]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6031,7 +7051,7 @@ func (x *StarRecordInfo) String() string {
 func (*StarRecordInfo) ProtoMessage() {}
 
 func (x *StarRecordInfo) ProtoReflect() protoreflect.Message {
-	mi := &file_activitypb_proto_msgTypes[91]
+	mi := &file_activitypb_proto_msgTypes[106]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6044,7 +7064,7 @@ func (x *StarRecordInfo) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StarRecordInfo.ProtoReflect.Descriptor instead.
 func (*StarRecordInfo) Descriptor() ([]byte, []int) {
-	return file_activitypb_proto_rawDescGZIP(), []int{91}
+	return file_activitypb_proto_rawDescGZIP(), []int{106}
 }
 
 func (x *StarRecordInfo) GetStatus() int32 {
@@ -6085,7 +7105,7 @@ type StarRecordClaimResult struct {
 
 func (x *StarRecordClaimResult) Reset() {
 	*x = StarRecordClaimResult{}
-	mi := &file_activitypb_proto_msgTypes[92]
+	mi := &file_activitypb_proto_msgTypes[107]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6097,7 +7117,7 @@ func (x *StarRecordClaimResult) String() string {
 func (*StarRecordClaimResult) ProtoMessage() {}
 
 func (x *StarRecordClaimResult) ProtoReflect() protoreflect.Message {
-	mi := &file_activitypb_proto_msgTypes[92]
+	mi := &file_activitypb_proto_msgTypes[107]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6110,7 +7130,7 @@ func (x *StarRecordClaimResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StarRecordClaimResult.ProtoReflect.Descriptor instead.
 func (*StarRecordClaimResult) Descriptor() ([]byte, []int) {
-	return file_activitypb_proto_rawDescGZIP(), []int{92}
+	return file_activitypb_proto_rawDescGZIP(), []int{107}
 }
 
 func (x *StarRecordClaimResult) GetRecordIds() []int32 {
@@ -6158,13 +7178,17 @@ type OperateReply struct {
 	ShareRewardShare                 *ShareRewardShareRsp                 `protobuf:"bytes,153,opt,name=share_reward_share,json=shareRewardShare,proto3" json:"share_reward_share,omitempty"`
 	ShareRewardClaimMilestones       *ShareRewardClaimMilestonesRsp       `protobuf:"bytes,154,opt,name=share_reward_claim_milestones,json=shareRewardClaimMilestones,proto3" json:"share_reward_claim_milestones,omitempty"`
 	ShareRewardClaimDaily            *ShareRewardClaimDailyRsp            `protobuf:"bytes,157,opt,name=share_reward_claim_daily,json=shareRewardClaimDaily,proto3" json:"share_reward_claim_daily,omitempty"`
+	GrowthFundUnlock                 *UnlockGrowthFundRsp                 `protobuf:"bytes,175,opt,name=growth_fund_unlock,json=growthFundUnlock,proto3" json:"growth_fund_unlock,omitempty"`
+	GrowthFundClaim                  *ClaimGrowthFundRsp                  `protobuf:"bytes,176,opt,name=growth_fund_claim,json=growthFundClaim,proto3" json:"growth_fund_claim,omitempty"`
+	TaskClaim                        *TaskClaimRsp                        `protobuf:"bytes,182,opt,name=task_claim,json=taskClaim,proto3" json:"task_claim,omitempty"`
+	TaskTierClaim                    *TaskTierClaimRsp                    `protobuf:"bytes,183,opt,name=task_tier_claim,json=taskTierClaim,proto3" json:"task_tier_claim,omitempty"`
 	unknownFields                    protoimpl.UnknownFields
 	sizeCache                        protoimpl.SizeCache
 }
 
 func (x *OperateReply) Reset() {
 	*x = OperateReply{}
-	mi := &file_activitypb_proto_msgTypes[93]
+	mi := &file_activitypb_proto_msgTypes[108]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6176,7 +7200,7 @@ func (x *OperateReply) String() string {
 func (*OperateReply) ProtoMessage() {}
 
 func (x *OperateReply) ProtoReflect() protoreflect.Message {
-	mi := &file_activitypb_proto_msgTypes[93]
+	mi := &file_activitypb_proto_msgTypes[108]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6189,7 +7213,7 @@ func (x *OperateReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OperateReply.ProtoReflect.Descriptor instead.
 func (*OperateReply) Descriptor() ([]byte, []int) {
-	return file_activitypb_proto_rawDescGZIP(), []int{93}
+	return file_activitypb_proto_rawDescGZIP(), []int{108}
 }
 
 func (x *OperateReply) GetMapleMarketGetShop() *MapleMarketGetShopRsp {
@@ -6395,6 +7419,34 @@ func (x *OperateReply) GetShareRewardClaimDaily() *ShareRewardClaimDailyRsp {
 	return nil
 }
 
+func (x *OperateReply) GetGrowthFundUnlock() *UnlockGrowthFundRsp {
+	if x != nil {
+		return x.GrowthFundUnlock
+	}
+	return nil
+}
+
+func (x *OperateReply) GetGrowthFundClaim() *ClaimGrowthFundRsp {
+	if x != nil {
+		return x.GrowthFundClaim
+	}
+	return nil
+}
+
+func (x *OperateReply) GetTaskClaim() *TaskClaimRsp {
+	if x != nil {
+		return x.TaskClaim
+	}
+	return nil
+}
+
+func (x *OperateReply) GetTaskTierClaim() *TaskTierClaimRsp {
+	if x != nil {
+		return x.TaskTierClaim
+	}
+	return nil
+}
+
 var File_activitypb_proto protoreflect.FileDescriptor
 
 const file_activitypb_proto_rawDesc = "" +
@@ -6559,7 +7611,7 @@ const file_activitypb_proto_rawDesc = "" +
 	"bonusPrice\x12\x1a\n" +
 	"\bcapacity\x18\a \x01(\x03R\bcapacity\x126\n" +
 	"\x17pending_commission_coin\x18\v \x01(\x03R\x15pendingCommissionCoin\x12'\n" +
-	"\x0fcommission_flag\x18\r \x01(\x03R\x0ecommissionFlag\"\xd8\x0f\n" +
+	"\x0fcommission_flag\x18\r \x01(\x03R\x0ecommissionFlag\"\xbb\x11\n" +
 	"\x0eOperateRequest\x12_\n" +
 	"\x17sweet_potato_seed_claim\x18\xbf\x01 \x01(\v2'.gamepb.activitypb.SweetPotatoSeedClaimR\x14sweetPotatoSeedClaim\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\x03R\x02id\x12\x10\n" +
@@ -6583,7 +7635,11 @@ const file_activitypb_proto_rawDesc = "" +
 	"\x0fwish_sign_claim\x18\x98\x01 \x01(\v2#.gamepb.activitypb.WishSignClaimReqR\rwishSignClaim\x12U\n" +
 	"\x12share_reward_share\x18\x99\x01 \x01(\v2&.gamepb.activitypb.ShareRewardShareReqR\x10shareRewardShare\x12t\n" +
 	"\x1dshare_reward_claim_milestones\x18\x9a\x01 \x01(\v20.gamepb.activitypb.ShareRewardClaimMilestonesReqR\x1ashareRewardClaimMilestones\x12e\n" +
-	"\x18share_reward_claim_daily\x18\x9d\x01 \x01(\v2+.gamepb.activitypb.ShareRewardClaimDailyReqR\x15shareRewardClaimDaily\"\x15\n" +
+	"\x18share_reward_claim_daily\x18\x9d\x01 \x01(\v2+.gamepb.activitypb.ShareRewardClaimDailyReqR\x15shareRewardClaimDaily\x12?\n" +
+	"\n" +
+	"task_claim\x18\xb6\x01 \x01(\v2\x1f.gamepb.activitypb.TaskClaimReqR\ttaskClaim\x12L\n" +
+	"\x0ftask_tier_claim\x18\xb7\x01 \x01(\v2#.gamepb.activitypb.TaskTierClaimReqR\rtaskTierClaim\x12R\n" +
+	"\x11growth_fund_claim\x18\xc8\x01 \x01(\v2%.gamepb.activitypb.GrowthFundClaimReqR\x0fgrowthFundClaim\"\x15\n" +
 	"\x13ShareRewardShareReq\"\x1f\n" +
 	"\x1dShareRewardClaimMilestonesReq\"\x1a\n" +
 	"\x18ShareRewardClaimDailyReq\"\xd6\x01\n" +
@@ -6716,7 +7772,88 @@ const file_activitypb_proto_rawDesc = "" +
 	"sent_count\x18\x01 \x01(\x05R\tsentCount\x12%\n" +
 	"\x0ereceived_count\x18\x02 \x01(\x05R\rreceivedCount\x12\x1b\n" +
 	"\tmax_count\x18\x03 \x01(\x05R\bmaxCount\x123\n" +
-	"\x04rule\x18\x04 \x01(\v2\x1f.gamepb.activitypb.QixiGiftRuleR\x04rule\"\xab\b\n" +
+	"\x04rule\x18\x04 \x01(\v2\x1f.gamepb.activitypb.QixiGiftRuleR\x04rule\"\xd0\x01\n" +
+	"\x10ActivityTaskInfo\x12\x17\n" +
+	"\atask_id\x18\x01 \x01(\x03R\x06taskId\x12\x1a\n" +
+	"\bprogress\x18\x02 \x01(\x03R\bprogress\x12\x16\n" +
+	"\x06target\x18\x03 \x01(\x03R\x06target\x12\x16\n" +
+	"\x06status\x18\x04 \x01(\x05R\x06status\x12$\n" +
+	"\x06reward\x18\x05 \x03(\v2\f.corepb.ItemR\x06reward\x12\x12\n" +
+	"\x04desc\x18\x06 \x01(\tR\x04desc\x12\x1d\n" +
+	"\n" +
+	"unlock_day\x18\a \x01(\x03R\tunlockDay\"\x83\x01\n" +
+	"\fTaskTierInfo\x12\x17\n" +
+	"\atier_id\x18\x01 \x01(\x03R\x06tierId\x12\x1c\n" +
+	"\tthreshold\x18\x02 \x01(\x03R\tthreshold\x12$\n" +
+	"\x06reward\x18\x03 \x03(\v2\f.corepb.ItemR\x06reward\x12\x16\n" +
+	"\x06status\x18\x04 \x01(\x05R\x06status\"\xa5\x01\n" +
+	"\x10ActivityBodyTask\x129\n" +
+	"\x05tasks\x18\x01 \x03(\v2#.gamepb.activitypb.ActivityTaskInfoR\x05tasks\x12\x1f\n" +
+	"\vtier_points\x18\x02 \x01(\x03R\n" +
+	"tierPoints\x125\n" +
+	"\x05tiers\x18\x03 \x03(\v2\x1f.gamepb.activitypb.TaskTierInfoR\x05tiers\"'\n" +
+	"\fTaskClaimReq\x12\x17\n" +
+	"\atask_id\x18\x01 \x01(\x03R\x06taskId\"b\n" +
+	"\fTaskClaimRsp\x12,\n" +
+	"\x10claimed_task_ids\x18\x01 \x03(\x03B\x02\x10\x01R\x0eclaimedTaskIds\x12$\n" +
+	"\x06awards\x18\x02 \x03(\v2\f.corepb.ItemR\x06awards\"+\n" +
+	"\x10TaskTierClaimReq\x12\x17\n" +
+	"\atier_id\x18\x01 \x01(\x03R\x06tierId\"f\n" +
+	"\x10TaskTierClaimRsp\x12,\n" +
+	"\x10claimed_tier_ids\x18\x01 \x03(\x03B\x02\x10\x01R\x0eclaimedTierIds\x12$\n" +
+	"\x06awards\x18\x02 \x03(\v2\f.corepb.ItemR\x06awards\"\x8f\x01\n" +
+	"\x17GrowthFundConditionView\x12\x12\n" +
+	"\x04type\x18\x01 \x01(\tR\x04type\x12#\n" +
+	"\rcurrent_value\x18\x02 \x01(\x03R\fcurrentValue\x12!\n" +
+	"\ftarget_value\x18\x03 \x01(\x03R\vtargetValue\x12\x18\n" +
+	"\areached\x18\x04 \x01(\bR\areached\"\xfd\x02\n" +
+	"\x12GrowthFundTierView\x12\x17\n" +
+	"\atier_id\x18\x01 \x01(\x05R\x06tierId\x12J\n" +
+	"\n" +
+	"conditions\x18\x02 \x03(\v2*.gamepb.activitypb.GrowthFundConditionViewR\n" +
+	"conditions\x12$\n" +
+	"\x06reward\x18\x03 \x03(\v2\f.corepb.ItemR\x06reward\x12\x14\n" +
+	"\x05state\x18\x04 \x01(\x05R\x05state\x12-\n" +
+	"\vfree_reward\x18\x05 \x03(\v2\f.corepb.ItemR\n" +
+	"freeReward\x12!\n" +
+	"\ffree_claimed\x18\x06 \x01(\bR\vfreeClaimed\x12!\n" +
+	"\fpaid_claimed\x18\a \x01(\bR\vpaidClaimed\x12\x19\n" +
+	"\bgroup_id\x18\b \x01(\x05R\agroupId\x12\x18\n" +
+	"\areached\x18\t \x01(\bR\areached\x12\x1c\n" +
+	"\tclaimable\x18\n" +
+	" \x01(\bR\tclaimable\"\xd1\x01\n" +
+	"\x13GrowthFundGroupView\x12\x19\n" +
+	"\bgroup_id\x18\x01 \x01(\x05R\agroupId\x12\x1a\n" +
+	"\bunlocked\x18\x02 \x01(\bR\bunlocked\x12;\n" +
+	"\x05tiers\x18\x03 \x03(\v2%.gamepb.activitypb.GrowthFundTierViewR\x05tiers\x12\x14\n" +
+	"\x05level\x18\x04 \x01(\x05R\x05level\x120\n" +
+	"\x14has_claimable_reward\x18\x05 \x01(\bR\x12hasClaimableReward\"-\n" +
+	"\x12GrowthFundClaimReq\x12\x17\n" +
+	"\atier_id\x18\x01 \x01(\x05R\x06tierId\"K\n" +
+	"\x15GrowthFundClaimedTier\x12\x19\n" +
+	"\bgroup_id\x18\x01 \x01(\x05R\agroupId\x12\x17\n" +
+	"\atier_id\x18\x02 \x01(\x05R\x06tierId\"\xa5\x04\n" +
+	"\x16ActivityBodyGrowthFund\x12\x1a\n" +
+	"\bunlocked\x18\x01 \x01(\bR\bunlocked\x12-\n" +
+	"\vunlock_cost\x18\x02 \x03(\v2\f.corepb.ItemR\n" +
+	"unlockCost\x12;\n" +
+	"\x05tiers\x18\x03 \x03(\v2%.gamepb.activitypb.GrowthFundTierViewR\x05tiers\x12\x14\n" +
+	"\x05score\x18\x04 \x01(\x03R\x05score\x12\x14\n" +
+	"\x05level\x18\x05 \x01(\x05R\x05level\x12\x1b\n" +
+	"\tpass_type\x18\x06 \x01(\x05R\bpassType\x12&\n" +
+	"\x0fexp_per_diamond\x18\a \x01(\x03R\rexpPerDiamond\x12\"\n" +
+	"\rscore_item_id\x18\b \x01(\x03R\vscoreItemId\x12j\n" +
+	"\x11anim_played_tiers\x18\t \x03(\v2>.gamepb.activitypb.ActivityBodyGrowthFund.AnimPlayedTiersEntryR\x0fanimPlayedTiers\x12>\n" +
+	"\x06groups\x18\n" +
+	" \x03(\v2&.gamepb.activitypb.GrowthFundGroupViewR\x06groups\x1aB\n" +
+	"\x14AnimPlayedTiersEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\x05R\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\x05R\x05value:\x028\x01\"\x15\n" +
+	"\x13UnlockGrowthFundRsp\"\xb3\x01\n" +
+	"\x12ClaimGrowthFundRsp\x12(\n" +
+	"\x10claimed_tier_ids\x18\x01 \x03(\x05R\x0eclaimedTierIds\x12$\n" +
+	"\x06awards\x18\x02 \x03(\v2\f.corepb.ItemR\x06awards\x12M\n" +
+	"\rclaimed_tiers\x18\x03 \x03(\v2(.gamepb.activitypb.GrowthFundClaimedTierR\fclaimedTiers\"\xb0\t\n" +
 	"\fActivityNode\x12G\n" +
 	"\fsweet_potato\x18\x82\x01 \x01(\v2#.gamepb.activitypb.SweetPotatoStateR\vsweetPotato\x12;\n" +
 	"\bactivity\x18\x01 \x01(\v2\x1f.gamepb.activitypb.ActivityInfoR\bactivity\x12;\n" +
@@ -6735,7 +7872,10 @@ const file_activitypb_proto_rawDesc = "" +
 	"\x0echarity_flower\x18t \x01(\v2,.gamepb.activitypb.ActivityBodyCharityFlowerR\rcharityFlower\x12D\n" +
 	"\tpet_diary\x18s \x01(\v2'.gamepb.activitypb.ActivityBodyPetDiaryR\bpetDiary\x12D\n" +
 	"\twish_sign\x18w \x01(\v2'.gamepb.activitypb.ActivityBodyWishSignR\bwishSign\x12M\n" +
-	"\fshare_reward\x18x \x01(\v2*.gamepb.activitypb.ActivityBodyShareRewardR\vshareReward\"\xa7\x01\n" +
+	"\fshare_reward\x18x \x01(\v2*.gamepb.activitypb.ActivityBodyShareRewardR\vshareReward\x12J\n" +
+	"\vgrowth_fund\x18z \x01(\v2).gamepb.activitypb.ActivityBodyGrowthFundR\n" +
+	"growthFund\x127\n" +
+	"\x04task\x18| \x01(\v2#.gamepb.activitypb.ActivityBodyTaskR\x04task\"\xa7\x01\n" +
 	"\x1bCharityFlowerPersonalReward\x12.\n" +
 	"\x13need_personal_score\x18\x01 \x01(\x03R\x11needPersonalScore\x12$\n" +
 	"\x06reward\x18\x02 \x03(\v2\f.corepb.ItemR\x06reward\x12\x18\n" +
@@ -6864,7 +8004,7 @@ const file_activitypb_proto_rawDesc = "" +
 	"\x15StarRecordClaimResult\x12\x1d\n" +
 	"\n" +
 	"record_ids\x18\x01 \x03(\x05R\trecordIds\x12&\n" +
-	"\arewards\x18\x02 \x03(\v2\f.corepb.ItemR\arewards\"\xea\x13\n" +
+	"\arewards\x18\x02 \x03(\v2\f.corepb.ItemR\arewards\"\xa4\x16\n" +
 	"\fOperateReply\x12\\\n" +
 	"\x15maple_market_get_shop\x18\xc0\x01 \x01(\v2(.gamepb.activitypb.MapleMarketGetShopRspR\x12mapleMarketGetShop\x12R\n" +
 	"\x11maple_market_sell\x18\xc1\x01 \x01(\v2%.gamepb.activitypb.MapleMarketSellRspR\x0fmapleMarketSell\x12r\n" +
@@ -6895,7 +8035,12 @@ const file_activitypb_proto_rawDesc = "" +
 	"\x0fwish_sign_claim\x18\x98\x01 \x01(\v2#.gamepb.activitypb.WishSignClaimRspR\rwishSignClaim\x12U\n" +
 	"\x12share_reward_share\x18\x99\x01 \x01(\v2&.gamepb.activitypb.ShareRewardShareRspR\x10shareRewardShare\x12t\n" +
 	"\x1dshare_reward_claim_milestones\x18\x9a\x01 \x01(\v20.gamepb.activitypb.ShareRewardClaimMilestonesRspR\x1ashareRewardClaimMilestones\x12e\n" +
-	"\x18share_reward_claim_daily\x18\x9d\x01 \x01(\v2+.gamepb.activitypb.ShareRewardClaimDailyRspR\x15shareRewardClaimDaily*\xb1\x01\n" +
+	"\x18share_reward_claim_daily\x18\x9d\x01 \x01(\v2+.gamepb.activitypb.ShareRewardClaimDailyRspR\x15shareRewardClaimDaily\x12U\n" +
+	"\x12growth_fund_unlock\x18\xaf\x01 \x01(\v2&.gamepb.activitypb.UnlockGrowthFundRspR\x10growthFundUnlock\x12R\n" +
+	"\x11growth_fund_claim\x18\xb0\x01 \x01(\v2%.gamepb.activitypb.ClaimGrowthFundRspR\x0fgrowthFundClaim\x12?\n" +
+	"\n" +
+	"task_claim\x18\xb6\x01 \x01(\v2\x1f.gamepb.activitypb.TaskClaimRspR\ttaskClaim\x12L\n" +
+	"\x0ftask_tier_claim\x18\xb7\x01 \x01(\v2#.gamepb.activitypb.TaskTierClaimRspR\rtaskTierClaim*\xb1\x01\n" +
 	"\x18CharityFlowerShareStatus\x12'\n" +
 	"#CHARITY_FLOWER_SHARE_STATUS_UNKNOWN\x10\x00\x12&\n" +
 	"\"CHARITY_FLOWER_SHARE_NOT_COMPLETED\x10\x01\x12\"\n" +
@@ -6924,7 +8069,7 @@ func file_activitypb_proto_rawDescGZIP() []byte {
 }
 
 var file_activitypb_proto_enumTypes = make([]protoimpl.EnumInfo, 2)
-var file_activitypb_proto_msgTypes = make([]protoimpl.MessageInfo, 94)
+var file_activitypb_proto_msgTypes = make([]protoimpl.MessageInfo, 110)
 var file_activitypb_proto_goTypes = []any{
 	(CharityFlowerShareStatus)(0),               // 0: gamepb.activitypb.CharityFlowerShareStatus
 	(CharityFlowerXhhStatus)(0),                 // 1: gamepb.activitypb.CharityFlowerXhhStatus
@@ -6996,70 +8141,86 @@ var file_activitypb_proto_goTypes = []any{
 	(*QixiBridgeInfo)(nil),                      // 67: gamepb.activitypb.QixiBridgeInfo
 	(*QixiGiftRule)(nil),                        // 68: gamepb.activitypb.QixiGiftRule
 	(*QixiGiftInfo)(nil),                        // 69: gamepb.activitypb.QixiGiftInfo
-	(*ActivityNode)(nil),                        // 70: gamepb.activitypb.ActivityNode
-	(*CharityFlowerPersonalReward)(nil),         // 71: gamepb.activitypb.CharityFlowerPersonalReward
-	(*CharityFlowerGlobalReward)(nil),           // 72: gamepb.activitypb.CharityFlowerGlobalReward
-	(*CharityFlowerXhhSuccessOrder)(nil),        // 73: gamepb.activitypb.CharityFlowerXhhSuccessOrder
-	(*ActivityBodyCharityFlower)(nil),           // 74: gamepb.activitypb.ActivityBodyCharityFlower
-	(*CharityFlowerClaimShareRsp)(nil),          // 75: gamepb.activitypb.CharityFlowerClaimShareRsp
-	(*CharityFlowerDonateAllRsp)(nil),           // 76: gamepb.activitypb.CharityFlowerDonateAllRsp
-	(*CharityFlowerClaimRewardRsp)(nil),         // 77: gamepb.activitypb.CharityFlowerClaimRewardRsp
-	(*CharityFlowerClaimXhhRsp)(nil),            // 78: gamepb.activitypb.CharityFlowerClaimXhhRsp
-	(*CharityFlowerSetComplianceAgreedRsp)(nil), // 79: gamepb.activitypb.CharityFlowerSetComplianceAgreedRsp
-	(*ActivityBodyPetDiary)(nil),                // 80: gamepb.activitypb.ActivityBodyPetDiary
-	(*PetDiaryPet)(nil),                         // 81: gamepb.activitypb.PetDiaryPet
-	(*PetDiaryHome)(nil),                        // 82: gamepb.activitypb.PetDiaryHome
-	(*PetDiaryEscort)(nil),                      // 83: gamepb.activitypb.PetDiaryEscort
-	(*PetDiaryPhotoEntry)(nil),                  // 84: gamepb.activitypb.PetDiaryPhotoEntry
-	(*PetDiaryPhotoWall)(nil),                   // 85: gamepb.activitypb.PetDiaryPhotoWall
-	(*PetDiaryPouch)(nil),                       // 86: gamepb.activitypb.PetDiaryPouch
-	(*PetDiaryPouchSlot)(nil),                   // 87: gamepb.activitypb.PetDiaryPouchSlot
-	(*ActivityWindow)(nil),                      // 88: gamepb.activitypb.ActivityWindow
-	(*ListReply)(nil),                           // 89: gamepb.activitypb.ListReply
-	(*GetGroupReply)(nil),                       // 90: gamepb.activitypb.GetGroupReply
-	(*StarRecordReward)(nil),                    // 91: gamepb.activitypb.StarRecordReward
-	(*StarRecordConfig)(nil),                    // 92: gamepb.activitypb.StarRecordConfig
-	(*StarRecordInfo)(nil),                      // 93: gamepb.activitypb.StarRecordInfo
-	(*StarRecordClaimResult)(nil),               // 94: gamepb.activitypb.StarRecordClaimResult
-	(*OperateReply)(nil),                        // 95: gamepb.activitypb.OperateReply
-	(*Item)(nil),                                // 96: corepb.Item
-	(*MapleMarketShareState)(nil),               // 97: gamepb.activitypb.MapleMarketShareState
-	(*MapleMarketActionSlot)(nil),               // 98: gamepb.activitypb.MapleMarketActionSlot
-	(*MapleMarketGetShopRsp)(nil),               // 99: gamepb.activitypb.MapleMarketGetShopRsp
-	(*MapleMarketSellRsp)(nil),                  // 100: gamepb.activitypb.MapleMarketSellRsp
-	(*MapleMarketGetPurchaseLogRsp)(nil),        // 101: gamepb.activitypb.MapleMarketGetPurchaseLogRsp
-	(*MapleMarketExchangeRsp)(nil),              // 102: gamepb.activitypb.MapleMarketExchangeRsp
-	(*MapleMarketGetGoodsListRsp)(nil),          // 103: gamepb.activitypb.MapleMarketGetGoodsListRsp
-	(*MapleMarketShareBoostRsp)(nil),            // 104: gamepb.activitypb.MapleMarketShareBoostRsp
-	(*MapleMarketClaimCommissionRsp)(nil),       // 105: gamepb.activitypb.MapleMarketClaimCommissionRsp
+	(*ActivityTaskInfo)(nil),                    // 70: gamepb.activitypb.ActivityTaskInfo
+	(*TaskTierInfo)(nil),                        // 71: gamepb.activitypb.TaskTierInfo
+	(*ActivityBodyTask)(nil),                    // 72: gamepb.activitypb.ActivityBodyTask
+	(*TaskClaimReq)(nil),                        // 73: gamepb.activitypb.TaskClaimReq
+	(*TaskClaimRsp)(nil),                        // 74: gamepb.activitypb.TaskClaimRsp
+	(*TaskTierClaimReq)(nil),                    // 75: gamepb.activitypb.TaskTierClaimReq
+	(*TaskTierClaimRsp)(nil),                    // 76: gamepb.activitypb.TaskTierClaimRsp
+	(*GrowthFundConditionView)(nil),             // 77: gamepb.activitypb.GrowthFundConditionView
+	(*GrowthFundTierView)(nil),                  // 78: gamepb.activitypb.GrowthFundTierView
+	(*GrowthFundGroupView)(nil),                 // 79: gamepb.activitypb.GrowthFundGroupView
+	(*GrowthFundClaimReq)(nil),                  // 80: gamepb.activitypb.GrowthFundClaimReq
+	(*GrowthFundClaimedTier)(nil),               // 81: gamepb.activitypb.GrowthFundClaimedTier
+	(*ActivityBodyGrowthFund)(nil),              // 82: gamepb.activitypb.ActivityBodyGrowthFund
+	(*UnlockGrowthFundRsp)(nil),                 // 83: gamepb.activitypb.UnlockGrowthFundRsp
+	(*ClaimGrowthFundRsp)(nil),                  // 84: gamepb.activitypb.ClaimGrowthFundRsp
+	(*ActivityNode)(nil),                        // 85: gamepb.activitypb.ActivityNode
+	(*CharityFlowerPersonalReward)(nil),         // 86: gamepb.activitypb.CharityFlowerPersonalReward
+	(*CharityFlowerGlobalReward)(nil),           // 87: gamepb.activitypb.CharityFlowerGlobalReward
+	(*CharityFlowerXhhSuccessOrder)(nil),        // 88: gamepb.activitypb.CharityFlowerXhhSuccessOrder
+	(*ActivityBodyCharityFlower)(nil),           // 89: gamepb.activitypb.ActivityBodyCharityFlower
+	(*CharityFlowerClaimShareRsp)(nil),          // 90: gamepb.activitypb.CharityFlowerClaimShareRsp
+	(*CharityFlowerDonateAllRsp)(nil),           // 91: gamepb.activitypb.CharityFlowerDonateAllRsp
+	(*CharityFlowerClaimRewardRsp)(nil),         // 92: gamepb.activitypb.CharityFlowerClaimRewardRsp
+	(*CharityFlowerClaimXhhRsp)(nil),            // 93: gamepb.activitypb.CharityFlowerClaimXhhRsp
+	(*CharityFlowerSetComplianceAgreedRsp)(nil), // 94: gamepb.activitypb.CharityFlowerSetComplianceAgreedRsp
+	(*ActivityBodyPetDiary)(nil),                // 95: gamepb.activitypb.ActivityBodyPetDiary
+	(*PetDiaryPet)(nil),                         // 96: gamepb.activitypb.PetDiaryPet
+	(*PetDiaryHome)(nil),                        // 97: gamepb.activitypb.PetDiaryHome
+	(*PetDiaryEscort)(nil),                      // 98: gamepb.activitypb.PetDiaryEscort
+	(*PetDiaryPhotoEntry)(nil),                  // 99: gamepb.activitypb.PetDiaryPhotoEntry
+	(*PetDiaryPhotoWall)(nil),                   // 100: gamepb.activitypb.PetDiaryPhotoWall
+	(*PetDiaryPouch)(nil),                       // 101: gamepb.activitypb.PetDiaryPouch
+	(*PetDiaryPouchSlot)(nil),                   // 102: gamepb.activitypb.PetDiaryPouchSlot
+	(*ActivityWindow)(nil),                      // 103: gamepb.activitypb.ActivityWindow
+	(*ListReply)(nil),                           // 104: gamepb.activitypb.ListReply
+	(*GetGroupReply)(nil),                       // 105: gamepb.activitypb.GetGroupReply
+	(*StarRecordReward)(nil),                    // 106: gamepb.activitypb.StarRecordReward
+	(*StarRecordConfig)(nil),                    // 107: gamepb.activitypb.StarRecordConfig
+	(*StarRecordInfo)(nil),                      // 108: gamepb.activitypb.StarRecordInfo
+	(*StarRecordClaimResult)(nil),               // 109: gamepb.activitypb.StarRecordClaimResult
+	(*OperateReply)(nil),                        // 110: gamepb.activitypb.OperateReply
+	nil,                                         // 111: gamepb.activitypb.ActivityBodyGrowthFund.AnimPlayedTiersEntry
+	(*Item)(nil),                                // 112: corepb.Item
+	(*MapleMarketShareState)(nil),               // 113: gamepb.activitypb.MapleMarketShareState
+	(*MapleMarketActionSlot)(nil),               // 114: gamepb.activitypb.MapleMarketActionSlot
+	(*MapleMarketGetShopRsp)(nil),               // 115: gamepb.activitypb.MapleMarketGetShopRsp
+	(*MapleMarketSellRsp)(nil),                  // 116: gamepb.activitypb.MapleMarketSellRsp
+	(*MapleMarketGetPurchaseLogRsp)(nil),        // 117: gamepb.activitypb.MapleMarketGetPurchaseLogRsp
+	(*MapleMarketExchangeRsp)(nil),              // 118: gamepb.activitypb.MapleMarketExchangeRsp
+	(*MapleMarketGetGoodsListRsp)(nil),          // 119: gamepb.activitypb.MapleMarketGetGoodsListRsp
+	(*MapleMarketShareBoostRsp)(nil),            // 120: gamepb.activitypb.MapleMarketShareBoostRsp
+	(*MapleMarketClaimCommissionRsp)(nil),       // 121: gamepb.activitypb.MapleMarketClaimCommissionRsp
 }
 var file_activitypb_proto_depIdxs = []int32{
-	96,  // 0: gamepb.activitypb.DrawParams.cost:type_name -> corepb.Item
-	96,  // 1: gamepb.activitypb.WeatherTask.reward:type_name -> corepb.Item
+	112, // 0: gamepb.activitypb.DrawParams.cost:type_name -> corepb.Item
+	112, // 1: gamepb.activitypb.WeatherTask.reward:type_name -> corepb.Item
 	8,   // 2: gamepb.activitypb.WeatherTaskInfo.tasks:type_name -> gamepb.activitypb.WeatherTask
-	96,  // 3: gamepb.activitypb.WeatherResearchStage.cost:type_name -> corepb.Item
-	96,  // 4: gamepb.activitypb.WeatherResearchStage.reward:type_name -> corepb.Item
+	112, // 3: gamepb.activitypb.WeatherResearchStage.cost:type_name -> corepb.Item
+	112, // 4: gamepb.activitypb.WeatherResearchStage.reward:type_name -> corepb.Item
 	10,  // 5: gamepb.activitypb.WeatherResearchProgress.stages:type_name -> gamepb.activitypb.WeatherResearchStage
 	11,  // 6: gamepb.activitypb.WeatherResearchInfo.progress:type_name -> gamepb.activitypb.WeatherResearchProgress
 	14,  // 7: gamepb.activitypb.QingMeiStartParams.ingredients:type_name -> gamepb.activitypb.QingMeiIngredient
-	96,  // 8: gamepb.activitypb.TechTreeSubmitNodeRsp.rewards:type_name -> corepb.Item
-	96,  // 9: gamepb.activitypb.WishSignPending.rewards:type_name -> corepb.Item
+	112, // 8: gamepb.activitypb.TechTreeSubmitNodeRsp.rewards:type_name -> corepb.Item
+	112, // 9: gamepb.activitypb.WishSignPending.rewards:type_name -> corepb.Item
 	23,  // 10: gamepb.activitypb.ActivityBodyWishSign.pending:type_name -> gamepb.activitypb.WishSignPending
-	96,  // 11: gamepb.activitypb.WishSignDrawRsp.rewards:type_name -> corepb.Item
-	96,  // 12: gamepb.activitypb.WishSignClaimRsp.awards:type_name -> corepb.Item
-	96,  // 13: gamepb.activitypb.ShareRewardMilestoneView.rewards:type_name -> corepb.Item
+	112, // 11: gamepb.activitypb.WishSignDrawRsp.rewards:type_name -> corepb.Item
+	112, // 12: gamepb.activitypb.WishSignClaimRsp.awards:type_name -> corepb.Item
+	112, // 13: gamepb.activitypb.ShareRewardMilestoneView.rewards:type_name -> corepb.Item
 	27,  // 14: gamepb.activitypb.ShareRewardSummary.daily:type_name -> gamepb.activitypb.ShareRewardDailyView
 	28,  // 15: gamepb.activitypb.ShareRewardSummary.my_pool:type_name -> gamepb.activitypb.ShareRewardPoolView
 	29,  // 16: gamepb.activitypb.ShareRewardSummary.milestones:type_name -> gamepb.activitypb.ShareRewardMilestoneView
 	30,  // 17: gamepb.activitypb.ShareRewardSummary.red_dots:type_name -> gamepb.activitypb.ShareRewardRedDots
 	31,  // 18: gamepb.activitypb.ActivityBodyShareReward.summary:type_name -> gamepb.activitypb.ShareRewardSummary
 	33,  // 19: gamepb.activitypb.ShareRewardShareRsp.ark:type_name -> gamepb.activitypb.ShareRewardArk
-	96,  // 20: gamepb.activitypb.ShareRewardClaimMilestonesRsp.rewards:type_name -> corepb.Item
-	96,  // 21: gamepb.activitypb.ShareRewardClaimDailyRsp.rewards:type_name -> corepb.Item
-	96,  // 22: gamepb.activitypb.SweetPotatoSeedClaimResult.rewards:type_name -> corepb.Item
+	112, // 20: gamepb.activitypb.ShareRewardClaimMilestonesRsp.rewards:type_name -> corepb.Item
+	112, // 21: gamepb.activitypb.ShareRewardClaimDailyRsp.rewards:type_name -> corepb.Item
+	112, // 22: gamepb.activitypb.SweetPotatoSeedClaimResult.rewards:type_name -> corepb.Item
 	44,  // 23: gamepb.activitypb.SweetPotatoState.claims:type_name -> gamepb.activitypb.SweetPotatoClaims
-	97,  // 24: gamepb.activitypb.SweetPotatoState.share:type_name -> gamepb.activitypb.MapleMarketShareState
-	98,  // 25: gamepb.activitypb.SweetPotatoState.actions:type_name -> gamepb.activitypb.MapleMarketActionSlot
+	113, // 24: gamepb.activitypb.SweetPotatoState.share:type_name -> gamepb.activitypb.MapleMarketShareState
+	114, // 25: gamepb.activitypb.SweetPotatoState.actions:type_name -> gamepb.activitypb.MapleMarketActionSlot
 	42,  // 26: gamepb.activitypb.OperateRequest.sweet_potato_seed_claim:type_name -> gamepb.activitypb.SweetPotatoSeedClaim
 	4,   // 27: gamepb.activitypb.OperateRequest.draw:type_name -> gamepb.activitypb.DrawParams
 	6,   // 28: gamepb.activitypb.OperateRequest.exchange_shop_operate:type_name -> gamepb.activitypb.ExchangeShopOperateParams
@@ -7081,115 +8242,140 @@ var file_activitypb_proto_depIdxs = []int32{
 	47,  // 44: gamepb.activitypb.OperateRequest.share_reward_share:type_name -> gamepb.activitypb.ShareRewardShareReq
 	48,  // 45: gamepb.activitypb.OperateRequest.share_reward_claim_milestones:type_name -> gamepb.activitypb.ShareRewardClaimMilestonesReq
 	49,  // 46: gamepb.activitypb.OperateRequest.share_reward_claim_daily:type_name -> gamepb.activitypb.ShareRewardClaimDailyReq
-	96,  // 47: gamepb.activitypb.RandomShopItem.item:type_name -> corepb.Item
-	96,  // 48: gamepb.activitypb.RandomShopItem.cost:type_name -> corepb.Item
-	50,  // 49: gamepb.activitypb.RandomShopInfo.items:type_name -> gamepb.activitypb.RandomShopItem
-	96,  // 50: gamepb.activitypb.ExchangeShopItem.item:type_name -> corepb.Item
-	96,  // 51: gamepb.activitypb.ExchangeShopItem.cost:type_name -> corepb.Item
-	52,  // 52: gamepb.activitypb.ExchangeShopInfo.items:type_name -> gamepb.activitypb.ExchangeShopItem
-	96,  // 53: gamepb.activitypb.DrawPoolItem.item:type_name -> corepb.Item
-	54,  // 54: gamepb.activitypb.DrawInfo.rewards:type_name -> gamepb.activitypb.DrawPoolItem
-	96,  // 55: gamepb.activitypb.DrawReward.item:type_name -> corepb.Item
-	56,  // 56: gamepb.activitypb.DrawResult.rewards:type_name -> gamepb.activitypb.DrawReward
-	96,  // 57: gamepb.activitypb.DrawResult.items:type_name -> corepb.Item
-	96,  // 58: gamepb.activitypb.DrawResult.cost:type_name -> corepb.Item
-	96,  // 59: gamepb.activitypb.QingMeiDailySeedGrant.item:type_name -> corepb.Item
-	58,  // 60: gamepb.activitypb.QingMeiDailySeedData.grant:type_name -> gamepb.activitypb.QingMeiDailySeedGrant
-	96,  // 61: gamepb.activitypb.QingMeiSettlement.reward:type_name -> corepb.Item
-	59,  // 62: gamepb.activitypb.ActivityData.qingmei_daily_seed:type_name -> gamepb.activitypb.QingMeiDailySeedData
-	60,  // 63: gamepb.activitypb.ActivityData.qingmei_brew:type_name -> gamepb.activitypb.QingMeiBrewData
-	62,  // 64: gamepb.activitypb.ActivityData.qingmei_quote:type_name -> gamepb.activitypb.QingMeiQuote
-	51,  // 65: gamepb.activitypb.ActivityInfo.random_shop:type_name -> gamepb.activitypb.RandomShopInfo
-	53,  // 66: gamepb.activitypb.ActivityInfo.exchange_shop:type_name -> gamepb.activitypb.ExchangeShopInfo
-	55,  // 67: gamepb.activitypb.ActivityInfo.draw_info:type_name -> gamepb.activitypb.DrawInfo
-	96,  // 68: gamepb.activitypb.QixiBridgeStage.cost:type_name -> corepb.Item
-	96,  // 69: gamepb.activitypb.QixiBridgeStage.rewards:type_name -> corepb.Item
-	96,  // 70: gamepb.activitypb.QixiBridgeInfo.balances:type_name -> corepb.Item
-	66,  // 71: gamepb.activitypb.QixiBridgeInfo.stages:type_name -> gamepb.activitypb.QixiBridgeStage
-	96,  // 72: gamepb.activitypb.QixiGiftRule.cost:type_name -> corepb.Item
-	96,  // 73: gamepb.activitypb.QixiGiftRule.reward:type_name -> corepb.Item
-	68,  // 74: gamepb.activitypb.QixiGiftInfo.rule:type_name -> gamepb.activitypb.QixiGiftRule
-	45,  // 75: gamepb.activitypb.ActivityNode.sweet_potato:type_name -> gamepb.activitypb.SweetPotatoState
-	65,  // 76: gamepb.activitypb.ActivityNode.activity:type_name -> gamepb.activitypb.ActivityInfo
-	70,  // 77: gamepb.activitypb.ActivityNode.children:type_name -> gamepb.activitypb.ActivityNode
-	51,  // 78: gamepb.activitypb.ActivityNode.random_shop:type_name -> gamepb.activitypb.RandomShopInfo
-	53,  // 79: gamepb.activitypb.ActivityNode.exchange_shop:type_name -> gamepb.activitypb.ExchangeShopInfo
-	55,  // 80: gamepb.activitypb.ActivityNode.draw_info:type_name -> gamepb.activitypb.DrawInfo
-	93,  // 81: gamepb.activitypb.ActivityNode.star_record:type_name -> gamepb.activitypb.StarRecordInfo
-	67,  // 82: gamepb.activitypb.ActivityNode.qixi_bridge:type_name -> gamepb.activitypb.QixiBridgeInfo
-	69,  // 83: gamepb.activitypb.ActivityNode.qixi_gift:type_name -> gamepb.activitypb.QixiGiftInfo
-	9,   // 84: gamepb.activitypb.ActivityNode.weather_tasks:type_name -> gamepb.activitypb.WeatherTaskInfo
-	12,  // 85: gamepb.activitypb.ActivityNode.weather_research:type_name -> gamepb.activitypb.WeatherResearchInfo
-	74,  // 86: gamepb.activitypb.ActivityNode.charity_flower:type_name -> gamepb.activitypb.ActivityBodyCharityFlower
-	80,  // 87: gamepb.activitypb.ActivityNode.pet_diary:type_name -> gamepb.activitypb.ActivityBodyPetDiary
-	24,  // 88: gamepb.activitypb.ActivityNode.wish_sign:type_name -> gamepb.activitypb.ActivityBodyWishSign
-	32,  // 89: gamepb.activitypb.ActivityNode.share_reward:type_name -> gamepb.activitypb.ActivityBodyShareReward
-	96,  // 90: gamepb.activitypb.CharityFlowerPersonalReward.reward:type_name -> corepb.Item
-	96,  // 91: gamepb.activitypb.CharityFlowerGlobalReward.reward:type_name -> corepb.Item
-	0,   // 92: gamepb.activitypb.ActivityBodyCharityFlower.share_status:type_name -> gamepb.activitypb.CharityFlowerShareStatus
-	96,  // 93: gamepb.activitypb.ActivityBodyCharityFlower.share_reward:type_name -> corepb.Item
-	71,  // 94: gamepb.activitypb.ActivityBodyCharityFlower.personal_rewards:type_name -> gamepb.activitypb.CharityFlowerPersonalReward
-	72,  // 95: gamepb.activitypb.ActivityBodyCharityFlower.global_rewards:type_name -> gamepb.activitypb.CharityFlowerGlobalReward
-	96,  // 96: gamepb.activitypb.ActivityBodyCharityFlower.final_reward:type_name -> corepb.Item
-	1,   // 97: gamepb.activitypb.ActivityBodyCharityFlower.xhh_status:type_name -> gamepb.activitypb.CharityFlowerXhhStatus
-	73,  // 98: gamepb.activitypb.ActivityBodyCharityFlower.xhh_success_orders:type_name -> gamepb.activitypb.CharityFlowerXhhSuccessOrder
-	96,  // 99: gamepb.activitypb.ActivityBodyCharityFlower.xhh_reward:type_name -> corepb.Item
-	96,  // 100: gamepb.activitypb.CharityFlowerClaimShareRsp.awards:type_name -> corepb.Item
-	96,  // 101: gamepb.activitypb.CharityFlowerClaimRewardRsp.awards:type_name -> corepb.Item
-	96,  // 102: gamepb.activitypb.CharityFlowerClaimXhhRsp.awards:type_name -> corepb.Item
-	81,  // 103: gamepb.activitypb.ActivityBodyPetDiary.pet:type_name -> gamepb.activitypb.PetDiaryPet
-	82,  // 104: gamepb.activitypb.ActivityBodyPetDiary.home:type_name -> gamepb.activitypb.PetDiaryHome
-	83,  // 105: gamepb.activitypb.ActivityBodyPetDiary.escort:type_name -> gamepb.activitypb.PetDiaryEscort
-	85,  // 106: gamepb.activitypb.ActivityBodyPetDiary.photo_wall:type_name -> gamepb.activitypb.PetDiaryPhotoWall
-	86,  // 107: gamepb.activitypb.ActivityBodyPetDiary.pouch:type_name -> gamepb.activitypb.PetDiaryPouch
-	96,  // 108: gamepb.activitypb.PetDiaryEscort.cake:type_name -> corepb.Item
-	84,  // 109: gamepb.activitypb.PetDiaryPhotoWall.entries:type_name -> gamepb.activitypb.PetDiaryPhotoEntry
-	87,  // 110: gamepb.activitypb.PetDiaryPouch.slot:type_name -> gamepb.activitypb.PetDiaryPouchSlot
-	70,  // 111: gamepb.activitypb.ListReply.groups:type_name -> gamepb.activitypb.ActivityNode
-	88,  // 112: gamepb.activitypb.ListReply.activity_windows:type_name -> gamepb.activitypb.ActivityWindow
-	70,  // 113: gamepb.activitypb.GetGroupReply.group:type_name -> gamepb.activitypb.ActivityNode
-	96,  // 114: gamepb.activitypb.StarRecordReward.rewards:type_name -> corepb.Item
-	91,  // 115: gamepb.activitypb.StarRecordInfo.records:type_name -> gamepb.activitypb.StarRecordReward
-	92,  // 116: gamepb.activitypb.StarRecordInfo.configs:type_name -> gamepb.activitypb.StarRecordConfig
-	96,  // 117: gamepb.activitypb.StarRecordClaimResult.rewards:type_name -> corepb.Item
-	99,  // 118: gamepb.activitypb.OperateReply.maple_market_get_shop:type_name -> gamepb.activitypb.MapleMarketGetShopRsp
-	100, // 119: gamepb.activitypb.OperateReply.maple_market_sell:type_name -> gamepb.activitypb.MapleMarketSellRsp
-	101, // 120: gamepb.activitypb.OperateReply.maple_market_get_purchase_log:type_name -> gamepb.activitypb.MapleMarketGetPurchaseLogRsp
-	102, // 121: gamepb.activitypb.OperateReply.maple_market_exchange:type_name -> gamepb.activitypb.MapleMarketExchangeRsp
-	103, // 122: gamepb.activitypb.OperateReply.maple_market_get_goods_list:type_name -> gamepb.activitypb.MapleMarketGetGoodsListRsp
-	104, // 123: gamepb.activitypb.OperateReply.maple_market_share_boost:type_name -> gamepb.activitypb.MapleMarketShareBoostRsp
-	105, // 124: gamepb.activitypb.OperateReply.maple_market_claim_commission:type_name -> gamepb.activitypb.MapleMarketClaimCommissionRsp
-	43,  // 125: gamepb.activitypb.OperateReply.sweet_potato_seed_claim:type_name -> gamepb.activitypb.SweetPotatoSeedClaimResult
-	64,  // 126: gamepb.activitypb.OperateReply.data:type_name -> gamepb.activitypb.ActivityData
-	96,  // 127: gamepb.activitypb.OperateReply.rewards:type_name -> corepb.Item
-	57,  // 128: gamepb.activitypb.OperateReply.draw_result:type_name -> gamepb.activitypb.DrawResult
-	61,  // 129: gamepb.activitypb.OperateReply.qingmei_brew_started:type_name -> gamepb.activitypb.QingMeiBrewStarted
-	62,  // 130: gamepb.activitypb.OperateReply.qingmei_quote:type_name -> gamepb.activitypb.QingMeiQuote
-	63,  // 131: gamepb.activitypb.OperateReply.qingmei_settlement:type_name -> gamepb.activitypb.QingMeiSettlement
-	94,  // 132: gamepb.activitypb.OperateReply.star_record_claim:type_name -> gamepb.activitypb.StarRecordClaimResult
-	96,  // 133: gamepb.activitypb.OperateReply.qixi_gift_result:type_name -> corepb.Item
-	75,  // 134: gamepb.activitypb.OperateReply.charity_flower_claim_share:type_name -> gamepb.activitypb.CharityFlowerClaimShareRsp
-	76,  // 135: gamepb.activitypb.OperateReply.charity_flower_donate_all:type_name -> gamepb.activitypb.CharityFlowerDonateAllRsp
-	77,  // 136: gamepb.activitypb.OperateReply.charity_flower_claim_reward:type_name -> gamepb.activitypb.CharityFlowerClaimRewardRsp
-	78,  // 137: gamepb.activitypb.OperateReply.charity_flower_claim_xhh:type_name -> gamepb.activitypb.CharityFlowerClaimXhhRsp
-	79,  // 138: gamepb.activitypb.OperateReply.charity_flower_set_compliance_agreed:type_name -> gamepb.activitypb.CharityFlowerSetComplianceAgreedRsp
-	20,  // 139: gamepb.activitypb.OperateReply.tech_tree_submit_node:type_name -> gamepb.activitypb.TechTreeSubmitNodeRsp
-	25,  // 140: gamepb.activitypb.OperateReply.wish_sign_draw:type_name -> gamepb.activitypb.WishSignDrawRsp
-	26,  // 141: gamepb.activitypb.OperateReply.wish_sign_claim:type_name -> gamepb.activitypb.WishSignClaimRsp
-	34,  // 142: gamepb.activitypb.OperateReply.share_reward_share:type_name -> gamepb.activitypb.ShareRewardShareRsp
-	35,  // 143: gamepb.activitypb.OperateReply.share_reward_claim_milestones:type_name -> gamepb.activitypb.ShareRewardClaimMilestonesRsp
-	36,  // 144: gamepb.activitypb.OperateReply.share_reward_claim_daily:type_name -> gamepb.activitypb.ShareRewardClaimDailyRsp
-	2,   // 145: gamepb.activitypb.ActivityService.List:input_type -> gamepb.activitypb.ListRequest
-	3,   // 146: gamepb.activitypb.ActivityService.GetGroup:input_type -> gamepb.activitypb.GetGroupRequest
-	46,  // 147: gamepb.activitypb.ActivityService.Operate:input_type -> gamepb.activitypb.OperateRequest
-	89,  // 148: gamepb.activitypb.ActivityService.List:output_type -> gamepb.activitypb.ListReply
-	90,  // 149: gamepb.activitypb.ActivityService.GetGroup:output_type -> gamepb.activitypb.GetGroupReply
-	95,  // 150: gamepb.activitypb.ActivityService.Operate:output_type -> gamepb.activitypb.OperateReply
-	148, // [148:151] is the sub-list for method output_type
-	145, // [145:148] is the sub-list for method input_type
-	145, // [145:145] is the sub-list for extension type_name
-	145, // [145:145] is the sub-list for extension extendee
-	0,   // [0:145] is the sub-list for field type_name
+	73,  // 47: gamepb.activitypb.OperateRequest.task_claim:type_name -> gamepb.activitypb.TaskClaimReq
+	75,  // 48: gamepb.activitypb.OperateRequest.task_tier_claim:type_name -> gamepb.activitypb.TaskTierClaimReq
+	80,  // 49: gamepb.activitypb.OperateRequest.growth_fund_claim:type_name -> gamepb.activitypb.GrowthFundClaimReq
+	112, // 50: gamepb.activitypb.RandomShopItem.item:type_name -> corepb.Item
+	112, // 51: gamepb.activitypb.RandomShopItem.cost:type_name -> corepb.Item
+	50,  // 52: gamepb.activitypb.RandomShopInfo.items:type_name -> gamepb.activitypb.RandomShopItem
+	112, // 53: gamepb.activitypb.ExchangeShopItem.item:type_name -> corepb.Item
+	112, // 54: gamepb.activitypb.ExchangeShopItem.cost:type_name -> corepb.Item
+	52,  // 55: gamepb.activitypb.ExchangeShopInfo.items:type_name -> gamepb.activitypb.ExchangeShopItem
+	112, // 56: gamepb.activitypb.DrawPoolItem.item:type_name -> corepb.Item
+	54,  // 57: gamepb.activitypb.DrawInfo.rewards:type_name -> gamepb.activitypb.DrawPoolItem
+	112, // 58: gamepb.activitypb.DrawReward.item:type_name -> corepb.Item
+	56,  // 59: gamepb.activitypb.DrawResult.rewards:type_name -> gamepb.activitypb.DrawReward
+	112, // 60: gamepb.activitypb.DrawResult.items:type_name -> corepb.Item
+	112, // 61: gamepb.activitypb.DrawResult.cost:type_name -> corepb.Item
+	112, // 62: gamepb.activitypb.QingMeiDailySeedGrant.item:type_name -> corepb.Item
+	58,  // 63: gamepb.activitypb.QingMeiDailySeedData.grant:type_name -> gamepb.activitypb.QingMeiDailySeedGrant
+	112, // 64: gamepb.activitypb.QingMeiSettlement.reward:type_name -> corepb.Item
+	59,  // 65: gamepb.activitypb.ActivityData.qingmei_daily_seed:type_name -> gamepb.activitypb.QingMeiDailySeedData
+	60,  // 66: gamepb.activitypb.ActivityData.qingmei_brew:type_name -> gamepb.activitypb.QingMeiBrewData
+	62,  // 67: gamepb.activitypb.ActivityData.qingmei_quote:type_name -> gamepb.activitypb.QingMeiQuote
+	51,  // 68: gamepb.activitypb.ActivityInfo.random_shop:type_name -> gamepb.activitypb.RandomShopInfo
+	53,  // 69: gamepb.activitypb.ActivityInfo.exchange_shop:type_name -> gamepb.activitypb.ExchangeShopInfo
+	55,  // 70: gamepb.activitypb.ActivityInfo.draw_info:type_name -> gamepb.activitypb.DrawInfo
+	112, // 71: gamepb.activitypb.QixiBridgeStage.cost:type_name -> corepb.Item
+	112, // 72: gamepb.activitypb.QixiBridgeStage.rewards:type_name -> corepb.Item
+	112, // 73: gamepb.activitypb.QixiBridgeInfo.balances:type_name -> corepb.Item
+	66,  // 74: gamepb.activitypb.QixiBridgeInfo.stages:type_name -> gamepb.activitypb.QixiBridgeStage
+	112, // 75: gamepb.activitypb.QixiGiftRule.cost:type_name -> corepb.Item
+	112, // 76: gamepb.activitypb.QixiGiftRule.reward:type_name -> corepb.Item
+	68,  // 77: gamepb.activitypb.QixiGiftInfo.rule:type_name -> gamepb.activitypb.QixiGiftRule
+	112, // 78: gamepb.activitypb.ActivityTaskInfo.reward:type_name -> corepb.Item
+	112, // 79: gamepb.activitypb.TaskTierInfo.reward:type_name -> corepb.Item
+	70,  // 80: gamepb.activitypb.ActivityBodyTask.tasks:type_name -> gamepb.activitypb.ActivityTaskInfo
+	71,  // 81: gamepb.activitypb.ActivityBodyTask.tiers:type_name -> gamepb.activitypb.TaskTierInfo
+	112, // 82: gamepb.activitypb.TaskClaimRsp.awards:type_name -> corepb.Item
+	112, // 83: gamepb.activitypb.TaskTierClaimRsp.awards:type_name -> corepb.Item
+	77,  // 84: gamepb.activitypb.GrowthFundTierView.conditions:type_name -> gamepb.activitypb.GrowthFundConditionView
+	112, // 85: gamepb.activitypb.GrowthFundTierView.reward:type_name -> corepb.Item
+	112, // 86: gamepb.activitypb.GrowthFundTierView.free_reward:type_name -> corepb.Item
+	78,  // 87: gamepb.activitypb.GrowthFundGroupView.tiers:type_name -> gamepb.activitypb.GrowthFundTierView
+	112, // 88: gamepb.activitypb.ActivityBodyGrowthFund.unlock_cost:type_name -> corepb.Item
+	78,  // 89: gamepb.activitypb.ActivityBodyGrowthFund.tiers:type_name -> gamepb.activitypb.GrowthFundTierView
+	111, // 90: gamepb.activitypb.ActivityBodyGrowthFund.anim_played_tiers:type_name -> gamepb.activitypb.ActivityBodyGrowthFund.AnimPlayedTiersEntry
+	79,  // 91: gamepb.activitypb.ActivityBodyGrowthFund.groups:type_name -> gamepb.activitypb.GrowthFundGroupView
+	112, // 92: gamepb.activitypb.ClaimGrowthFundRsp.awards:type_name -> corepb.Item
+	81,  // 93: gamepb.activitypb.ClaimGrowthFundRsp.claimed_tiers:type_name -> gamepb.activitypb.GrowthFundClaimedTier
+	45,  // 94: gamepb.activitypb.ActivityNode.sweet_potato:type_name -> gamepb.activitypb.SweetPotatoState
+	65,  // 95: gamepb.activitypb.ActivityNode.activity:type_name -> gamepb.activitypb.ActivityInfo
+	85,  // 96: gamepb.activitypb.ActivityNode.children:type_name -> gamepb.activitypb.ActivityNode
+	51,  // 97: gamepb.activitypb.ActivityNode.random_shop:type_name -> gamepb.activitypb.RandomShopInfo
+	53,  // 98: gamepb.activitypb.ActivityNode.exchange_shop:type_name -> gamepb.activitypb.ExchangeShopInfo
+	55,  // 99: gamepb.activitypb.ActivityNode.draw_info:type_name -> gamepb.activitypb.DrawInfo
+	108, // 100: gamepb.activitypb.ActivityNode.star_record:type_name -> gamepb.activitypb.StarRecordInfo
+	67,  // 101: gamepb.activitypb.ActivityNode.qixi_bridge:type_name -> gamepb.activitypb.QixiBridgeInfo
+	69,  // 102: gamepb.activitypb.ActivityNode.qixi_gift:type_name -> gamepb.activitypb.QixiGiftInfo
+	9,   // 103: gamepb.activitypb.ActivityNode.weather_tasks:type_name -> gamepb.activitypb.WeatherTaskInfo
+	12,  // 104: gamepb.activitypb.ActivityNode.weather_research:type_name -> gamepb.activitypb.WeatherResearchInfo
+	89,  // 105: gamepb.activitypb.ActivityNode.charity_flower:type_name -> gamepb.activitypb.ActivityBodyCharityFlower
+	95,  // 106: gamepb.activitypb.ActivityNode.pet_diary:type_name -> gamepb.activitypb.ActivityBodyPetDiary
+	24,  // 107: gamepb.activitypb.ActivityNode.wish_sign:type_name -> gamepb.activitypb.ActivityBodyWishSign
+	32,  // 108: gamepb.activitypb.ActivityNode.share_reward:type_name -> gamepb.activitypb.ActivityBodyShareReward
+	82,  // 109: gamepb.activitypb.ActivityNode.growth_fund:type_name -> gamepb.activitypb.ActivityBodyGrowthFund
+	72,  // 110: gamepb.activitypb.ActivityNode.task:type_name -> gamepb.activitypb.ActivityBodyTask
+	112, // 111: gamepb.activitypb.CharityFlowerPersonalReward.reward:type_name -> corepb.Item
+	112, // 112: gamepb.activitypb.CharityFlowerGlobalReward.reward:type_name -> corepb.Item
+	0,   // 113: gamepb.activitypb.ActivityBodyCharityFlower.share_status:type_name -> gamepb.activitypb.CharityFlowerShareStatus
+	112, // 114: gamepb.activitypb.ActivityBodyCharityFlower.share_reward:type_name -> corepb.Item
+	86,  // 115: gamepb.activitypb.ActivityBodyCharityFlower.personal_rewards:type_name -> gamepb.activitypb.CharityFlowerPersonalReward
+	87,  // 116: gamepb.activitypb.ActivityBodyCharityFlower.global_rewards:type_name -> gamepb.activitypb.CharityFlowerGlobalReward
+	112, // 117: gamepb.activitypb.ActivityBodyCharityFlower.final_reward:type_name -> corepb.Item
+	1,   // 118: gamepb.activitypb.ActivityBodyCharityFlower.xhh_status:type_name -> gamepb.activitypb.CharityFlowerXhhStatus
+	88,  // 119: gamepb.activitypb.ActivityBodyCharityFlower.xhh_success_orders:type_name -> gamepb.activitypb.CharityFlowerXhhSuccessOrder
+	112, // 120: gamepb.activitypb.ActivityBodyCharityFlower.xhh_reward:type_name -> corepb.Item
+	112, // 121: gamepb.activitypb.CharityFlowerClaimShareRsp.awards:type_name -> corepb.Item
+	112, // 122: gamepb.activitypb.CharityFlowerClaimRewardRsp.awards:type_name -> corepb.Item
+	112, // 123: gamepb.activitypb.CharityFlowerClaimXhhRsp.awards:type_name -> corepb.Item
+	96,  // 124: gamepb.activitypb.ActivityBodyPetDiary.pet:type_name -> gamepb.activitypb.PetDiaryPet
+	97,  // 125: gamepb.activitypb.ActivityBodyPetDiary.home:type_name -> gamepb.activitypb.PetDiaryHome
+	98,  // 126: gamepb.activitypb.ActivityBodyPetDiary.escort:type_name -> gamepb.activitypb.PetDiaryEscort
+	100, // 127: gamepb.activitypb.ActivityBodyPetDiary.photo_wall:type_name -> gamepb.activitypb.PetDiaryPhotoWall
+	101, // 128: gamepb.activitypb.ActivityBodyPetDiary.pouch:type_name -> gamepb.activitypb.PetDiaryPouch
+	112, // 129: gamepb.activitypb.PetDiaryEscort.cake:type_name -> corepb.Item
+	99,  // 130: gamepb.activitypb.PetDiaryPhotoWall.entries:type_name -> gamepb.activitypb.PetDiaryPhotoEntry
+	102, // 131: gamepb.activitypb.PetDiaryPouch.slot:type_name -> gamepb.activitypb.PetDiaryPouchSlot
+	85,  // 132: gamepb.activitypb.ListReply.groups:type_name -> gamepb.activitypb.ActivityNode
+	103, // 133: gamepb.activitypb.ListReply.activity_windows:type_name -> gamepb.activitypb.ActivityWindow
+	85,  // 134: gamepb.activitypb.GetGroupReply.group:type_name -> gamepb.activitypb.ActivityNode
+	112, // 135: gamepb.activitypb.StarRecordReward.rewards:type_name -> corepb.Item
+	106, // 136: gamepb.activitypb.StarRecordInfo.records:type_name -> gamepb.activitypb.StarRecordReward
+	107, // 137: gamepb.activitypb.StarRecordInfo.configs:type_name -> gamepb.activitypb.StarRecordConfig
+	112, // 138: gamepb.activitypb.StarRecordClaimResult.rewards:type_name -> corepb.Item
+	115, // 139: gamepb.activitypb.OperateReply.maple_market_get_shop:type_name -> gamepb.activitypb.MapleMarketGetShopRsp
+	116, // 140: gamepb.activitypb.OperateReply.maple_market_sell:type_name -> gamepb.activitypb.MapleMarketSellRsp
+	117, // 141: gamepb.activitypb.OperateReply.maple_market_get_purchase_log:type_name -> gamepb.activitypb.MapleMarketGetPurchaseLogRsp
+	118, // 142: gamepb.activitypb.OperateReply.maple_market_exchange:type_name -> gamepb.activitypb.MapleMarketExchangeRsp
+	119, // 143: gamepb.activitypb.OperateReply.maple_market_get_goods_list:type_name -> gamepb.activitypb.MapleMarketGetGoodsListRsp
+	120, // 144: gamepb.activitypb.OperateReply.maple_market_share_boost:type_name -> gamepb.activitypb.MapleMarketShareBoostRsp
+	121, // 145: gamepb.activitypb.OperateReply.maple_market_claim_commission:type_name -> gamepb.activitypb.MapleMarketClaimCommissionRsp
+	43,  // 146: gamepb.activitypb.OperateReply.sweet_potato_seed_claim:type_name -> gamepb.activitypb.SweetPotatoSeedClaimResult
+	64,  // 147: gamepb.activitypb.OperateReply.data:type_name -> gamepb.activitypb.ActivityData
+	112, // 148: gamepb.activitypb.OperateReply.rewards:type_name -> corepb.Item
+	57,  // 149: gamepb.activitypb.OperateReply.draw_result:type_name -> gamepb.activitypb.DrawResult
+	61,  // 150: gamepb.activitypb.OperateReply.qingmei_brew_started:type_name -> gamepb.activitypb.QingMeiBrewStarted
+	62,  // 151: gamepb.activitypb.OperateReply.qingmei_quote:type_name -> gamepb.activitypb.QingMeiQuote
+	63,  // 152: gamepb.activitypb.OperateReply.qingmei_settlement:type_name -> gamepb.activitypb.QingMeiSettlement
+	109, // 153: gamepb.activitypb.OperateReply.star_record_claim:type_name -> gamepb.activitypb.StarRecordClaimResult
+	112, // 154: gamepb.activitypb.OperateReply.qixi_gift_result:type_name -> corepb.Item
+	90,  // 155: gamepb.activitypb.OperateReply.charity_flower_claim_share:type_name -> gamepb.activitypb.CharityFlowerClaimShareRsp
+	91,  // 156: gamepb.activitypb.OperateReply.charity_flower_donate_all:type_name -> gamepb.activitypb.CharityFlowerDonateAllRsp
+	92,  // 157: gamepb.activitypb.OperateReply.charity_flower_claim_reward:type_name -> gamepb.activitypb.CharityFlowerClaimRewardRsp
+	93,  // 158: gamepb.activitypb.OperateReply.charity_flower_claim_xhh:type_name -> gamepb.activitypb.CharityFlowerClaimXhhRsp
+	94,  // 159: gamepb.activitypb.OperateReply.charity_flower_set_compliance_agreed:type_name -> gamepb.activitypb.CharityFlowerSetComplianceAgreedRsp
+	20,  // 160: gamepb.activitypb.OperateReply.tech_tree_submit_node:type_name -> gamepb.activitypb.TechTreeSubmitNodeRsp
+	25,  // 161: gamepb.activitypb.OperateReply.wish_sign_draw:type_name -> gamepb.activitypb.WishSignDrawRsp
+	26,  // 162: gamepb.activitypb.OperateReply.wish_sign_claim:type_name -> gamepb.activitypb.WishSignClaimRsp
+	34,  // 163: gamepb.activitypb.OperateReply.share_reward_share:type_name -> gamepb.activitypb.ShareRewardShareRsp
+	35,  // 164: gamepb.activitypb.OperateReply.share_reward_claim_milestones:type_name -> gamepb.activitypb.ShareRewardClaimMilestonesRsp
+	36,  // 165: gamepb.activitypb.OperateReply.share_reward_claim_daily:type_name -> gamepb.activitypb.ShareRewardClaimDailyRsp
+	83,  // 166: gamepb.activitypb.OperateReply.growth_fund_unlock:type_name -> gamepb.activitypb.UnlockGrowthFundRsp
+	84,  // 167: gamepb.activitypb.OperateReply.growth_fund_claim:type_name -> gamepb.activitypb.ClaimGrowthFundRsp
+	74,  // 168: gamepb.activitypb.OperateReply.task_claim:type_name -> gamepb.activitypb.TaskClaimRsp
+	76,  // 169: gamepb.activitypb.OperateReply.task_tier_claim:type_name -> gamepb.activitypb.TaskTierClaimRsp
+	2,   // 170: gamepb.activitypb.ActivityService.List:input_type -> gamepb.activitypb.ListRequest
+	3,   // 171: gamepb.activitypb.ActivityService.GetGroup:input_type -> gamepb.activitypb.GetGroupRequest
+	46,  // 172: gamepb.activitypb.ActivityService.Operate:input_type -> gamepb.activitypb.OperateRequest
+	104, // 173: gamepb.activitypb.ActivityService.List:output_type -> gamepb.activitypb.ListReply
+	105, // 174: gamepb.activitypb.ActivityService.GetGroup:output_type -> gamepb.activitypb.GetGroupReply
+	110, // 175: gamepb.activitypb.ActivityService.Operate:output_type -> gamepb.activitypb.OperateReply
+	173, // [173:176] is the sub-list for method output_type
+	170, // [170:173] is the sub-list for method input_type
+	170, // [170:170] is the sub-list for extension type_name
+	170, // [170:170] is the sub-list for extension extendee
+	0,   // [0:170] is the sub-list for field type_name
 }
 
 func init() { file_activitypb_proto_init() }
@@ -7205,7 +8391,7 @@ func file_activitypb_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_activitypb_proto_rawDesc), len(file_activitypb_proto_rawDesc)),
 			NumEnums:      2,
-			NumMessages:   94,
+			NumMessages:   110,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

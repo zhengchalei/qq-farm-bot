@@ -53,6 +53,17 @@ func BatchClaimTaskReward(c *gateway.Client, taskIDs []int64, doShared bool) (*p
 	return reply, nil
 }
 
+// ClientReportProgress reports client-side task progress for tasks whose condition is
+// reported by the official client (for example "打开好友面板").
+func ClientReportProgress(c *gateway.Client, taskID, progress int64) (*pb.ClientReportProgressReply, error) {
+	reply := &pb.ClientReportProgressReply{}
+	req := &pb.ClientReportProgressRequest{TaskId: taskID, Progress: progress}
+	if err := call(c, TaskService, "ClientReportProgress", req, reply); err != nil {
+		return nil, err
+	}
+	return reply, nil
+}
+
 // ClaimDailyReward claims pending activity milestone rewards (type 1 daily, 2 weekly).
 func ClaimDailyReward(c *gateway.Client, activeType int32, pointIDs []int64) (*pb.ClaimDailyRewardReply, error) {
 	reply := &pb.ClaimDailyRewardReply{}
@@ -71,23 +82,52 @@ func taskClaimable(task *pb.Task) bool {
 	return task.GetTotalProgress() > 0 && task.GetProgress() >= task.GetTotalProgress()
 }
 
-// collectClaimableTasks gathers unique claimable tasks for either the farm scene (exclude
-// ranch task types 4/5) or the ranch scene (only task types 4/5).
-func collectClaimableTasks(info *pb.TaskInfo, ranch bool) []*pb.Task {
+// taskScope selects which task types belong to the current scene. The server mixes farm
+// (types 0-3), ranch/homestead (4/5/6) and restaurant (7/8/9) tasks into the same TaskInfo
+// envelope, so each scene must only claim its own tasks.
+type taskScope int
+
+const (
+	taskScopeFarm taskScope = iota
+	taskScopeRanch
+	taskScopeRestaurant
+)
+
+// isRanchTaskType reports whether taskType belongs to the ranch/homestead scene.
+func isRanchTaskType(taskType int32) bool {
+	return taskType == 4 || taskType == 5 || taskType == 6
+}
+
+// isRestaurantTaskType reports whether taskType belongs to the restaurant scene.
+func isRestaurantTaskType(taskType int32) bool {
+	return taskType >= 7
+}
+
+// taskInScope reports whether a task belongs to the given scene.
+func taskInScope(task *pb.Task, scope taskScope) bool {
+	if task == nil {
+		return false
+	}
+	taskType := task.GetTaskType()
+	switch scope {
+	case taskScopeRanch:
+		return isRanchTaskType(taskType)
+	case taskScopeRestaurant:
+		return isRestaurantTaskType(taskType) || taskType == 0
+	default:
+		return !isRanchTaskType(taskType) && !isRestaurantTaskType(taskType)
+	}
+}
+
+// collectTasksInScope returns unique tasks (claimable or not) belonging to one scene.
+func collectTasksInScope(info *pb.TaskInfo, scope taskScope) []*pb.Task {
 	if info == nil {
 		return nil
 	}
 	seen := map[int64]bool{}
 	out := []*pb.Task{}
 	appendTask := func(task *pb.Task) {
-		if task == nil || task.GetId() <= 0 || seen[task.GetId()] {
-			return
-		}
-		isRanchType := task.GetTaskType() == 4 || task.GetTaskType() == 5
-		if ranch != isRanchType {
-			return
-		}
-		if !taskClaimable(task) {
+		if task == nil || task.GetId() <= 0 || seen[task.GetId()] || !taskInScope(task, scope) {
 			return
 		}
 		seen[task.GetId()] = true
@@ -100,6 +140,128 @@ func collectClaimableTasks(info *pb.TaskInfo, ranch bool) []*pb.Task {
 		}
 	}
 	return out
+}
+
+// collectClaimableTasks gathers unique claimable tasks for the requested scene.
+func collectClaimableTasks(info *pb.TaskInfo, ranch bool) []*pb.Task {
+	scope := taskScopeFarm
+	if ranch {
+		scope = taskScopeRanch
+	}
+	return collectClaimableTasksByScope(info, scope)
+}
+
+// collectClaimableTasksByScope gathers unique claimable tasks for one scene.
+func collectClaimableTasksByScope(info *pb.TaskInfo, scope taskScope) []*pb.Task {
+	out := []*pb.Task{}
+	for _, task := range collectTasksInScope(info, scope) {
+		if taskClaimable(task) {
+			out = append(out, task)
+		}
+	}
+	return out
+}
+
+// clientReportCondTypes are task cond_type values completed by reporting client progress
+// instead of a server-side game action (e.g. "打开好友面板").
+var clientReportCondTypes = map[int64]bool{15: true, 25: true}
+
+// isDailyTaskType reports whether the task type carries daily rather than growth progress.
+func isDailyTaskType(taskType int32) bool {
+	return taskType == 2 || taskType == 5 || taskType == 8
+}
+
+// pickClientReportedTasks selects incomplete client-reported growth tasks in one scope.
+func pickClientReportedTasks(info *pb.TaskInfo, scope taskScope) []*pb.Task {
+	out := []*pb.Task{}
+	for _, task := range collectTasksInScope(info, scope) {
+		if !clientReportCondTypes[task.GetCondType()] || !task.GetIsUnlocked() || task.GetIsClaimed() {
+			continue
+		}
+		if isDailyTaskType(task.GetTaskType()) || task.GetTotalProgress() <= 0 || task.GetProgress() >= task.GetTotalProgress() {
+			continue
+		}
+		out = append(out, task)
+	}
+	return out
+}
+
+// reportClientProgressTasks reports client-side task progress and returns the refreshed
+// TaskInfo along with how many tasks were advanced.
+func (a *Automation) reportClientProgressTasks(info *pb.TaskInfo, scope taskScope, label string) (*pb.TaskInfo, int) {
+	if info == nil {
+		return info, 0
+	}
+	advanced := 0
+	for _, task := range pickClientReportedTasks(info, scope) {
+		total := task.GetTotalProgress()
+		if total <= 0 {
+			total = 1
+		}
+		reply, err := ClientReportProgress(a.client, task.GetId(), total)
+		if err != nil {
+			a.logger.Warnf("%s：上报成长任务「%s」进度失败：%v", label, taskDesc(task), err)
+			continue
+		}
+		if reply.GetTaskInfo() != nil {
+			info = reply.GetTaskInfo()
+		}
+		updated := findTaskByID(info, task.GetId())
+		if updated != nil && updated.GetProgress() >= total {
+			advanced++
+			a.logger.Infof("%s：成长任务「%s」进度已补齐 (%d/%d)", label, taskDesc(task), total, total)
+		} else {
+			a.logger.Debugf("%s：成长任务「%s」进度上报未生效", label, taskDesc(task))
+		}
+		time.Sleep(taskStepDelay)
+	}
+	return info, advanced
+}
+
+// findTaskByID locates a task across all TaskInfo lists.
+func findTaskByID(info *pb.TaskInfo, id int64) *pb.Task {
+	if info == nil {
+		return nil
+	}
+	for _, list := range [][]*pb.Task{info.GetGrowthTasks(), info.GetDailyTasks(), info.GetTasks()} {
+		for _, task := range list {
+			if task != nil && task.GetId() == id {
+				return task
+			}
+		}
+	}
+	return nil
+}
+
+// claimPendingActives claims all DONE activity milestone rewards in one TaskInfo.
+func (a *Automation) claimPendingActives(info *pb.TaskInfo, label string) (*pb.TaskInfo, int) {
+	if info == nil {
+		return info, 0
+	}
+	claimed := 0
+	for _, active := range info.GetActives() {
+		ids := activePendingPointIDs(active)
+		if len(ids) == 0 {
+			continue
+		}
+		reply, err := ClaimDailyReward(a.client, active.GetType(), ids)
+		if err != nil {
+			a.logger.Warnf("%s：领取%s奖励失败：%v", label, activeLabel(active.GetType()), err)
+			continue
+		}
+		claimed += len(ids)
+		if reply.GetTaskInfo() != nil {
+			info = reply.GetTaskInfo()
+		}
+		text := a.formatTravelRewards(reply.GetItems())
+		if text != "" {
+			a.logger.Infof("%s：领取%s奖励（%d 档）→ %s", label, activeLabel(active.GetType()), len(ids), text)
+		} else {
+			a.logger.Infof("%s：领取%s奖励（%d 档）", label, activeLabel(active.GetType()), len(ids))
+		}
+		time.Sleep(taskStepDelay)
+	}
+	return info, claimed
 }
 
 // activePendingPointIDs returns point ids whose ActiveReward status is DONE (2).
@@ -117,14 +279,18 @@ func activePendingPointIDs(active *pb.Active) []int64 {
 }
 
 // taskLabel names a task by scene and task type for logs.
-func taskLabel(task *pb.Task, ranch bool) string {
-	if ranch {
-		if task.GetTaskType() == 5 {
-			return "每日任务"
-		}
-		return "成长任务"
+func taskLabel(task *pb.Task, scope taskScope) string {
+	taskType := task.GetTaskType()
+	if isDailyTaskType(taskType) {
+		return "每日任务"
 	}
-	switch task.GetTaskType() {
+	switch scope {
+	case taskScopeRestaurant:
+		return "餐厅任务"
+	case taskScopeRanch:
+		return "牧场任务"
+	}
+	switch taskType {
 	case 1:
 		return "成长任务"
 	case 2:
@@ -166,6 +332,46 @@ func (a *Automation) claimOneTask(task *pb.Task) (*pb.ClaimTaskRewardReply, bool
 	return reply, shared, err
 }
 
+// claimTasksInScope claims every claimable task in one scene, in multiple passes so
+// newly unlocked growth tasks in the same check are also claimed.
+func (a *Automation) claimTasksInScope(info *pb.TaskInfo, scope taskScope, label string) (*pb.TaskInfo, int) {
+	claimed := 0
+	for pass := 0; pass < farmTaskMaxPasses; pass++ {
+		tasks := collectClaimableTasksByScope(info, scope)
+		if len(tasks) == 0 {
+			break
+		}
+		claimedThisPass := 0
+		for _, task := range tasks {
+			reply, shared, err := a.claimOneTask(task)
+			if err != nil {
+				a.logger.Warnf("%s：领取%s「%s」失败：%v", label, taskLabel(task, scope), taskDesc(task), err)
+				continue
+			}
+			claimed++
+			claimedThisPass++
+			if reply.GetTaskInfo() != nil {
+				info = reply.GetTaskInfo()
+			}
+			shareTag := ""
+			if shared {
+				shareTag = fmt.Sprintf("（%d倍）", task.GetShareMultiple())
+			}
+			rewardText := a.formatTravelRewards(reply.GetItems())
+			if rewardText != "" {
+				a.logger.Infof("%s：领取%s「%s」%s → %s", label, taskLabel(task, scope), taskDesc(task), shareTag, rewardText)
+			} else {
+				a.logger.Infof("%s：领取%s「%s」%s", label, taskLabel(task, scope), taskDesc(task), shareTag)
+			}
+			time.Sleep(taskStepDelay)
+		}
+		if claimedThisPass == 0 {
+			break
+		}
+	}
+	return info, claimed
+}
+
 // maybeClaimFarmTasks checks farm tasks and activity rewards at most once per check interval.
 func (a *Automation) maybeClaimFarmTasks() {
 	if !a.opts.DoFarmTasks || a.client == nil {
@@ -182,70 +388,20 @@ func (a *Automation) maybeClaimFarmTasks() {
 		a.logger.Warnf("任务：读取农场任务失败，%d 分钟后重试：%v", int(taskBackoffInterval.Minutes()), err)
 		return
 	}
-	claimedTasks, claimedActives := 0, 0
-	for pass := 0; pass < farmTaskMaxPasses; pass++ {
-		tasks := collectClaimableTasks(info, false)
-		if len(tasks) == 0 {
-			break
-		}
-		claimedThisPass := 0
-		for _, task := range tasks {
-			reply, shared, cerr := a.claimOneTask(task)
-			if cerr != nil {
-				a.logger.Warnf("任务：领取%s「%s」失败：%v", taskLabel(task, false), taskDesc(task), cerr)
-				continue
-			}
-			claimedTasks++
-			claimedThisPass++
-			if reply.GetTaskInfo() != nil {
-				info = reply.GetTaskInfo()
-			}
-			shareTag := ""
-			if shared {
-				shareTag = fmt.Sprintf("（%d倍）", task.GetShareMultiple())
-			}
-			rewardText := a.formatTravelRewards(reply.GetItems())
-			if rewardText != "" {
-				a.logger.Infof("任务：领取%s「%s」%s → %s", taskLabel(task, false), taskDesc(task), shareTag, rewardText)
-			} else {
-				a.logger.Infof("任务：领取%s「%s」%s", taskLabel(task, false), taskDesc(task), shareTag)
-			}
-			time.Sleep(taskStepDelay)
-		}
-		if claimedThisPass == 0 {
-			break
+	info, reported := a.reportClientProgressTasks(info, taskScopeFarm, "任务")
+	if reported > 0 {
+		if fresh, ferr := GetTaskInfo(a.client, 0); ferr == nil {
+			info = fresh
 		}
 	}
-	if info != nil {
-		for _, active := range info.GetActives() {
-			ids := activePendingPointIDs(active)
-			if len(ids) == 0 {
-				continue
-			}
-			reply, aerr := ClaimDailyReward(a.client, active.GetType(), ids)
-			if aerr != nil {
-				a.logger.Warnf("任务：领取%s奖励失败：%v", activeLabel(active.GetType()), aerr)
-				continue
-			}
-			claimedActives += len(ids)
-			if reply.GetTaskInfo() != nil {
-				info = reply.GetTaskInfo()
-			}
-			rewardText := a.formatTravelRewards(reply.GetItems())
-			if rewardText != "" {
-				a.logger.Infof("任务：领取%s奖励（%d 档）→ %s", activeLabel(active.GetType()), len(ids), rewardText)
-			} else {
-				a.logger.Infof("任务：领取%s奖励（%d 档）", activeLabel(active.GetType()), len(ids))
-			}
-			time.Sleep(taskStepDelay)
-		}
-	}
-	if claimedTasks == 0 && claimedActives == 0 {
+	info, claimedTasks := a.claimTasksInScope(info, taskScopeFarm, "任务")
+	_, claimedActives := a.claimPendingActives(info, "任务")
+	if reported == 0 && claimedTasks == 0 && claimedActives == 0 {
 		a.logger.Debugf("任务：农场暂无可领取的任务或活跃奖励")
 	}
 }
 
-// maybeClaimRanchTasks claims ranch-scene tasks (types 4/5). It must be called while the
+// maybeClaimRanchTasks claims ranch-scene tasks (types 4/5/6). It must be called while the
 // session is in the ranch scene; TaskInfo is queried with global_scene_id=2.
 func (a *Automation) maybeClaimRanchTasks() {
 	if !a.opts.DoRanchTasks || a.client == nil {
@@ -262,32 +418,23 @@ func (a *Automation) maybeClaimRanchTasks() {
 		a.logger.Debugf("牧场任务：读取牧场任务失败，稍后重试：%v", err)
 		return
 	}
-	tasks := collectClaimableTasks(info, true)
-	if len(tasks) == 0 {
+	info, _ = a.reportClientProgressTasks(info, taskScopeRanch, "牧场任务")
+	info, claimed := a.claimTasksInScope(info, taskScopeRanch, "牧场任务")
+	_, claimedActives := a.claimPendingActives(info, "牧场任务")
+	if claimed == 0 && claimedActives == 0 {
 		a.logger.Debugf("牧场任务：暂无可领取的任务奖励")
-		return
 	}
-	claimed := 0
-	for _, task := range tasks {
-		reply, shared, cerr := a.claimOneTask(task)
-		if cerr != nil {
-			a.logger.Warnf("牧场任务：领取%s「%s」失败：%v", taskLabel(task, true), taskDesc(task), cerr)
-			continue
+}
+
+// claimRestaurantTasks claims restaurant-scene task rewards and activity milestones.
+func (a *Automation) claimRestaurantTasks(info *pb.TaskInfo) int {
+	info, reported := a.reportClientProgressTasks(info, taskScopeRestaurant, "餐厅任务")
+	if reported > 0 {
+		if fresh, ferr := GetTaskInfo(a.client, restaurantSceneID); ferr == nil {
+			info = fresh
 		}
-		claimed++
-		shareTag := ""
-		if shared {
-			shareTag = fmt.Sprintf("（%d倍）", task.GetShareMultiple())
-		}
-		rewardText := a.formatTravelRewards(reply.GetItems())
-		if rewardText != "" {
-			a.logger.Infof("牧场任务：领取%s「%s」%s → %s", taskLabel(task, true), taskDesc(task), shareTag, rewardText)
-		} else {
-			a.logger.Infof("牧场任务：领取%s「%s」%s", taskLabel(task, true), taskDesc(task), shareTag)
-		}
-		time.Sleep(taskStepDelay)
 	}
-	if claimed > 0 {
-		a.logger.Infof("牧场任务：本轮共领取 %d 个任务奖励", claimed)
-	}
+	info, claimed := a.claimTasksInScope(info, taskScopeRestaurant, "餐厅任务")
+	_, claimedActives := a.claimPendingActives(info, "餐厅任务")
+	return claimed + claimedActives
 }

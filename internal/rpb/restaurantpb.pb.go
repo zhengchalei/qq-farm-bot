@@ -1916,6 +1916,75 @@ func (x *SocialItem) GetPlacerAvatarUrl() string {
 	return ""
 }
 
+// 官方 itempb.UseReply.restaurant：使用餐厅道具后的结果（摆放鲜花 / 丢垃圾）。
+type RestaurantItemUseResult struct {
+	state               protoimpl.MessageState `protogen:"open.v1"`
+	Trashes             []*Trash               `protobuf:"bytes,1,rep,name=trashes,proto3" json:"trashes,omitempty"`
+	RemainingThrowTimes int64                  `protobuf:"varint,2,opt,name=remaining_throw_times,json=remainingThrowTimes,proto3" json:"remaining_throw_times,omitempty"`
+	SocialItems         []*SocialItem          `protobuf:"bytes,3,rep,name=social_items,json=socialItems,proto3" json:"social_items,omitempty"`
+	RemainingCapacity   int64                  `protobuf:"varint,4,opt,name=remaining_capacity,json=remainingCapacity,proto3" json:"remaining_capacity,omitempty"`
+	unknownFields       protoimpl.UnknownFields
+	sizeCache           protoimpl.SizeCache
+}
+
+func (x *RestaurantItemUseResult) Reset() {
+	*x = RestaurantItemUseResult{}
+	mi := &file_restaurantpb_proto_msgTypes[25]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RestaurantItemUseResult) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RestaurantItemUseResult) ProtoMessage() {}
+
+func (x *RestaurantItemUseResult) ProtoReflect() protoreflect.Message {
+	mi := &file_restaurantpb_proto_msgTypes[25]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RestaurantItemUseResult.ProtoReflect.Descriptor instead.
+func (*RestaurantItemUseResult) Descriptor() ([]byte, []int) {
+	return file_restaurantpb_proto_rawDescGZIP(), []int{25}
+}
+
+func (x *RestaurantItemUseResult) GetTrashes() []*Trash {
+	if x != nil {
+		return x.Trashes
+	}
+	return nil
+}
+
+func (x *RestaurantItemUseResult) GetRemainingThrowTimes() int64 {
+	if x != nil {
+		return x.RemainingThrowTimes
+	}
+	return 0
+}
+
+func (x *RestaurantItemUseResult) GetSocialItems() []*SocialItem {
+	if x != nil {
+		return x.SocialItems
+	}
+	return nil
+}
+
+func (x *RestaurantItemUseResult) GetRemainingCapacity() int64 {
+	if x != nil {
+		return x.RemainingCapacity
+	}
+	return 0
+}
+
 type MoochStatus struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Enabled       bool                   `protobuf:"varint,1,opt,name=enabled,proto3" json:"enabled,omitempty"`
@@ -1929,7 +1998,7 @@ type MoochStatus struct {
 
 func (x *MoochStatus) Reset() {
 	*x = MoochStatus{}
-	mi := &file_restaurantpb_proto_msgTypes[25]
+	mi := &file_restaurantpb_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1941,7 +2010,7 @@ func (x *MoochStatus) String() string {
 func (*MoochStatus) ProtoMessage() {}
 
 func (x *MoochStatus) ProtoReflect() protoreflect.Message {
-	mi := &file_restaurantpb_proto_msgTypes[25]
+	mi := &file_restaurantpb_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1954,7 +2023,7 @@ func (x *MoochStatus) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MoochStatus.ProtoReflect.Descriptor instead.
 func (*MoochStatus) Descriptor() ([]byte, []int) {
-	return file_restaurantpb_proto_rawDescGZIP(), []int{25}
+	return file_restaurantpb_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *MoochStatus) GetEnabled() bool {
@@ -2004,7 +2073,7 @@ type SocialView struct {
 
 func (x *SocialView) Reset() {
 	*x = SocialView{}
-	mi := &file_restaurantpb_proto_msgTypes[26]
+	mi := &file_restaurantpb_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2016,7 +2085,7 @@ func (x *SocialView) String() string {
 func (*SocialView) ProtoMessage() {}
 
 func (x *SocialView) ProtoReflect() protoreflect.Message {
-	mi := &file_restaurantpb_proto_msgTypes[26]
+	mi := &file_restaurantpb_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2029,7 +2098,7 @@ func (x *SocialView) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SocialView.ProtoReflect.Descriptor instead.
 func (*SocialView) Descriptor() ([]byte, []int) {
-	return file_restaurantpb_proto_rawDescGZIP(), []int{26}
+	return file_restaurantpb_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *SocialView) GetMoochStatus() *MoochStatus {
@@ -2079,7 +2148,7 @@ type Learner struct {
 
 func (x *Learner) Reset() {
 	*x = Learner{}
-	mi := &file_restaurantpb_proto_msgTypes[27]
+	mi := &file_restaurantpb_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2091,7 +2160,7 @@ func (x *Learner) String() string {
 func (*Learner) ProtoMessage() {}
 
 func (x *Learner) ProtoReflect() protoreflect.Message {
-	mi := &file_restaurantpb_proto_msgTypes[27]
+	mi := &file_restaurantpb_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2104,7 +2173,7 @@ func (x *Learner) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Learner.ProtoReflect.Descriptor instead.
 func (*Learner) Descriptor() ([]byte, []int) {
-	return file_restaurantpb_proto_rawDescGZIP(), []int{27}
+	return file_restaurantpb_proto_rawDescGZIP(), []int{28}
 }
 
 func (x *Learner) GetProfile() *Profile {
@@ -2202,7 +2271,7 @@ type Staff struct {
 
 func (x *Staff) Reset() {
 	*x = Staff{}
-	mi := &file_restaurantpb_proto_msgTypes[28]
+	mi := &file_restaurantpb_proto_msgTypes[29]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2214,7 +2283,7 @@ func (x *Staff) String() string {
 func (*Staff) ProtoMessage() {}
 
 func (x *Staff) ProtoReflect() protoreflect.Message {
-	mi := &file_restaurantpb_proto_msgTypes[28]
+	mi := &file_restaurantpb_proto_msgTypes[29]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2227,7 +2296,7 @@ func (x *Staff) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Staff.ProtoReflect.Descriptor instead.
 func (*Staff) Descriptor() ([]byte, []int) {
-	return file_restaurantpb_proto_rawDescGZIP(), []int{28}
+	return file_restaurantpb_proto_rawDescGZIP(), []int{29}
 }
 
 func (x *Staff) GetStaffId() int64 {
@@ -2315,7 +2384,7 @@ type Employment struct {
 
 func (x *Employment) Reset() {
 	*x = Employment{}
-	mi := &file_restaurantpb_proto_msgTypes[29]
+	mi := &file_restaurantpb_proto_msgTypes[30]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2327,7 +2396,7 @@ func (x *Employment) String() string {
 func (*Employment) ProtoMessage() {}
 
 func (x *Employment) ProtoReflect() protoreflect.Message {
-	mi := &file_restaurantpb_proto_msgTypes[29]
+	mi := &file_restaurantpb_proto_msgTypes[30]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2340,7 +2409,7 @@ func (x *Employment) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Employment.ProtoReflect.Descriptor instead.
 func (*Employment) Descriptor() ([]byte, []int) {
-	return file_restaurantpb_proto_rawDescGZIP(), []int{29}
+	return file_restaurantpb_proto_rawDescGZIP(), []int{30}
 }
 
 func (x *Employment) GetEmploymentId() int64 {
@@ -2452,7 +2521,7 @@ type EmployerState struct {
 
 func (x *EmployerState) Reset() {
 	*x = EmployerState{}
-	mi := &file_restaurantpb_proto_msgTypes[30]
+	mi := &file_restaurantpb_proto_msgTypes[31]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2464,7 +2533,7 @@ func (x *EmployerState) String() string {
 func (*EmployerState) ProtoMessage() {}
 
 func (x *EmployerState) ProtoReflect() protoreflect.Message {
-	mi := &file_restaurantpb_proto_msgTypes[30]
+	mi := &file_restaurantpb_proto_msgTypes[31]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2477,7 +2546,7 @@ func (x *EmployerState) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EmployerState.ProtoReflect.Descriptor instead.
 func (*EmployerState) Descriptor() ([]byte, []int) {
-	return file_restaurantpb_proto_rawDescGZIP(), []int{30}
+	return file_restaurantpb_proto_rawDescGZIP(), []int{31}
 }
 
 func (x *EmployerState) GetStaffs() []*Staff {
@@ -2512,7 +2581,7 @@ type StaffQuota struct {
 
 func (x *StaffQuota) Reset() {
 	*x = StaffQuota{}
-	mi := &file_restaurantpb_proto_msgTypes[31]
+	mi := &file_restaurantpb_proto_msgTypes[32]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2524,7 +2593,7 @@ func (x *StaffQuota) String() string {
 func (*StaffQuota) ProtoMessage() {}
 
 func (x *StaffQuota) ProtoReflect() protoreflect.Message {
-	mi := &file_restaurantpb_proto_msgTypes[31]
+	mi := &file_restaurantpb_proto_msgTypes[32]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2537,7 +2606,7 @@ func (x *StaffQuota) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StaffQuota.ProtoReflect.Descriptor instead.
 func (*StaffQuota) Descriptor() ([]byte, []int) {
-	return file_restaurantpb_proto_rawDescGZIP(), []int{31}
+	return file_restaurantpb_proto_rawDescGZIP(), []int{32}
 }
 
 func (x *StaffQuota) GetJob() int32 {
@@ -2573,7 +2642,7 @@ type EmployeeState struct {
 
 func (x *EmployeeState) Reset() {
 	*x = EmployeeState{}
-	mi := &file_restaurantpb_proto_msgTypes[32]
+	mi := &file_restaurantpb_proto_msgTypes[33]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2585,7 +2654,7 @@ func (x *EmployeeState) String() string {
 func (*EmployeeState) ProtoMessage() {}
 
 func (x *EmployeeState) ProtoReflect() protoreflect.Message {
-	mi := &file_restaurantpb_proto_msgTypes[32]
+	mi := &file_restaurantpb_proto_msgTypes[33]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2598,7 +2667,7 @@ func (x *EmployeeState) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EmployeeState.ProtoReflect.Descriptor instead.
 func (*EmployeeState) Descriptor() ([]byte, []int) {
-	return file_restaurantpb_proto_rawDescGZIP(), []int{32}
+	return file_restaurantpb_proto_rawDescGZIP(), []int{33}
 }
 
 func (x *EmployeeState) GetHireState() int32 {
@@ -2637,7 +2706,7 @@ type GetEmployOverviewRequest struct {
 
 func (x *GetEmployOverviewRequest) Reset() {
 	*x = GetEmployOverviewRequest{}
-	mi := &file_restaurantpb_proto_msgTypes[33]
+	mi := &file_restaurantpb_proto_msgTypes[34]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2649,7 +2718,7 @@ func (x *GetEmployOverviewRequest) String() string {
 func (*GetEmployOverviewRequest) ProtoMessage() {}
 
 func (x *GetEmployOverviewRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_restaurantpb_proto_msgTypes[33]
+	mi := &file_restaurantpb_proto_msgTypes[34]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2662,7 +2731,7 @@ func (x *GetEmployOverviewRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetEmployOverviewRequest.ProtoReflect.Descriptor instead.
 func (*GetEmployOverviewRequest) Descriptor() ([]byte, []int) {
-	return file_restaurantpb_proto_rawDescGZIP(), []int{33}
+	return file_restaurantpb_proto_rawDescGZIP(), []int{34}
 }
 
 type GetEmployOverviewResponse struct {
@@ -2676,7 +2745,7 @@ type GetEmployOverviewResponse struct {
 
 func (x *GetEmployOverviewResponse) Reset() {
 	*x = GetEmployOverviewResponse{}
-	mi := &file_restaurantpb_proto_msgTypes[34]
+	mi := &file_restaurantpb_proto_msgTypes[35]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2688,7 +2757,7 @@ func (x *GetEmployOverviewResponse) String() string {
 func (*GetEmployOverviewResponse) ProtoMessage() {}
 
 func (x *GetEmployOverviewResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_restaurantpb_proto_msgTypes[34]
+	mi := &file_restaurantpb_proto_msgTypes[35]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2701,7 +2770,7 @@ func (x *GetEmployOverviewResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetEmployOverviewResponse.ProtoReflect.Descriptor instead.
 func (*GetEmployOverviewResponse) Descriptor() ([]byte, []int) {
-	return file_restaurantpb_proto_rawDescGZIP(), []int{34}
+	return file_restaurantpb_proto_rawDescGZIP(), []int{35}
 }
 
 func (x *GetEmployOverviewResponse) GetEmployerState() *EmployerState {
@@ -2735,7 +2804,7 @@ type ChangeStaffJobRequest struct {
 
 func (x *ChangeStaffJobRequest) Reset() {
 	*x = ChangeStaffJobRequest{}
-	mi := &file_restaurantpb_proto_msgTypes[35]
+	mi := &file_restaurantpb_proto_msgTypes[36]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2747,7 +2816,7 @@ func (x *ChangeStaffJobRequest) String() string {
 func (*ChangeStaffJobRequest) ProtoMessage() {}
 
 func (x *ChangeStaffJobRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_restaurantpb_proto_msgTypes[35]
+	mi := &file_restaurantpb_proto_msgTypes[36]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2760,7 +2829,7 @@ func (x *ChangeStaffJobRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ChangeStaffJobRequest.ProtoReflect.Descriptor instead.
 func (*ChangeStaffJobRequest) Descriptor() ([]byte, []int) {
-	return file_restaurantpb_proto_rawDescGZIP(), []int{35}
+	return file_restaurantpb_proto_rawDescGZIP(), []int{36}
 }
 
 func (x *ChangeStaffJobRequest) GetEmploymentId() int64 {
@@ -2786,7 +2855,7 @@ type ChangeStaffJobResponse struct {
 
 func (x *ChangeStaffJobResponse) Reset() {
 	*x = ChangeStaffJobResponse{}
-	mi := &file_restaurantpb_proto_msgTypes[36]
+	mi := &file_restaurantpb_proto_msgTypes[37]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2798,7 +2867,7 @@ func (x *ChangeStaffJobResponse) String() string {
 func (*ChangeStaffJobResponse) ProtoMessage() {}
 
 func (x *ChangeStaffJobResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_restaurantpb_proto_msgTypes[36]
+	mi := &file_restaurantpb_proto_msgTypes[37]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2811,7 +2880,7 @@ func (x *ChangeStaffJobResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ChangeStaffJobResponse.ProtoReflect.Descriptor instead.
 func (*ChangeStaffJobResponse) Descriptor() ([]byte, []int) {
-	return file_restaurantpb_proto_rawDescGZIP(), []int{36}
+	return file_restaurantpb_proto_rawDescGZIP(), []int{37}
 }
 
 func (x *ChangeStaffJobResponse) GetStaff() *Staff {
@@ -2830,7 +2899,7 @@ type ClaimWageRequest struct {
 
 func (x *ClaimWageRequest) Reset() {
 	*x = ClaimWageRequest{}
-	mi := &file_restaurantpb_proto_msgTypes[37]
+	mi := &file_restaurantpb_proto_msgTypes[38]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2842,7 +2911,7 @@ func (x *ClaimWageRequest) String() string {
 func (*ClaimWageRequest) ProtoMessage() {}
 
 func (x *ClaimWageRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_restaurantpb_proto_msgTypes[37]
+	mi := &file_restaurantpb_proto_msgTypes[38]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2855,7 +2924,7 @@ func (x *ClaimWageRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ClaimWageRequest.ProtoReflect.Descriptor instead.
 func (*ClaimWageRequest) Descriptor() ([]byte, []int) {
-	return file_restaurantpb_proto_rawDescGZIP(), []int{37}
+	return file_restaurantpb_proto_rawDescGZIP(), []int{38}
 }
 
 func (x *ClaimWageRequest) GetEmploymentIds() []int64 {
@@ -2875,7 +2944,7 @@ type ClaimWageResponse struct {
 
 func (x *ClaimWageResponse) Reset() {
 	*x = ClaimWageResponse{}
-	mi := &file_restaurantpb_proto_msgTypes[38]
+	mi := &file_restaurantpb_proto_msgTypes[39]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2887,7 +2956,7 @@ func (x *ClaimWageResponse) String() string {
 func (*ClaimWageResponse) ProtoMessage() {}
 
 func (x *ClaimWageResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_restaurantpb_proto_msgTypes[38]
+	mi := &file_restaurantpb_proto_msgTypes[39]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2900,7 +2969,7 @@ func (x *ClaimWageResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ClaimWageResponse.ProtoReflect.Descriptor instead.
 func (*ClaimWageResponse) Descriptor() ([]byte, []int) {
-	return file_restaurantpb_proto_rawDescGZIP(), []int{38}
+	return file_restaurantpb_proto_rawDescGZIP(), []int{39}
 }
 
 func (x *ClaimWageResponse) GetEmploymentIds() []int64 {
@@ -2926,7 +2995,7 @@ type ClaimEmploymentRewardRequest struct {
 
 func (x *ClaimEmploymentRewardRequest) Reset() {
 	*x = ClaimEmploymentRewardRequest{}
-	mi := &file_restaurantpb_proto_msgTypes[39]
+	mi := &file_restaurantpb_proto_msgTypes[40]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2938,7 +3007,7 @@ func (x *ClaimEmploymentRewardRequest) String() string {
 func (*ClaimEmploymentRewardRequest) ProtoMessage() {}
 
 func (x *ClaimEmploymentRewardRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_restaurantpb_proto_msgTypes[39]
+	mi := &file_restaurantpb_proto_msgTypes[40]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2951,7 +3020,7 @@ func (x *ClaimEmploymentRewardRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ClaimEmploymentRewardRequest.ProtoReflect.Descriptor instead.
 func (*ClaimEmploymentRewardRequest) Descriptor() ([]byte, []int) {
-	return file_restaurantpb_proto_rawDescGZIP(), []int{39}
+	return file_restaurantpb_proto_rawDescGZIP(), []int{40}
 }
 
 func (x *ClaimEmploymentRewardRequest) GetEmploymentIds() []int64 {
@@ -2971,7 +3040,7 @@ type ClaimEmploymentRewardResponse struct {
 
 func (x *ClaimEmploymentRewardResponse) Reset() {
 	*x = ClaimEmploymentRewardResponse{}
-	mi := &file_restaurantpb_proto_msgTypes[40]
+	mi := &file_restaurantpb_proto_msgTypes[41]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2983,7 +3052,7 @@ func (x *ClaimEmploymentRewardResponse) String() string {
 func (*ClaimEmploymentRewardResponse) ProtoMessage() {}
 
 func (x *ClaimEmploymentRewardResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_restaurantpb_proto_msgTypes[40]
+	mi := &file_restaurantpb_proto_msgTypes[41]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2996,7 +3065,7 @@ func (x *ClaimEmploymentRewardResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ClaimEmploymentRewardResponse.ProtoReflect.Descriptor instead.
 func (*ClaimEmploymentRewardResponse) Descriptor() ([]byte, []int) {
-	return file_restaurantpb_proto_rawDescGZIP(), []int{40}
+	return file_restaurantpb_proto_rawDescGZIP(), []int{41}
 }
 
 func (x *ClaimEmploymentRewardResponse) GetEmploymentIds() []int64 {
@@ -3021,7 +3090,7 @@ type GetEmploymentRecordsRequest struct {
 
 func (x *GetEmploymentRecordsRequest) Reset() {
 	*x = GetEmploymentRecordsRequest{}
-	mi := &file_restaurantpb_proto_msgTypes[41]
+	mi := &file_restaurantpb_proto_msgTypes[42]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3033,7 +3102,7 @@ func (x *GetEmploymentRecordsRequest) String() string {
 func (*GetEmploymentRecordsRequest) ProtoMessage() {}
 
 func (x *GetEmploymentRecordsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_restaurantpb_proto_msgTypes[41]
+	mi := &file_restaurantpb_proto_msgTypes[42]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3046,7 +3115,7 @@ func (x *GetEmploymentRecordsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetEmploymentRecordsRequest.ProtoReflect.Descriptor instead.
 func (*GetEmploymentRecordsRequest) Descriptor() ([]byte, []int) {
-	return file_restaurantpb_proto_rawDescGZIP(), []int{41}
+	return file_restaurantpb_proto_rawDescGZIP(), []int{42}
 }
 
 type EmploymentRecord struct {
@@ -3072,7 +3141,7 @@ type EmploymentRecord struct {
 
 func (x *EmploymentRecord) Reset() {
 	*x = EmploymentRecord{}
-	mi := &file_restaurantpb_proto_msgTypes[42]
+	mi := &file_restaurantpb_proto_msgTypes[43]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3084,7 +3153,7 @@ func (x *EmploymentRecord) String() string {
 func (*EmploymentRecord) ProtoMessage() {}
 
 func (x *EmploymentRecord) ProtoReflect() protoreflect.Message {
-	mi := &file_restaurantpb_proto_msgTypes[42]
+	mi := &file_restaurantpb_proto_msgTypes[43]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3097,7 +3166,7 @@ func (x *EmploymentRecord) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EmploymentRecord.ProtoReflect.Descriptor instead.
 func (*EmploymentRecord) Descriptor() ([]byte, []int) {
-	return file_restaurantpb_proto_rawDescGZIP(), []int{42}
+	return file_restaurantpb_proto_rawDescGZIP(), []int{43}
 }
 
 func (x *EmploymentRecord) GetEmploymentId() int64 {
@@ -3215,7 +3284,7 @@ type GetEmploymentRecordsResponse struct {
 
 func (x *GetEmploymentRecordsResponse) Reset() {
 	*x = GetEmploymentRecordsResponse{}
-	mi := &file_restaurantpb_proto_msgTypes[43]
+	mi := &file_restaurantpb_proto_msgTypes[44]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3227,7 +3296,7 @@ func (x *GetEmploymentRecordsResponse) String() string {
 func (*GetEmploymentRecordsResponse) ProtoMessage() {}
 
 func (x *GetEmploymentRecordsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_restaurantpb_proto_msgTypes[43]
+	mi := &file_restaurantpb_proto_msgTypes[44]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3240,7 +3309,7 @@ func (x *GetEmploymentRecordsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetEmploymentRecordsResponse.ProtoReflect.Descriptor instead.
 func (*GetEmploymentRecordsResponse) Descriptor() ([]byte, []int) {
-	return file_restaurantpb_proto_rawDescGZIP(), []int{43}
+	return file_restaurantpb_proto_rawDescGZIP(), []int{44}
 }
 
 func (x *GetEmploymentRecordsResponse) GetRecords() []*EmploymentRecord {
@@ -3268,7 +3337,7 @@ type HireCostPreview struct {
 
 func (x *HireCostPreview) Reset() {
 	*x = HireCostPreview{}
-	mi := &file_restaurantpb_proto_msgTypes[44]
+	mi := &file_restaurantpb_proto_msgTypes[45]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3280,7 +3349,7 @@ func (x *HireCostPreview) String() string {
 func (*HireCostPreview) ProtoMessage() {}
 
 func (x *HireCostPreview) ProtoReflect() protoreflect.Message {
-	mi := &file_restaurantpb_proto_msgTypes[44]
+	mi := &file_restaurantpb_proto_msgTypes[45]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3293,7 +3362,7 @@ func (x *HireCostPreview) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use HireCostPreview.ProtoReflect.Descriptor instead.
 func (*HireCostPreview) Descriptor() ([]byte, []int) {
-	return file_restaurantpb_proto_rawDescGZIP(), []int{44}
+	return file_restaurantpb_proto_rawDescGZIP(), []int{45}
 }
 
 func (x *HireCostPreview) GetTierId() int64 {
@@ -3334,7 +3403,7 @@ type StaffCandidate struct {
 
 func (x *StaffCandidate) Reset() {
 	*x = StaffCandidate{}
-	mi := &file_restaurantpb_proto_msgTypes[45]
+	mi := &file_restaurantpb_proto_msgTypes[46]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3346,7 +3415,7 @@ func (x *StaffCandidate) String() string {
 func (*StaffCandidate) ProtoMessage() {}
 
 func (x *StaffCandidate) ProtoReflect() protoreflect.Message {
-	mi := &file_restaurantpb_proto_msgTypes[45]
+	mi := &file_restaurantpb_proto_msgTypes[46]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3359,7 +3428,7 @@ func (x *StaffCandidate) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StaffCandidate.ProtoReflect.Descriptor instead.
 func (*StaffCandidate) Descriptor() ([]byte, []int) {
-	return file_restaurantpb_proto_rawDescGZIP(), []int{45}
+	return file_restaurantpb_proto_rawDescGZIP(), []int{46}
 }
 
 func (x *StaffCandidate) GetTarget() *Profile {
@@ -3435,7 +3504,7 @@ type GetStaffCandidatesRequest struct {
 
 func (x *GetStaffCandidatesRequest) Reset() {
 	*x = GetStaffCandidatesRequest{}
-	mi := &file_restaurantpb_proto_msgTypes[46]
+	mi := &file_restaurantpb_proto_msgTypes[47]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3447,7 +3516,7 @@ func (x *GetStaffCandidatesRequest) String() string {
 func (*GetStaffCandidatesRequest) ProtoMessage() {}
 
 func (x *GetStaffCandidatesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_restaurantpb_proto_msgTypes[46]
+	mi := &file_restaurantpb_proto_msgTypes[47]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3460,7 +3529,7 @@ func (x *GetStaffCandidatesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetStaffCandidatesRequest.ProtoReflect.Descriptor instead.
 func (*GetStaffCandidatesRequest) Descriptor() ([]byte, []int) {
-	return file_restaurantpb_proto_rawDescGZIP(), []int{46}
+	return file_restaurantpb_proto_rawDescGZIP(), []int{47}
 }
 
 func (x *GetStaffCandidatesRequest) GetArkSharerGid() int64 {
@@ -3486,7 +3555,7 @@ type GetStaffCandidatesResponse struct {
 
 func (x *GetStaffCandidatesResponse) Reset() {
 	*x = GetStaffCandidatesResponse{}
-	mi := &file_restaurantpb_proto_msgTypes[47]
+	mi := &file_restaurantpb_proto_msgTypes[48]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3498,7 +3567,7 @@ func (x *GetStaffCandidatesResponse) String() string {
 func (*GetStaffCandidatesResponse) ProtoMessage() {}
 
 func (x *GetStaffCandidatesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_restaurantpb_proto_msgTypes[47]
+	mi := &file_restaurantpb_proto_msgTypes[48]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3511,7 +3580,7 @@ func (x *GetStaffCandidatesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetStaffCandidatesResponse.ProtoReflect.Descriptor instead.
 func (*GetStaffCandidatesResponse) Descriptor() ([]byte, []int) {
-	return file_restaurantpb_proto_rawDescGZIP(), []int{47}
+	return file_restaurantpb_proto_rawDescGZIP(), []int{48}
 }
 
 func (x *GetStaffCandidatesResponse) GetCandidates() []*StaffCandidate {
@@ -3535,7 +3604,7 @@ type HireTarget struct {
 
 func (x *HireTarget) Reset() {
 	*x = HireTarget{}
-	mi := &file_restaurantpb_proto_msgTypes[48]
+	mi := &file_restaurantpb_proto_msgTypes[49]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3547,7 +3616,7 @@ func (x *HireTarget) String() string {
 func (*HireTarget) ProtoMessage() {}
 
 func (x *HireTarget) ProtoReflect() protoreflect.Message {
-	mi := &file_restaurantpb_proto_msgTypes[48]
+	mi := &file_restaurantpb_proto_msgTypes[49]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3560,7 +3629,7 @@ func (x *HireTarget) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use HireTarget.ProtoReflect.Descriptor instead.
 func (*HireTarget) Descriptor() ([]byte, []int) {
-	return file_restaurantpb_proto_rawDescGZIP(), []int{48}
+	return file_restaurantpb_proto_rawDescGZIP(), []int{49}
 }
 
 func (x *HireTarget) GetSource() int32 {
@@ -3614,7 +3683,7 @@ type HireStaffRequest struct {
 
 func (x *HireStaffRequest) Reset() {
 	*x = HireStaffRequest{}
-	mi := &file_restaurantpb_proto_msgTypes[49]
+	mi := &file_restaurantpb_proto_msgTypes[50]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3626,7 +3695,7 @@ func (x *HireStaffRequest) String() string {
 func (*HireStaffRequest) ProtoMessage() {}
 
 func (x *HireStaffRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_restaurantpb_proto_msgTypes[49]
+	mi := &file_restaurantpb_proto_msgTypes[50]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3639,7 +3708,7 @@ func (x *HireStaffRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use HireStaffRequest.ProtoReflect.Descriptor instead.
 func (*HireStaffRequest) Descriptor() ([]byte, []int) {
-	return file_restaurantpb_proto_rawDescGZIP(), []int{49}
+	return file_restaurantpb_proto_rawDescGZIP(), []int{50}
 }
 
 func (x *HireStaffRequest) GetTargets() []*HireTarget {
@@ -3661,7 +3730,7 @@ type HireResult struct {
 
 func (x *HireResult) Reset() {
 	*x = HireResult{}
-	mi := &file_restaurantpb_proto_msgTypes[50]
+	mi := &file_restaurantpb_proto_msgTypes[51]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3673,7 +3742,7 @@ func (x *HireResult) String() string {
 func (*HireResult) ProtoMessage() {}
 
 func (x *HireResult) ProtoReflect() protoreflect.Message {
-	mi := &file_restaurantpb_proto_msgTypes[50]
+	mi := &file_restaurantpb_proto_msgTypes[51]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3686,7 +3755,7 @@ func (x *HireResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use HireResult.ProtoReflect.Descriptor instead.
 func (*HireResult) Descriptor() ([]byte, []int) {
-	return file_restaurantpb_proto_rawDescGZIP(), []int{50}
+	return file_restaurantpb_proto_rawDescGZIP(), []int{51}
 }
 
 func (x *HireResult) GetSource() int32 {
@@ -3727,7 +3796,7 @@ type HireStaffResponse struct {
 
 func (x *HireStaffResponse) Reset() {
 	*x = HireStaffResponse{}
-	mi := &file_restaurantpb_proto_msgTypes[51]
+	mi := &file_restaurantpb_proto_msgTypes[52]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3739,7 +3808,7 @@ func (x *HireStaffResponse) String() string {
 func (*HireStaffResponse) ProtoMessage() {}
 
 func (x *HireStaffResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_restaurantpb_proto_msgTypes[51]
+	mi := &file_restaurantpb_proto_msgTypes[52]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3752,7 +3821,7 @@ func (x *HireStaffResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use HireStaffResponse.ProtoReflect.Descriptor instead.
 func (*HireStaffResponse) Descriptor() ([]byte, []int) {
-	return file_restaurantpb_proto_rawDescGZIP(), []int{51}
+	return file_restaurantpb_proto_rawDescGZIP(), []int{52}
 }
 
 func (x *HireStaffResponse) GetResults() []*HireResult {
@@ -3767,6 +3836,922 @@ func (x *HireStaffResponse) GetTotalCost() *pb.Item {
 		return x.TotalCost
 	}
 	return nil
+}
+
+type PreviewDismissStaffRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	EmploymentId  int64                  `protobuf:"varint,1,opt,name=employment_id,json=employmentId,proto3" json:"employment_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PreviewDismissStaffRequest) Reset() {
+	*x = PreviewDismissStaffRequest{}
+	mi := &file_restaurantpb_proto_msgTypes[53]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PreviewDismissStaffRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PreviewDismissStaffRequest) ProtoMessage() {}
+
+func (x *PreviewDismissStaffRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_restaurantpb_proto_msgTypes[53]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PreviewDismissStaffRequest.ProtoReflect.Descriptor instead.
+func (*PreviewDismissStaffRequest) Descriptor() ([]byte, []int) {
+	return file_restaurantpb_proto_rawDescGZIP(), []int{53}
+}
+
+func (x *PreviewDismissStaffRequest) GetEmploymentId() int64 {
+	if x != nil {
+		return x.EmploymentId
+	}
+	return 0
+}
+
+type PreviewDismissStaffResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	EmploymentId  int64                  `protobuf:"varint,1,opt,name=employment_id,json=employmentId,proto3" json:"employment_id,omitempty"`
+	Refund        int64                  `protobuf:"varint,2,opt,name=refund,proto3" json:"refund,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PreviewDismissStaffResponse) Reset() {
+	*x = PreviewDismissStaffResponse{}
+	mi := &file_restaurantpb_proto_msgTypes[54]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PreviewDismissStaffResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PreviewDismissStaffResponse) ProtoMessage() {}
+
+func (x *PreviewDismissStaffResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_restaurantpb_proto_msgTypes[54]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PreviewDismissStaffResponse.ProtoReflect.Descriptor instead.
+func (*PreviewDismissStaffResponse) Descriptor() ([]byte, []int) {
+	return file_restaurantpb_proto_rawDescGZIP(), []int{54}
+}
+
+func (x *PreviewDismissStaffResponse) GetEmploymentId() int64 {
+	if x != nil {
+		return x.EmploymentId
+	}
+	return 0
+}
+
+func (x *PreviewDismissStaffResponse) GetRefund() int64 {
+	if x != nil {
+		return x.Refund
+	}
+	return 0
+}
+
+type DismissStaffRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	EmploymentId  int64                  `protobuf:"varint,1,opt,name=employment_id,json=employmentId,proto3" json:"employment_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DismissStaffRequest) Reset() {
+	*x = DismissStaffRequest{}
+	mi := &file_restaurantpb_proto_msgTypes[55]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DismissStaffRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DismissStaffRequest) ProtoMessage() {}
+
+func (x *DismissStaffRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_restaurantpb_proto_msgTypes[55]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DismissStaffRequest.ProtoReflect.Descriptor instead.
+func (*DismissStaffRequest) Descriptor() ([]byte, []int) {
+	return file_restaurantpb_proto_rawDescGZIP(), []int{55}
+}
+
+func (x *DismissStaffRequest) GetEmploymentId() int64 {
+	if x != nil {
+		return x.EmploymentId
+	}
+	return 0
+}
+
+type DismissStaffResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	EmploymentId  int64                  `protobuf:"varint,1,opt,name=employment_id,json=employmentId,proto3" json:"employment_id,omitempty"`
+	Refund        *pb.Item               `protobuf:"bytes,2,opt,name=refund,proto3" json:"refund,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DismissStaffResponse) Reset() {
+	*x = DismissStaffResponse{}
+	mi := &file_restaurantpb_proto_msgTypes[56]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DismissStaffResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DismissStaffResponse) ProtoMessage() {}
+
+func (x *DismissStaffResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_restaurantpb_proto_msgTypes[56]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DismissStaffResponse.ProtoReflect.Descriptor instead.
+func (*DismissStaffResponse) Descriptor() ([]byte, []int) {
+	return file_restaurantpb_proto_rawDescGZIP(), []int{56}
+}
+
+func (x *DismissStaffResponse) GetEmploymentId() int64 {
+	if x != nil {
+		return x.EmploymentId
+	}
+	return 0
+}
+
+func (x *DismissStaffResponse) GetRefund() *pb.Item {
+	if x != nil {
+		return x.Refund
+	}
+	return nil
+}
+
+type PreviewResignEmploymentRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	EmploymentId  int64                  `protobuf:"varint,1,opt,name=employment_id,json=employmentId,proto3" json:"employment_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PreviewResignEmploymentRequest) Reset() {
+	*x = PreviewResignEmploymentRequest{}
+	mi := &file_restaurantpb_proto_msgTypes[57]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PreviewResignEmploymentRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PreviewResignEmploymentRequest) ProtoMessage() {}
+
+func (x *PreviewResignEmploymentRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_restaurantpb_proto_msgTypes[57]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PreviewResignEmploymentRequest.ProtoReflect.Descriptor instead.
+func (*PreviewResignEmploymentRequest) Descriptor() ([]byte, []int) {
+	return file_restaurantpb_proto_rawDescGZIP(), []int{57}
+}
+
+func (x *PreviewResignEmploymentRequest) GetEmploymentId() int64 {
+	if x != nil {
+		return x.EmploymentId
+	}
+	return 0
+}
+
+type PreviewResignEmploymentResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	EmploymentId  int64                  `protobuf:"varint,1,opt,name=employment_id,json=employmentId,proto3" json:"employment_id,omitempty"`
+	LostWage      int64                  `protobuf:"varint,2,opt,name=lost_wage,json=lostWage,proto3" json:"lost_wage,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PreviewResignEmploymentResponse) Reset() {
+	*x = PreviewResignEmploymentResponse{}
+	mi := &file_restaurantpb_proto_msgTypes[58]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PreviewResignEmploymentResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PreviewResignEmploymentResponse) ProtoMessage() {}
+
+func (x *PreviewResignEmploymentResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_restaurantpb_proto_msgTypes[58]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PreviewResignEmploymentResponse.ProtoReflect.Descriptor instead.
+func (*PreviewResignEmploymentResponse) Descriptor() ([]byte, []int) {
+	return file_restaurantpb_proto_rawDescGZIP(), []int{58}
+}
+
+func (x *PreviewResignEmploymentResponse) GetEmploymentId() int64 {
+	if x != nil {
+		return x.EmploymentId
+	}
+	return 0
+}
+
+func (x *PreviewResignEmploymentResponse) GetLostWage() int64 {
+	if x != nil {
+		return x.LostWage
+	}
+	return 0
+}
+
+type ResignEmploymentRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	EmploymentId  int64                  `protobuf:"varint,1,opt,name=employment_id,json=employmentId,proto3" json:"employment_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ResignEmploymentRequest) Reset() {
+	*x = ResignEmploymentRequest{}
+	mi := &file_restaurantpb_proto_msgTypes[59]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ResignEmploymentRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ResignEmploymentRequest) ProtoMessage() {}
+
+func (x *ResignEmploymentRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_restaurantpb_proto_msgTypes[59]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ResignEmploymentRequest.ProtoReflect.Descriptor instead.
+func (*ResignEmploymentRequest) Descriptor() ([]byte, []int) {
+	return file_restaurantpb_proto_rawDescGZIP(), []int{59}
+}
+
+func (x *ResignEmploymentRequest) GetEmploymentId() int64 {
+	if x != nil {
+		return x.EmploymentId
+	}
+	return 0
+}
+
+type ResignEmploymentResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Wage          *pb.Item               `protobuf:"bytes,1,opt,name=wage,proto3" json:"wage,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ResignEmploymentResponse) Reset() {
+	*x = ResignEmploymentResponse{}
+	mi := &file_restaurantpb_proto_msgTypes[60]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ResignEmploymentResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ResignEmploymentResponse) ProtoMessage() {}
+
+func (x *ResignEmploymentResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_restaurantpb_proto_msgTypes[60]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ResignEmploymentResponse.ProtoReflect.Descriptor instead.
+func (*ResignEmploymentResponse) Descriptor() ([]byte, []int) {
+	return file_restaurantpb_proto_rawDescGZIP(), []int{60}
+}
+
+func (x *ResignEmploymentResponse) GetWage() *pb.Item {
+	if x != nil {
+		return x.Wage
+	}
+	return nil
+}
+
+type TrustCheckResult struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	SenderWin     int64                  `protobuf:"varint,1,opt,name=sender_win,json=senderWin,proto3" json:"sender_win,omitempty"`
+	SenderLose    int64                  `protobuf:"varint,2,opt,name=sender_lose,json=senderLose,proto3" json:"sender_lose,omitempty"`
+	ReceiverWin   int64                  `protobuf:"varint,3,opt,name=receiver_win,json=receiverWin,proto3" json:"receiver_win,omitempty"`
+	ReceiverLose  int64                  `protobuf:"varint,4,opt,name=receiver_lose,json=receiverLose,proto3" json:"receiver_lose,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *TrustCheckResult) Reset() {
+	*x = TrustCheckResult{}
+	mi := &file_restaurantpb_proto_msgTypes[61]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TrustCheckResult) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TrustCheckResult) ProtoMessage() {}
+
+func (x *TrustCheckResult) ProtoReflect() protoreflect.Message {
+	mi := &file_restaurantpb_proto_msgTypes[61]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TrustCheckResult.ProtoReflect.Descriptor instead.
+func (*TrustCheckResult) Descriptor() ([]byte, []int) {
+	return file_restaurantpb_proto_rawDescGZIP(), []int{61}
+}
+
+func (x *TrustCheckResult) GetSenderWin() int64 {
+	if x != nil {
+		return x.SenderWin
+	}
+	return 0
+}
+
+func (x *TrustCheckResult) GetSenderLose() int64 {
+	if x != nil {
+		return x.SenderLose
+	}
+	return 0
+}
+
+func (x *TrustCheckResult) GetReceiverWin() int64 {
+	if x != nil {
+		return x.ReceiverWin
+	}
+	return 0
+}
+
+func (x *TrustCheckResult) GetReceiverLose() int64 {
+	if x != nil {
+		return x.ReceiverLose
+	}
+	return 0
+}
+
+type TrustCheckOutcome struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	SenderOption   int32                  `protobuf:"varint,1,opt,name=sender_option,json=senderOption,proto3" json:"sender_option,omitempty"`
+	ReceiverOption int32                  `protobuf:"varint,2,opt,name=receiver_option,json=receiverOption,proto3" json:"receiver_option,omitempty"`
+	Result         *TrustCheckResult      `protobuf:"bytes,3,opt,name=result,proto3" json:"result,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *TrustCheckOutcome) Reset() {
+	*x = TrustCheckOutcome{}
+	mi := &file_restaurantpb_proto_msgTypes[62]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TrustCheckOutcome) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TrustCheckOutcome) ProtoMessage() {}
+
+func (x *TrustCheckOutcome) ProtoReflect() protoreflect.Message {
+	mi := &file_restaurantpb_proto_msgTypes[62]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TrustCheckOutcome.ProtoReflect.Descriptor instead.
+func (*TrustCheckOutcome) Descriptor() ([]byte, []int) {
+	return file_restaurantpb_proto_rawDescGZIP(), []int{62}
+}
+
+func (x *TrustCheckOutcome) GetSenderOption() int32 {
+	if x != nil {
+		return x.SenderOption
+	}
+	return 0
+}
+
+func (x *TrustCheckOutcome) GetReceiverOption() int32 {
+	if x != nil {
+		return x.ReceiverOption
+	}
+	return 0
+}
+
+func (x *TrustCheckOutcome) GetResult() *TrustCheckResult {
+	if x != nil {
+		return x.Result
+	}
+	return nil
+}
+
+type TrustCheck struct {
+	state           protoimpl.MessageState `protogen:"open.v1"`
+	CheckId         int64                  `protobuf:"varint,1,opt,name=check_id,json=checkId,proto3" json:"check_id,omitempty"`
+	StartedAt       int64                  `protobuf:"varint,2,opt,name=started_at,json=startedAt,proto3" json:"started_at,omitempty"`
+	DeadlineAt      int64                  `protobuf:"varint,3,opt,name=deadline_at,json=deadlineAt,proto3" json:"deadline_at,omitempty"`
+	SenderOption    int32                  `protobuf:"varint,4,opt,name=sender_option,json=senderOption,proto3" json:"sender_option,omitempty"`
+	ReceiverOption  int32                  `protobuf:"varint,5,opt,name=receiver_option,json=receiverOption,proto3" json:"receiver_option,omitempty"`
+	ByTimeout       bool                   `protobuf:"varint,6,opt,name=by_timeout,json=byTimeout,proto3" json:"by_timeout,omitempty"`
+	NextAction      int32                  `protobuf:"varint,7,opt,name=next_action,json=nextAction,proto3" json:"next_action,omitempty"`
+	HasUnreadResult bool                   `protobuf:"varint,8,opt,name=has_unread_result,json=hasUnreadResult,proto3" json:"has_unread_result,omitempty"`
+	Result          *TrustCheckResult      `protobuf:"bytes,9,opt,name=result,proto3" json:"result,omitempty"`
+	Outcomes        []*TrustCheckOutcome   `protobuf:"bytes,10,rep,name=outcomes,proto3" json:"outcomes,omitempty"`
+	CostItem        *pb.Item               `protobuf:"bytes,11,opt,name=cost_item,json=costItem,proto3" json:"cost_item,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
+}
+
+func (x *TrustCheck) Reset() {
+	*x = TrustCheck{}
+	mi := &file_restaurantpb_proto_msgTypes[63]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TrustCheck) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TrustCheck) ProtoMessage() {}
+
+func (x *TrustCheck) ProtoReflect() protoreflect.Message {
+	mi := &file_restaurantpb_proto_msgTypes[63]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TrustCheck.ProtoReflect.Descriptor instead.
+func (*TrustCheck) Descriptor() ([]byte, []int) {
+	return file_restaurantpb_proto_rawDescGZIP(), []int{63}
+}
+
+func (x *TrustCheck) GetCheckId() int64 {
+	if x != nil {
+		return x.CheckId
+	}
+	return 0
+}
+
+func (x *TrustCheck) GetStartedAt() int64 {
+	if x != nil {
+		return x.StartedAt
+	}
+	return 0
+}
+
+func (x *TrustCheck) GetDeadlineAt() int64 {
+	if x != nil {
+		return x.DeadlineAt
+	}
+	return 0
+}
+
+func (x *TrustCheck) GetSenderOption() int32 {
+	if x != nil {
+		return x.SenderOption
+	}
+	return 0
+}
+
+func (x *TrustCheck) GetReceiverOption() int32 {
+	if x != nil {
+		return x.ReceiverOption
+	}
+	return 0
+}
+
+func (x *TrustCheck) GetByTimeout() bool {
+	if x != nil {
+		return x.ByTimeout
+	}
+	return false
+}
+
+func (x *TrustCheck) GetNextAction() int32 {
+	if x != nil {
+		return x.NextAction
+	}
+	return 0
+}
+
+func (x *TrustCheck) GetHasUnreadResult() bool {
+	if x != nil {
+		return x.HasUnreadResult
+	}
+	return false
+}
+
+func (x *TrustCheck) GetResult() *TrustCheckResult {
+	if x != nil {
+		return x.Result
+	}
+	return nil
+}
+
+func (x *TrustCheck) GetOutcomes() []*TrustCheckOutcome {
+	if x != nil {
+		return x.Outcomes
+	}
+	return nil
+}
+
+func (x *TrustCheck) GetCostItem() *pb.Item {
+	if x != nil {
+		return x.CostItem
+	}
+	return nil
+}
+
+type TrustCheckStartRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	EmploymentId  int64                  `protobuf:"varint,1,opt,name=employment_id,json=employmentId,proto3" json:"employment_id,omitempty"`
+	Option        int32                  `protobuf:"varint,2,opt,name=option,proto3" json:"option,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *TrustCheckStartRequest) Reset() {
+	*x = TrustCheckStartRequest{}
+	mi := &file_restaurantpb_proto_msgTypes[64]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TrustCheckStartRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TrustCheckStartRequest) ProtoMessage() {}
+
+func (x *TrustCheckStartRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_restaurantpb_proto_msgTypes[64]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TrustCheckStartRequest.ProtoReflect.Descriptor instead.
+func (*TrustCheckStartRequest) Descriptor() ([]byte, []int) {
+	return file_restaurantpb_proto_rawDescGZIP(), []int{64}
+}
+
+func (x *TrustCheckStartRequest) GetEmploymentId() int64 {
+	if x != nil {
+		return x.EmploymentId
+	}
+	return 0
+}
+
+func (x *TrustCheckStartRequest) GetOption() int32 {
+	if x != nil {
+		return x.Option
+	}
+	return 0
+}
+
+type TrustCheckStartReply struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	TrustCheck    *TrustCheck            `protobuf:"bytes,1,opt,name=trust_check,json=trustCheck,proto3" json:"trust_check,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *TrustCheckStartReply) Reset() {
+	*x = TrustCheckStartReply{}
+	mi := &file_restaurantpb_proto_msgTypes[65]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TrustCheckStartReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TrustCheckStartReply) ProtoMessage() {}
+
+func (x *TrustCheckStartReply) ProtoReflect() protoreflect.Message {
+	mi := &file_restaurantpb_proto_msgTypes[65]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TrustCheckStartReply.ProtoReflect.Descriptor instead.
+func (*TrustCheckStartReply) Descriptor() ([]byte, []int) {
+	return file_restaurantpb_proto_rawDescGZIP(), []int{65}
+}
+
+func (x *TrustCheckStartReply) GetTrustCheck() *TrustCheck {
+	if x != nil {
+		return x.TrustCheck
+	}
+	return nil
+}
+
+type TrustCheckDecideRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	EmploymentId  int64                  `protobuf:"varint,1,opt,name=employment_id,json=employmentId,proto3" json:"employment_id,omitempty"`
+	CheckId       int64                  `protobuf:"varint,2,opt,name=check_id,json=checkId,proto3" json:"check_id,omitempty"`
+	Option        int32                  `protobuf:"varint,3,opt,name=option,proto3" json:"option,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *TrustCheckDecideRequest) Reset() {
+	*x = TrustCheckDecideRequest{}
+	mi := &file_restaurantpb_proto_msgTypes[66]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TrustCheckDecideRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TrustCheckDecideRequest) ProtoMessage() {}
+
+func (x *TrustCheckDecideRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_restaurantpb_proto_msgTypes[66]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TrustCheckDecideRequest.ProtoReflect.Descriptor instead.
+func (*TrustCheckDecideRequest) Descriptor() ([]byte, []int) {
+	return file_restaurantpb_proto_rawDescGZIP(), []int{66}
+}
+
+func (x *TrustCheckDecideRequest) GetEmploymentId() int64 {
+	if x != nil {
+		return x.EmploymentId
+	}
+	return 0
+}
+
+func (x *TrustCheckDecideRequest) GetCheckId() int64 {
+	if x != nil {
+		return x.CheckId
+	}
+	return 0
+}
+
+func (x *TrustCheckDecideRequest) GetOption() int32 {
+	if x != nil {
+		return x.Option
+	}
+	return 0
+}
+
+type TrustCheckDecideReply struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	TrustCheck    *TrustCheck            `protobuf:"bytes,1,opt,name=trust_check,json=trustCheck,proto3" json:"trust_check,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *TrustCheckDecideReply) Reset() {
+	*x = TrustCheckDecideReply{}
+	mi := &file_restaurantpb_proto_msgTypes[67]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TrustCheckDecideReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TrustCheckDecideReply) ProtoMessage() {}
+
+func (x *TrustCheckDecideReply) ProtoReflect() protoreflect.Message {
+	mi := &file_restaurantpb_proto_msgTypes[67]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TrustCheckDecideReply.ProtoReflect.Descriptor instead.
+func (*TrustCheckDecideReply) Descriptor() ([]byte, []int) {
+	return file_restaurantpb_proto_rawDescGZIP(), []int{67}
+}
+
+func (x *TrustCheckDecideReply) GetTrustCheck() *TrustCheck {
+	if x != nil {
+		return x.TrustCheck
+	}
+	return nil
+}
+
+type TrustCheckMarkViewedRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	EmploymentId  int64                  `protobuf:"varint,1,opt,name=employment_id,json=employmentId,proto3" json:"employment_id,omitempty"`
+	CheckId       int64                  `protobuf:"varint,2,opt,name=check_id,json=checkId,proto3" json:"check_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *TrustCheckMarkViewedRequest) Reset() {
+	*x = TrustCheckMarkViewedRequest{}
+	mi := &file_restaurantpb_proto_msgTypes[68]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TrustCheckMarkViewedRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TrustCheckMarkViewedRequest) ProtoMessage() {}
+
+func (x *TrustCheckMarkViewedRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_restaurantpb_proto_msgTypes[68]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TrustCheckMarkViewedRequest.ProtoReflect.Descriptor instead.
+func (*TrustCheckMarkViewedRequest) Descriptor() ([]byte, []int) {
+	return file_restaurantpb_proto_rawDescGZIP(), []int{68}
+}
+
+func (x *TrustCheckMarkViewedRequest) GetEmploymentId() int64 {
+	if x != nil {
+		return x.EmploymentId
+	}
+	return 0
+}
+
+func (x *TrustCheckMarkViewedRequest) GetCheckId() int64 {
+	if x != nil {
+		return x.CheckId
+	}
+	return 0
+}
+
+type TrustCheckMarkViewedReply struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *TrustCheckMarkViewedReply) Reset() {
+	*x = TrustCheckMarkViewedReply{}
+	mi := &file_restaurantpb_proto_msgTypes[69]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TrustCheckMarkViewedReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TrustCheckMarkViewedReply) ProtoMessage() {}
+
+func (x *TrustCheckMarkViewedReply) ProtoReflect() protoreflect.Message {
+	mi := &file_restaurantpb_proto_msgTypes[69]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TrustCheckMarkViewedReply.ProtoReflect.Descriptor instead.
+func (*TrustCheckMarkViewedReply) Descriptor() ([]byte, []int) {
+	return file_restaurantpb_proto_rawDescGZIP(), []int{69}
 }
 
 // ==== 餐厅本体与访客 ====
@@ -3790,7 +4775,7 @@ type Restaurant struct {
 
 func (x *Restaurant) Reset() {
 	*x = Restaurant{}
-	mi := &file_restaurantpb_proto_msgTypes[52]
+	mi := &file_restaurantpb_proto_msgTypes[70]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3802,7 +4787,7 @@ func (x *Restaurant) String() string {
 func (*Restaurant) ProtoMessage() {}
 
 func (x *Restaurant) ProtoReflect() protoreflect.Message {
-	mi := &file_restaurantpb_proto_msgTypes[52]
+	mi := &file_restaurantpb_proto_msgTypes[70]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3815,7 +4800,7 @@ func (x *Restaurant) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Restaurant.ProtoReflect.Descriptor instead.
 func (*Restaurant) Descriptor() ([]byte, []int) {
-	return file_restaurantpb_proto_rawDescGZIP(), []int{52}
+	return file_restaurantpb_proto_rawDescGZIP(), []int{70}
 }
 
 func (x *Restaurant) GetProfile() *RestaurantProfile {
@@ -3910,7 +4895,7 @@ type GetRestaurantRequest struct {
 
 func (x *GetRestaurantRequest) Reset() {
 	*x = GetRestaurantRequest{}
-	mi := &file_restaurantpb_proto_msgTypes[53]
+	mi := &file_restaurantpb_proto_msgTypes[71]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3922,7 +4907,7 @@ func (x *GetRestaurantRequest) String() string {
 func (*GetRestaurantRequest) ProtoMessage() {}
 
 func (x *GetRestaurantRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_restaurantpb_proto_msgTypes[53]
+	mi := &file_restaurantpb_proto_msgTypes[71]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3935,7 +4920,7 @@ func (x *GetRestaurantRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetRestaurantRequest.ProtoReflect.Descriptor instead.
 func (*GetRestaurantRequest) Descriptor() ([]byte, []int) {
-	return file_restaurantpb_proto_rawDescGZIP(), []int{53}
+	return file_restaurantpb_proto_rawDescGZIP(), []int{71}
 }
 
 type GetRestaurantReply struct {
@@ -3947,7 +4932,7 @@ type GetRestaurantReply struct {
 
 func (x *GetRestaurantReply) Reset() {
 	*x = GetRestaurantReply{}
-	mi := &file_restaurantpb_proto_msgTypes[54]
+	mi := &file_restaurantpb_proto_msgTypes[72]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3959,7 +4944,7 @@ func (x *GetRestaurantReply) String() string {
 func (*GetRestaurantReply) ProtoMessage() {}
 
 func (x *GetRestaurantReply) ProtoReflect() protoreflect.Message {
-	mi := &file_restaurantpb_proto_msgTypes[54]
+	mi := &file_restaurantpb_proto_msgTypes[72]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3972,12 +4957,100 @@ func (x *GetRestaurantReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetRestaurantReply.ProtoReflect.Descriptor instead.
 func (*GetRestaurantReply) Descriptor() ([]byte, []int) {
-	return file_restaurantpb_proto_rawDescGZIP(), []int{54}
+	return file_restaurantpb_proto_rawDescGZIP(), []int{72}
 }
 
 func (x *GetRestaurantReply) GetRestaurant() *Restaurant {
 	if x != nil {
 		return x.Restaurant
+	}
+	return nil
+}
+
+type RenameRestaurantRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Name          string                 `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RenameRestaurantRequest) Reset() {
+	*x = RenameRestaurantRequest{}
+	mi := &file_restaurantpb_proto_msgTypes[73]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RenameRestaurantRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RenameRestaurantRequest) ProtoMessage() {}
+
+func (x *RenameRestaurantRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_restaurantpb_proto_msgTypes[73]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RenameRestaurantRequest.ProtoReflect.Descriptor instead.
+func (*RenameRestaurantRequest) Descriptor() ([]byte, []int) {
+	return file_restaurantpb_proto_rawDescGZIP(), []int{73}
+}
+
+func (x *RenameRestaurantRequest) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+type RenameRestaurantReply struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Profile       *RestaurantProfile     `protobuf:"bytes,1,opt,name=profile,proto3" json:"profile,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RenameRestaurantReply) Reset() {
+	*x = RenameRestaurantReply{}
+	mi := &file_restaurantpb_proto_msgTypes[74]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RenameRestaurantReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RenameRestaurantReply) ProtoMessage() {}
+
+func (x *RenameRestaurantReply) ProtoReflect() protoreflect.Message {
+	mi := &file_restaurantpb_proto_msgTypes[74]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RenameRestaurantReply.ProtoReflect.Descriptor instead.
+func (*RenameRestaurantReply) Descriptor() ([]byte, []int) {
+	return file_restaurantpb_proto_rawDescGZIP(), []int{74}
+}
+
+func (x *RenameRestaurantReply) GetProfile() *RestaurantProfile {
+	if x != nil {
+		return x.Profile
 	}
 	return nil
 }
@@ -3993,7 +5066,7 @@ type CreateRestaurantRequest struct {
 
 func (x *CreateRestaurantRequest) Reset() {
 	*x = CreateRestaurantRequest{}
-	mi := &file_restaurantpb_proto_msgTypes[55]
+	mi := &file_restaurantpb_proto_msgTypes[75]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4005,7 +5078,7 @@ func (x *CreateRestaurantRequest) String() string {
 func (*CreateRestaurantRequest) ProtoMessage() {}
 
 func (x *CreateRestaurantRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_restaurantpb_proto_msgTypes[55]
+	mi := &file_restaurantpb_proto_msgTypes[75]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4018,7 +5091,7 @@ func (x *CreateRestaurantRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateRestaurantRequest.ProtoReflect.Descriptor instead.
 func (*CreateRestaurantRequest) Descriptor() ([]byte, []int) {
-	return file_restaurantpb_proto_rawDescGZIP(), []int{55}
+	return file_restaurantpb_proto_rawDescGZIP(), []int{75}
 }
 
 func (x *CreateRestaurantRequest) GetName() string {
@@ -4051,7 +5124,7 @@ type CreateRestaurantReply struct {
 
 func (x *CreateRestaurantReply) Reset() {
 	*x = CreateRestaurantReply{}
-	mi := &file_restaurantpb_proto_msgTypes[56]
+	mi := &file_restaurantpb_proto_msgTypes[76]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4063,7 +5136,7 @@ func (x *CreateRestaurantReply) String() string {
 func (*CreateRestaurantReply) ProtoMessage() {}
 
 func (x *CreateRestaurantReply) ProtoReflect() protoreflect.Message {
-	mi := &file_restaurantpb_proto_msgTypes[56]
+	mi := &file_restaurantpb_proto_msgTypes[76]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4076,7 +5149,7 @@ func (x *CreateRestaurantReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateRestaurantReply.ProtoReflect.Descriptor instead.
 func (*CreateRestaurantReply) Descriptor() ([]byte, []int) {
-	return file_restaurantpb_proto_rawDescGZIP(), []int{56}
+	return file_restaurantpb_proto_rawDescGZIP(), []int{76}
 }
 
 func (x *CreateRestaurantReply) GetRestaurant() *Restaurant {
@@ -4096,7 +5169,7 @@ type GetRestaurantVisitorViewRequest struct {
 
 func (x *GetRestaurantVisitorViewRequest) Reset() {
 	*x = GetRestaurantVisitorViewRequest{}
-	mi := &file_restaurantpb_proto_msgTypes[57]
+	mi := &file_restaurantpb_proto_msgTypes[77]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4108,7 +5181,7 @@ func (x *GetRestaurantVisitorViewRequest) String() string {
 func (*GetRestaurantVisitorViewRequest) ProtoMessage() {}
 
 func (x *GetRestaurantVisitorViewRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_restaurantpb_proto_msgTypes[57]
+	mi := &file_restaurantpb_proto_msgTypes[77]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4121,7 +5194,7 @@ func (x *GetRestaurantVisitorViewRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetRestaurantVisitorViewRequest.ProtoReflect.Descriptor instead.
 func (*GetRestaurantVisitorViewRequest) Descriptor() ([]byte, []int) {
-	return file_restaurantpb_proto_rawDescGZIP(), []int{57}
+	return file_restaurantpb_proto_rawDescGZIP(), []int{77}
 }
 
 func (x *GetRestaurantVisitorViewRequest) GetHostGid() int64 {
@@ -4155,7 +5228,7 @@ type RestaurantVisitorView struct {
 
 func (x *RestaurantVisitorView) Reset() {
 	*x = RestaurantVisitorView{}
-	mi := &file_restaurantpb_proto_msgTypes[58]
+	mi := &file_restaurantpb_proto_msgTypes[78]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4167,7 +5240,7 @@ func (x *RestaurantVisitorView) String() string {
 func (*RestaurantVisitorView) ProtoMessage() {}
 
 func (x *RestaurantVisitorView) ProtoReflect() protoreflect.Message {
-	mi := &file_restaurantpb_proto_msgTypes[58]
+	mi := &file_restaurantpb_proto_msgTypes[78]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4180,7 +5253,7 @@ func (x *RestaurantVisitorView) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RestaurantVisitorView.ProtoReflect.Descriptor instead.
 func (*RestaurantVisitorView) Descriptor() ([]byte, []int) {
-	return file_restaurantpb_proto_rawDescGZIP(), []int{58}
+	return file_restaurantpb_proto_rawDescGZIP(), []int{78}
 }
 
 func (x *RestaurantVisitorView) GetBrief() *RestaurantBrief {
@@ -4255,7 +5328,7 @@ type GetRestaurantVisitorViewReply struct {
 
 func (x *GetRestaurantVisitorViewReply) Reset() {
 	*x = GetRestaurantVisitorViewReply{}
-	mi := &file_restaurantpb_proto_msgTypes[59]
+	mi := &file_restaurantpb_proto_msgTypes[79]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4267,7 +5340,7 @@ func (x *GetRestaurantVisitorViewReply) String() string {
 func (*GetRestaurantVisitorViewReply) ProtoMessage() {}
 
 func (x *GetRestaurantVisitorViewReply) ProtoReflect() protoreflect.Message {
-	mi := &file_restaurantpb_proto_msgTypes[59]
+	mi := &file_restaurantpb_proto_msgTypes[79]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4280,7 +5353,7 @@ func (x *GetRestaurantVisitorViewReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetRestaurantVisitorViewReply.ProtoReflect.Descriptor instead.
 func (*GetRestaurantVisitorViewReply) Descriptor() ([]byte, []int) {
-	return file_restaurantpb_proto_rawDescGZIP(), []int{59}
+	return file_restaurantpb_proto_rawDescGZIP(), []int{79}
 }
 
 func (x *GetRestaurantVisitorViewReply) GetRestaurant() *RestaurantVisitorView {
@@ -4302,7 +5375,7 @@ type RecipeResearchProgress struct {
 
 func (x *RecipeResearchProgress) Reset() {
 	*x = RecipeResearchProgress{}
-	mi := &file_restaurantpb_proto_msgTypes[60]
+	mi := &file_restaurantpb_proto_msgTypes[80]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4314,7 +5387,7 @@ func (x *RecipeResearchProgress) String() string {
 func (*RecipeResearchProgress) ProtoMessage() {}
 
 func (x *RecipeResearchProgress) ProtoReflect() protoreflect.Message {
-	mi := &file_restaurantpb_proto_msgTypes[60]
+	mi := &file_restaurantpb_proto_msgTypes[80]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4327,7 +5400,7 @@ func (x *RecipeResearchProgress) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RecipeResearchProgress.ProtoReflect.Descriptor instead.
 func (*RecipeResearchProgress) Descriptor() ([]byte, []int) {
-	return file_restaurantpb_proto_rawDescGZIP(), []int{60}
+	return file_restaurantpb_proto_rawDescGZIP(), []int{80}
 }
 
 func (x *RecipeResearchProgress) GetStartAtMs() int64 {
@@ -4369,7 +5442,7 @@ type RecipeTrialProgress struct {
 
 func (x *RecipeTrialProgress) Reset() {
 	*x = RecipeTrialProgress{}
-	mi := &file_restaurantpb_proto_msgTypes[61]
+	mi := &file_restaurantpb_proto_msgTypes[81]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4381,7 +5454,7 @@ func (x *RecipeTrialProgress) String() string {
 func (*RecipeTrialProgress) ProtoMessage() {}
 
 func (x *RecipeTrialProgress) ProtoReflect() protoreflect.Message {
-	mi := &file_restaurantpb_proto_msgTypes[61]
+	mi := &file_restaurantpb_proto_msgTypes[81]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4394,7 +5467,7 @@ func (x *RecipeTrialProgress) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RecipeTrialProgress.ProtoReflect.Descriptor instead.
 func (*RecipeTrialProgress) Descriptor() ([]byte, []int) {
-	return file_restaurantpb_proto_rawDescGZIP(), []int{61}
+	return file_restaurantpb_proto_rawDescGZIP(), []int{81}
 }
 
 func (x *RecipeTrialProgress) GetFailCount() int64 {
@@ -4434,7 +5507,7 @@ type RecipeProgress struct {
 
 func (x *RecipeProgress) Reset() {
 	*x = RecipeProgress{}
-	mi := &file_restaurantpb_proto_msgTypes[62]
+	mi := &file_restaurantpb_proto_msgTypes[82]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4446,7 +5519,7 @@ func (x *RecipeProgress) String() string {
 func (*RecipeProgress) ProtoMessage() {}
 
 func (x *RecipeProgress) ProtoReflect() protoreflect.Message {
-	mi := &file_restaurantpb_proto_msgTypes[62]
+	mi := &file_restaurantpb_proto_msgTypes[82]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4459,7 +5532,7 @@ func (x *RecipeProgress) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RecipeProgress.ProtoReflect.Descriptor instead.
 func (*RecipeProgress) Descriptor() ([]byte, []int) {
-	return file_restaurantpb_proto_rawDescGZIP(), []int{62}
+	return file_restaurantpb_proto_rawDescGZIP(), []int{82}
 }
 
 func (x *RecipeProgress) GetDishId() int64 {
@@ -4528,7 +5601,7 @@ type RecipeSettings struct {
 
 func (x *RecipeSettings) Reset() {
 	*x = RecipeSettings{}
-	mi := &file_restaurantpb_proto_msgTypes[63]
+	mi := &file_restaurantpb_proto_msgTypes[83]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4540,7 +5613,7 @@ func (x *RecipeSettings) String() string {
 func (*RecipeSettings) ProtoMessage() {}
 
 func (x *RecipeSettings) ProtoReflect() protoreflect.Message {
-	mi := &file_restaurantpb_proto_msgTypes[63]
+	mi := &file_restaurantpb_proto_msgTypes[83]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4553,7 +5626,7 @@ func (x *RecipeSettings) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RecipeSettings.ProtoReflect.Descriptor instead.
 func (*RecipeSettings) Descriptor() ([]byte, []int) {
-	return file_restaurantpb_proto_rawDescGZIP(), []int{63}
+	return file_restaurantpb_proto_rawDescGZIP(), []int{83}
 }
 
 func (x *RecipeSettings) GetRestockThresholdPermyriad() int64 {
@@ -4582,7 +5655,7 @@ type RecipeProgressOverview struct {
 
 func (x *RecipeProgressOverview) Reset() {
 	*x = RecipeProgressOverview{}
-	mi := &file_restaurantpb_proto_msgTypes[64]
+	mi := &file_restaurantpb_proto_msgTypes[84]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4594,7 +5667,7 @@ func (x *RecipeProgressOverview) String() string {
 func (*RecipeProgressOverview) ProtoMessage() {}
 
 func (x *RecipeProgressOverview) ProtoReflect() protoreflect.Message {
-	mi := &file_restaurantpb_proto_msgTypes[64]
+	mi := &file_restaurantpb_proto_msgTypes[84]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4607,7 +5680,7 @@ func (x *RecipeProgressOverview) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RecipeProgressOverview.ProtoReflect.Descriptor instead.
 func (*RecipeProgressOverview) Descriptor() ([]byte, []int) {
-	return file_restaurantpb_proto_rawDescGZIP(), []int{64}
+	return file_restaurantpb_proto_rawDescGZIP(), []int{84}
 }
 
 func (x *RecipeProgressOverview) GetCuisineId() int64 {
@@ -4646,7 +5719,7 @@ type GetAllRecipeProgressRequest struct {
 
 func (x *GetAllRecipeProgressRequest) Reset() {
 	*x = GetAllRecipeProgressRequest{}
-	mi := &file_restaurantpb_proto_msgTypes[65]
+	mi := &file_restaurantpb_proto_msgTypes[85]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4658,7 +5731,7 @@ func (x *GetAllRecipeProgressRequest) String() string {
 func (*GetAllRecipeProgressRequest) ProtoMessage() {}
 
 func (x *GetAllRecipeProgressRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_restaurantpb_proto_msgTypes[65]
+	mi := &file_restaurantpb_proto_msgTypes[85]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4671,7 +5744,7 @@ func (x *GetAllRecipeProgressRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetAllRecipeProgressRequest.ProtoReflect.Descriptor instead.
 func (*GetAllRecipeProgressRequest) Descriptor() ([]byte, []int) {
-	return file_restaurantpb_proto_rawDescGZIP(), []int{65}
+	return file_restaurantpb_proto_rawDescGZIP(), []int{85}
 }
 
 type RecipeProgressChange struct {
@@ -4684,7 +5757,7 @@ type RecipeProgressChange struct {
 
 func (x *RecipeProgressChange) Reset() {
 	*x = RecipeProgressChange{}
-	mi := &file_restaurantpb_proto_msgTypes[66]
+	mi := &file_restaurantpb_proto_msgTypes[86]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4696,7 +5769,7 @@ func (x *RecipeProgressChange) String() string {
 func (*RecipeProgressChange) ProtoMessage() {}
 
 func (x *RecipeProgressChange) ProtoReflect() protoreflect.Message {
-	mi := &file_restaurantpb_proto_msgTypes[66]
+	mi := &file_restaurantpb_proto_msgTypes[86]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4709,7 +5782,7 @@ func (x *RecipeProgressChange) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RecipeProgressChange.ProtoReflect.Descriptor instead.
 func (*RecipeProgressChange) Descriptor() ([]byte, []int) {
-	return file_restaurantpb_proto_rawDescGZIP(), []int{66}
+	return file_restaurantpb_proto_rawDescGZIP(), []int{86}
 }
 
 func (x *RecipeProgressChange) GetFrom() *RecipeProgress {
@@ -4735,7 +5808,7 @@ type SelectCuisineRequest struct {
 
 func (x *SelectCuisineRequest) Reset() {
 	*x = SelectCuisineRequest{}
-	mi := &file_restaurantpb_proto_msgTypes[67]
+	mi := &file_restaurantpb_proto_msgTypes[87]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4747,7 +5820,7 @@ func (x *SelectCuisineRequest) String() string {
 func (*SelectCuisineRequest) ProtoMessage() {}
 
 func (x *SelectCuisineRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_restaurantpb_proto_msgTypes[67]
+	mi := &file_restaurantpb_proto_msgTypes[87]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4760,7 +5833,7 @@ func (x *SelectCuisineRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SelectCuisineRequest.ProtoReflect.Descriptor instead.
 func (*SelectCuisineRequest) Descriptor() ([]byte, []int) {
-	return file_restaurantpb_proto_rawDescGZIP(), []int{67}
+	return file_restaurantpb_proto_rawDescGZIP(), []int{87}
 }
 
 func (x *SelectCuisineRequest) GetCuisineId() int64 {
@@ -4781,7 +5854,7 @@ type SelectCuisineReply struct {
 
 func (x *SelectCuisineReply) Reset() {
 	*x = SelectCuisineReply{}
-	mi := &file_restaurantpb_proto_msgTypes[68]
+	mi := &file_restaurantpb_proto_msgTypes[88]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4793,7 +5866,7 @@ func (x *SelectCuisineReply) String() string {
 func (*SelectCuisineReply) ProtoMessage() {}
 
 func (x *SelectCuisineReply) ProtoReflect() protoreflect.Message {
-	mi := &file_restaurantpb_proto_msgTypes[68]
+	mi := &file_restaurantpb_proto_msgTypes[88]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4806,7 +5879,7 @@ func (x *SelectCuisineReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SelectCuisineReply.ProtoReflect.Descriptor instead.
 func (*SelectCuisineReply) Descriptor() ([]byte, []int) {
-	return file_restaurantpb_proto_rawDescGZIP(), []int{68}
+	return file_restaurantpb_proto_rawDescGZIP(), []int{88}
 }
 
 func (x *SelectCuisineReply) GetCuisineId() int64 {
@@ -4839,7 +5912,7 @@ type ResearchRecipeRequest struct {
 
 func (x *ResearchRecipeRequest) Reset() {
 	*x = ResearchRecipeRequest{}
-	mi := &file_restaurantpb_proto_msgTypes[69]
+	mi := &file_restaurantpb_proto_msgTypes[89]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4851,7 +5924,7 @@ func (x *ResearchRecipeRequest) String() string {
 func (*ResearchRecipeRequest) ProtoMessage() {}
 
 func (x *ResearchRecipeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_restaurantpb_proto_msgTypes[69]
+	mi := &file_restaurantpb_proto_msgTypes[89]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4864,7 +5937,7 @@ func (x *ResearchRecipeRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ResearchRecipeRequest.ProtoReflect.Descriptor instead.
 func (*ResearchRecipeRequest) Descriptor() ([]byte, []int) {
-	return file_restaurantpb_proto_rawDescGZIP(), []int{69}
+	return file_restaurantpb_proto_rawDescGZIP(), []int{89}
 }
 
 func (x *ResearchRecipeRequest) GetDishId() int64 {
@@ -4884,7 +5957,7 @@ type ResearchRecipeReply struct {
 
 func (x *ResearchRecipeReply) Reset() {
 	*x = ResearchRecipeReply{}
-	mi := &file_restaurantpb_proto_msgTypes[70]
+	mi := &file_restaurantpb_proto_msgTypes[90]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4896,7 +5969,7 @@ func (x *ResearchRecipeReply) String() string {
 func (*ResearchRecipeReply) ProtoMessage() {}
 
 func (x *ResearchRecipeReply) ProtoReflect() protoreflect.Message {
-	mi := &file_restaurantpb_proto_msgTypes[70]
+	mi := &file_restaurantpb_proto_msgTypes[90]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4909,7 +5982,7 @@ func (x *ResearchRecipeReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ResearchRecipeReply.ProtoReflect.Descriptor instead.
 func (*ResearchRecipeReply) Descriptor() ([]byte, []int) {
-	return file_restaurantpb_proto_rawDescGZIP(), []int{70}
+	return file_restaurantpb_proto_rawDescGZIP(), []int{90}
 }
 
 func (x *ResearchRecipeReply) GetRecipe() *RecipeProgress {
@@ -4937,7 +6010,7 @@ type RestockDishSlot struct {
 
 func (x *RestockDishSlot) Reset() {
 	*x = RestockDishSlot{}
-	mi := &file_restaurantpb_proto_msgTypes[71]
+	mi := &file_restaurantpb_proto_msgTypes[91]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4949,7 +6022,7 @@ func (x *RestockDishSlot) String() string {
 func (*RestockDishSlot) ProtoMessage() {}
 
 func (x *RestockDishSlot) ProtoReflect() protoreflect.Message {
-	mi := &file_restaurantpb_proto_msgTypes[71]
+	mi := &file_restaurantpb_proto_msgTypes[91]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4962,7 +6035,7 @@ func (x *RestockDishSlot) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RestockDishSlot.ProtoReflect.Descriptor instead.
 func (*RestockDishSlot) Descriptor() ([]byte, []int) {
-	return file_restaurantpb_proto_rawDescGZIP(), []int{71}
+	return file_restaurantpb_proto_rawDescGZIP(), []int{91}
 }
 
 func (x *RestockDishSlot) GetSlotId() int64 {
@@ -4999,7 +6072,7 @@ type RestockDishRequest struct {
 
 func (x *RestockDishRequest) Reset() {
 	*x = RestockDishRequest{}
-	mi := &file_restaurantpb_proto_msgTypes[72]
+	mi := &file_restaurantpb_proto_msgTypes[92]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5011,7 +6084,7 @@ func (x *RestockDishRequest) String() string {
 func (*RestockDishRequest) ProtoMessage() {}
 
 func (x *RestockDishRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_restaurantpb_proto_msgTypes[72]
+	mi := &file_restaurantpb_proto_msgTypes[92]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5024,7 +6097,7 @@ func (x *RestockDishRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RestockDishRequest.ProtoReflect.Descriptor instead.
 func (*RestockDishRequest) Descriptor() ([]byte, []int) {
-	return file_restaurantpb_proto_rawDescGZIP(), []int{72}
+	return file_restaurantpb_proto_rawDescGZIP(), []int{92}
 }
 
 func (x *RestockDishRequest) GetTarget() isRestockDishRequest_Target {
@@ -5078,7 +6151,7 @@ type RestockDishReply struct {
 
 func (x *RestockDishReply) Reset() {
 	*x = RestockDishReply{}
-	mi := &file_restaurantpb_proto_msgTypes[73]
+	mi := &file_restaurantpb_proto_msgTypes[93]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5090,7 +6163,7 @@ func (x *RestockDishReply) String() string {
 func (*RestockDishReply) ProtoMessage() {}
 
 func (x *RestockDishReply) ProtoReflect() protoreflect.Message {
-	mi := &file_restaurantpb_proto_msgTypes[73]
+	mi := &file_restaurantpb_proto_msgTypes[93]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5103,7 +6176,7 @@ func (x *RestockDishReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RestockDishReply.ProtoReflect.Descriptor instead.
 func (*RestockDishReply) Descriptor() ([]byte, []int) {
-	return file_restaurantpb_proto_rawDescGZIP(), []int{73}
+	return file_restaurantpb_proto_rawDescGZIP(), []int{93}
 }
 
 func (x *RestockDishReply) GetSlots() []*DishSlot {
@@ -5130,7 +6203,7 @@ type ReplaceDishRequest struct {
 
 func (x *ReplaceDishRequest) Reset() {
 	*x = ReplaceDishRequest{}
-	mi := &file_restaurantpb_proto_msgTypes[74]
+	mi := &file_restaurantpb_proto_msgTypes[94]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5142,7 +6215,7 @@ func (x *ReplaceDishRequest) String() string {
 func (*ReplaceDishRequest) ProtoMessage() {}
 
 func (x *ReplaceDishRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_restaurantpb_proto_msgTypes[74]
+	mi := &file_restaurantpb_proto_msgTypes[94]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5155,7 +6228,7 @@ func (x *ReplaceDishRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReplaceDishRequest.ProtoReflect.Descriptor instead.
 func (*ReplaceDishRequest) Descriptor() ([]byte, []int) {
-	return file_restaurantpb_proto_rawDescGZIP(), []int{74}
+	return file_restaurantpb_proto_rawDescGZIP(), []int{94}
 }
 
 func (x *ReplaceDishRequest) GetSlotId() int64 {
@@ -5181,7 +6254,7 @@ type ReplaceDishReply struct {
 
 func (x *ReplaceDishReply) Reset() {
 	*x = ReplaceDishReply{}
-	mi := &file_restaurantpb_proto_msgTypes[75]
+	mi := &file_restaurantpb_proto_msgTypes[95]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5193,7 +6266,7 @@ func (x *ReplaceDishReply) String() string {
 func (*ReplaceDishReply) ProtoMessage() {}
 
 func (x *ReplaceDishReply) ProtoReflect() protoreflect.Message {
-	mi := &file_restaurantpb_proto_msgTypes[75]
+	mi := &file_restaurantpb_proto_msgTypes[95]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5206,7 +6279,7 @@ func (x *ReplaceDishReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReplaceDishReply.ProtoReflect.Descriptor instead.
 func (*ReplaceDishReply) Descriptor() ([]byte, []int) {
-	return file_restaurantpb_proto_rawDescGZIP(), []int{75}
+	return file_restaurantpb_proto_rawDescGZIP(), []int{95}
 }
 
 func (x *ReplaceDishReply) GetSlot() *DishSlot {
@@ -5226,7 +6299,7 @@ type TrialRecipeSlotMatch struct {
 
 func (x *TrialRecipeSlotMatch) Reset() {
 	*x = TrialRecipeSlotMatch{}
-	mi := &file_restaurantpb_proto_msgTypes[76]
+	mi := &file_restaurantpb_proto_msgTypes[96]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5238,7 +6311,7 @@ func (x *TrialRecipeSlotMatch) String() string {
 func (*TrialRecipeSlotMatch) ProtoMessage() {}
 
 func (x *TrialRecipeSlotMatch) ProtoReflect() protoreflect.Message {
-	mi := &file_restaurantpb_proto_msgTypes[76]
+	mi := &file_restaurantpb_proto_msgTypes[96]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5251,7 +6324,7 @@ func (x *TrialRecipeSlotMatch) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TrialRecipeSlotMatch.ProtoReflect.Descriptor instead.
 func (*TrialRecipeSlotMatch) Descriptor() ([]byte, []int) {
-	return file_restaurantpb_proto_rawDescGZIP(), []int{76}
+	return file_restaurantpb_proto_rawDescGZIP(), []int{96}
 }
 
 func (x *TrialRecipeSlotMatch) GetIngredientId() int64 {
@@ -5278,7 +6351,7 @@ type TrialRecipeRequest struct {
 
 func (x *TrialRecipeRequest) Reset() {
 	*x = TrialRecipeRequest{}
-	mi := &file_restaurantpb_proto_msgTypes[77]
+	mi := &file_restaurantpb_proto_msgTypes[97]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5290,7 +6363,7 @@ func (x *TrialRecipeRequest) String() string {
 func (*TrialRecipeRequest) ProtoMessage() {}
 
 func (x *TrialRecipeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_restaurantpb_proto_msgTypes[77]
+	mi := &file_restaurantpb_proto_msgTypes[97]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5303,7 +6376,7 @@ func (x *TrialRecipeRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TrialRecipeRequest.ProtoReflect.Descriptor instead.
 func (*TrialRecipeRequest) Descriptor() ([]byte, []int) {
-	return file_restaurantpb_proto_rawDescGZIP(), []int{77}
+	return file_restaurantpb_proto_rawDescGZIP(), []int{97}
 }
 
 func (x *TrialRecipeRequest) GetDishId() int64 {
@@ -5332,7 +6405,7 @@ type TrialRecipeReply struct {
 
 func (x *TrialRecipeReply) Reset() {
 	*x = TrialRecipeReply{}
-	mi := &file_restaurantpb_proto_msgTypes[78]
+	mi := &file_restaurantpb_proto_msgTypes[98]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5344,7 +6417,7 @@ func (x *TrialRecipeReply) String() string {
 func (*TrialRecipeReply) ProtoMessage() {}
 
 func (x *TrialRecipeReply) ProtoReflect() protoreflect.Message {
-	mi := &file_restaurantpb_proto_msgTypes[78]
+	mi := &file_restaurantpb_proto_msgTypes[98]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5357,7 +6430,7 @@ func (x *TrialRecipeReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TrialRecipeReply.ProtoReflect.Descriptor instead.
 func (*TrialRecipeReply) Descriptor() ([]byte, []int) {
-	return file_restaurantpb_proto_rawDescGZIP(), []int{78}
+	return file_restaurantpb_proto_rawDescGZIP(), []int{98}
 }
 
 func (x *TrialRecipeReply) GetMatched() bool {
@@ -5397,7 +6470,7 @@ type RevealRecipeRequest struct {
 
 func (x *RevealRecipeRequest) Reset() {
 	*x = RevealRecipeRequest{}
-	mi := &file_restaurantpb_proto_msgTypes[79]
+	mi := &file_restaurantpb_proto_msgTypes[99]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5409,7 +6482,7 @@ func (x *RevealRecipeRequest) String() string {
 func (*RevealRecipeRequest) ProtoMessage() {}
 
 func (x *RevealRecipeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_restaurantpb_proto_msgTypes[79]
+	mi := &file_restaurantpb_proto_msgTypes[99]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5422,7 +6495,7 @@ func (x *RevealRecipeRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RevealRecipeRequest.ProtoReflect.Descriptor instead.
 func (*RevealRecipeRequest) Descriptor() ([]byte, []int) {
-	return file_restaurantpb_proto_rawDescGZIP(), []int{79}
+	return file_restaurantpb_proto_rawDescGZIP(), []int{99}
 }
 
 func (x *RevealRecipeRequest) GetDishId() int64 {
@@ -5442,7 +6515,7 @@ type RevealRecipeReply struct {
 
 func (x *RevealRecipeReply) Reset() {
 	*x = RevealRecipeReply{}
-	mi := &file_restaurantpb_proto_msgTypes[80]
+	mi := &file_restaurantpb_proto_msgTypes[100]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5454,7 +6527,7 @@ func (x *RevealRecipeReply) String() string {
 func (*RevealRecipeReply) ProtoMessage() {}
 
 func (x *RevealRecipeReply) ProtoReflect() protoreflect.Message {
-	mi := &file_restaurantpb_proto_msgTypes[80]
+	mi := &file_restaurantpb_proto_msgTypes[100]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5467,7 +6540,7 @@ func (x *RevealRecipeReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RevealRecipeReply.ProtoReflect.Descriptor instead.
 func (*RevealRecipeReply) Descriptor() ([]byte, []int) {
-	return file_restaurantpb_proto_rawDescGZIP(), []int{80}
+	return file_restaurantpb_proto_rawDescGZIP(), []int{100}
 }
 
 func (x *RevealRecipeReply) GetIngredientIds() []uint32 {
@@ -5493,7 +6566,7 @@ type MarkRecipeViewedRequest struct {
 
 func (x *MarkRecipeViewedRequest) Reset() {
 	*x = MarkRecipeViewedRequest{}
-	mi := &file_restaurantpb_proto_msgTypes[81]
+	mi := &file_restaurantpb_proto_msgTypes[101]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5505,7 +6578,7 @@ func (x *MarkRecipeViewedRequest) String() string {
 func (*MarkRecipeViewedRequest) ProtoMessage() {}
 
 func (x *MarkRecipeViewedRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_restaurantpb_proto_msgTypes[81]
+	mi := &file_restaurantpb_proto_msgTypes[101]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5518,7 +6591,7 @@ func (x *MarkRecipeViewedRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MarkRecipeViewedRequest.ProtoReflect.Descriptor instead.
 func (*MarkRecipeViewedRequest) Descriptor() ([]byte, []int) {
-	return file_restaurantpb_proto_rawDescGZIP(), []int{81}
+	return file_restaurantpb_proto_rawDescGZIP(), []int{101}
 }
 
 func (x *MarkRecipeViewedRequest) GetDishIds() []uint32 {
@@ -5537,7 +6610,7 @@ type MarkRecipeViewedReply struct {
 
 func (x *MarkRecipeViewedReply) Reset() {
 	*x = MarkRecipeViewedReply{}
-	mi := &file_restaurantpb_proto_msgTypes[82]
+	mi := &file_restaurantpb_proto_msgTypes[102]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5549,7 +6622,7 @@ func (x *MarkRecipeViewedReply) String() string {
 func (*MarkRecipeViewedReply) ProtoMessage() {}
 
 func (x *MarkRecipeViewedReply) ProtoReflect() protoreflect.Message {
-	mi := &file_restaurantpb_proto_msgTypes[82]
+	mi := &file_restaurantpb_proto_msgTypes[102]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5562,7 +6635,7 @@ func (x *MarkRecipeViewedReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MarkRecipeViewedReply.ProtoReflect.Descriptor instead.
 func (*MarkRecipeViewedReply) Descriptor() ([]byte, []int) {
-	return file_restaurantpb_proto_rawDescGZIP(), []int{82}
+	return file_restaurantpb_proto_rawDescGZIP(), []int{102}
 }
 
 func (x *MarkRecipeViewedReply) GetRecipes() []*RecipeProgress {
@@ -5580,7 +6653,7 @@ type MarkResearchableRedDotRequest struct {
 
 func (x *MarkResearchableRedDotRequest) Reset() {
 	*x = MarkResearchableRedDotRequest{}
-	mi := &file_restaurantpb_proto_msgTypes[83]
+	mi := &file_restaurantpb_proto_msgTypes[103]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5592,7 +6665,7 @@ func (x *MarkResearchableRedDotRequest) String() string {
 func (*MarkResearchableRedDotRequest) ProtoMessage() {}
 
 func (x *MarkResearchableRedDotRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_restaurantpb_proto_msgTypes[83]
+	mi := &file_restaurantpb_proto_msgTypes[103]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5605,7 +6678,7 @@ func (x *MarkResearchableRedDotRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MarkResearchableRedDotRequest.ProtoReflect.Descriptor instead.
 func (*MarkResearchableRedDotRequest) Descriptor() ([]byte, []int) {
-	return file_restaurantpb_proto_rawDescGZIP(), []int{83}
+	return file_restaurantpb_proto_rawDescGZIP(), []int{103}
 }
 
 type MarkResearchableRedDotReply struct {
@@ -5617,7 +6690,7 @@ type MarkResearchableRedDotReply struct {
 
 func (x *MarkResearchableRedDotReply) Reset() {
 	*x = MarkResearchableRedDotReply{}
-	mi := &file_restaurantpb_proto_msgTypes[84]
+	mi := &file_restaurantpb_proto_msgTypes[104]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5629,7 +6702,7 @@ func (x *MarkResearchableRedDotReply) String() string {
 func (*MarkResearchableRedDotReply) ProtoMessage() {}
 
 func (x *MarkResearchableRedDotReply) ProtoReflect() protoreflect.Message {
-	mi := &file_restaurantpb_proto_msgTypes[84]
+	mi := &file_restaurantpb_proto_msgTypes[104]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5642,7 +6715,7 @@ func (x *MarkResearchableRedDotReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MarkResearchableRedDotReply.ProtoReflect.Descriptor instead.
 func (*MarkResearchableRedDotReply) Descriptor() ([]byte, []int) {
-	return file_restaurantpb_proto_rawDescGZIP(), []int{84}
+	return file_restaurantpb_proto_rawDescGZIP(), []int{104}
 }
 
 func (x *MarkResearchableRedDotReply) GetRecipes() []*RecipeProgress {
@@ -5661,7 +6734,7 @@ type MarkResearchPopupViewedRequest struct {
 
 func (x *MarkResearchPopupViewedRequest) Reset() {
 	*x = MarkResearchPopupViewedRequest{}
-	mi := &file_restaurantpb_proto_msgTypes[85]
+	mi := &file_restaurantpb_proto_msgTypes[105]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5673,7 +6746,7 @@ func (x *MarkResearchPopupViewedRequest) String() string {
 func (*MarkResearchPopupViewedRequest) ProtoMessage() {}
 
 func (x *MarkResearchPopupViewedRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_restaurantpb_proto_msgTypes[85]
+	mi := &file_restaurantpb_proto_msgTypes[105]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5686,7 +6759,7 @@ func (x *MarkResearchPopupViewedRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MarkResearchPopupViewedRequest.ProtoReflect.Descriptor instead.
 func (*MarkResearchPopupViewedRequest) Descriptor() ([]byte, []int) {
-	return file_restaurantpb_proto_rawDescGZIP(), []int{85}
+	return file_restaurantpb_proto_rawDescGZIP(), []int{105}
 }
 
 func (x *MarkResearchPopupViewedRequest) GetDishId() int64 {
@@ -5704,7 +6777,7 @@ type MarkResearchPopupViewedReply struct {
 
 func (x *MarkResearchPopupViewedReply) Reset() {
 	*x = MarkResearchPopupViewedReply{}
-	mi := &file_restaurantpb_proto_msgTypes[86]
+	mi := &file_restaurantpb_proto_msgTypes[106]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5716,7 +6789,7 @@ func (x *MarkResearchPopupViewedReply) String() string {
 func (*MarkResearchPopupViewedReply) ProtoMessage() {}
 
 func (x *MarkResearchPopupViewedReply) ProtoReflect() protoreflect.Message {
-	mi := &file_restaurantpb_proto_msgTypes[86]
+	mi := &file_restaurantpb_proto_msgTypes[106]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5729,7 +6802,7 @@ func (x *MarkResearchPopupViewedReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MarkResearchPopupViewedReply.ProtoReflect.Descriptor instead.
 func (*MarkResearchPopupViewedReply) Descriptor() ([]byte, []int) {
-	return file_restaurantpb_proto_rawDescGZIP(), []int{86}
+	return file_restaurantpb_proto_rawDescGZIP(), []int{106}
 }
 
 // ==== 订单处理 ====
@@ -5743,7 +6816,7 @@ type PlaceOrder struct {
 
 func (x *PlaceOrder) Reset() {
 	*x = PlaceOrder{}
-	mi := &file_restaurantpb_proto_msgTypes[87]
+	mi := &file_restaurantpb_proto_msgTypes[107]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5755,7 +6828,7 @@ func (x *PlaceOrder) String() string {
 func (*PlaceOrder) ProtoMessage() {}
 
 func (x *PlaceOrder) ProtoReflect() protoreflect.Message {
-	mi := &file_restaurantpb_proto_msgTypes[87]
+	mi := &file_restaurantpb_proto_msgTypes[107]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5768,7 +6841,7 @@ func (x *PlaceOrder) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PlaceOrder.ProtoReflect.Descriptor instead.
 func (*PlaceOrder) Descriptor() ([]byte, []int) {
-	return file_restaurantpb_proto_rawDescGZIP(), []int{87}
+	return file_restaurantpb_proto_rawDescGZIP(), []int{107}
 }
 
 func (x *PlaceOrder) GetPlaceId() int64 {
@@ -5796,7 +6869,7 @@ type ProcessOrdersRequest struct {
 
 func (x *ProcessOrdersRequest) Reset() {
 	*x = ProcessOrdersRequest{}
-	mi := &file_restaurantpb_proto_msgTypes[88]
+	mi := &file_restaurantpb_proto_msgTypes[108]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5808,7 +6881,7 @@ func (x *ProcessOrdersRequest) String() string {
 func (*ProcessOrdersRequest) ProtoMessage() {}
 
 func (x *ProcessOrdersRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_restaurantpb_proto_msgTypes[88]
+	mi := &file_restaurantpb_proto_msgTypes[108]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5821,7 +6894,7 @@ func (x *ProcessOrdersRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProcessOrdersRequest.ProtoReflect.Descriptor instead.
 func (*ProcessOrdersRequest) Descriptor() ([]byte, []int) {
-	return file_restaurantpb_proto_rawDescGZIP(), []int{88}
+	return file_restaurantpb_proto_rawDescGZIP(), []int{108}
 }
 
 func (x *ProcessOrdersRequest) GetOrders() []*PlaceOrder {
@@ -5857,7 +6930,7 @@ type ProcessOrdersReply struct {
 
 func (x *ProcessOrdersReply) Reset() {
 	*x = ProcessOrdersReply{}
-	mi := &file_restaurantpb_proto_msgTypes[89]
+	mi := &file_restaurantpb_proto_msgTypes[109]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5869,7 +6942,7 @@ func (x *ProcessOrdersReply) String() string {
 func (*ProcessOrdersReply) ProtoMessage() {}
 
 func (x *ProcessOrdersReply) ProtoReflect() protoreflect.Message {
-	mi := &file_restaurantpb_proto_msgTypes[89]
+	mi := &file_restaurantpb_proto_msgTypes[109]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5882,7 +6955,7 @@ func (x *ProcessOrdersReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProcessOrdersReply.ProtoReflect.Descriptor instead.
 func (*ProcessOrdersReply) Descriptor() ([]byte, []int) {
-	return file_restaurantpb_proto_rawDescGZIP(), []int{89}
+	return file_restaurantpb_proto_rawDescGZIP(), []int{109}
 }
 
 func (x *ProcessOrdersReply) GetAcceptedOrders() []*Order {
@@ -5925,7 +6998,7 @@ type StudyPreview struct {
 
 func (x *StudyPreview) Reset() {
 	*x = StudyPreview{}
-	mi := &file_restaurantpb_proto_msgTypes[90]
+	mi := &file_restaurantpb_proto_msgTypes[110]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5937,7 +7010,7 @@ func (x *StudyPreview) String() string {
 func (*StudyPreview) ProtoMessage() {}
 
 func (x *StudyPreview) ProtoReflect() protoreflect.Message {
-	mi := &file_restaurantpb_proto_msgTypes[90]
+	mi := &file_restaurantpb_proto_msgTypes[110]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5950,7 +7023,7 @@ func (x *StudyPreview) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StudyPreview.ProtoReflect.Descriptor instead.
 func (*StudyPreview) Descriptor() ([]byte, []int) {
-	return file_restaurantpb_proto_rawDescGZIP(), []int{90}
+	return file_restaurantpb_proto_rawDescGZIP(), []int{110}
 }
 
 func (x *StudyPreview) GetPlanStudySec() int64 {
@@ -5985,7 +7058,7 @@ type StudyGainResult struct {
 
 func (x *StudyGainResult) Reset() {
 	*x = StudyGainResult{}
-	mi := &file_restaurantpb_proto_msgTypes[91]
+	mi := &file_restaurantpb_proto_msgTypes[111]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5997,7 +7070,7 @@ func (x *StudyGainResult) String() string {
 func (*StudyGainResult) ProtoMessage() {}
 
 func (x *StudyGainResult) ProtoReflect() protoreflect.Message {
-	mi := &file_restaurantpb_proto_msgTypes[91]
+	mi := &file_restaurantpb_proto_msgTypes[111]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6010,7 +7083,7 @@ func (x *StudyGainResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StudyGainResult.ProtoReflect.Descriptor instead.
 func (*StudyGainResult) Descriptor() ([]byte, []int) {
-	return file_restaurantpb_proto_rawDescGZIP(), []int{91}
+	return file_restaurantpb_proto_rawDescGZIP(), []int{111}
 }
 
 func (x *StudyGainResult) GetGainedProficiency() int64 {
@@ -6048,7 +7121,7 @@ type StudyCandidate struct {
 
 func (x *StudyCandidate) Reset() {
 	*x = StudyCandidate{}
-	mi := &file_restaurantpb_proto_msgTypes[92]
+	mi := &file_restaurantpb_proto_msgTypes[112]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6060,7 +7133,7 @@ func (x *StudyCandidate) String() string {
 func (*StudyCandidate) ProtoMessage() {}
 
 func (x *StudyCandidate) ProtoReflect() protoreflect.Message {
-	mi := &file_restaurantpb_proto_msgTypes[92]
+	mi := &file_restaurantpb_proto_msgTypes[112]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6073,7 +7146,7 @@ func (x *StudyCandidate) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StudyCandidate.ProtoReflect.Descriptor instead.
 func (*StudyCandidate) Descriptor() ([]byte, []int) {
-	return file_restaurantpb_proto_rawDescGZIP(), []int{92}
+	return file_restaurantpb_proto_rawDescGZIP(), []int{112}
 }
 
 func (x *StudyCandidate) GetDishId() int64 {
@@ -6128,7 +7201,7 @@ type GetStudyCandidatesRequest struct {
 
 func (x *GetStudyCandidatesRequest) Reset() {
 	*x = GetStudyCandidatesRequest{}
-	mi := &file_restaurantpb_proto_msgTypes[93]
+	mi := &file_restaurantpb_proto_msgTypes[113]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6140,7 +7213,7 @@ func (x *GetStudyCandidatesRequest) String() string {
 func (*GetStudyCandidatesRequest) ProtoMessage() {}
 
 func (x *GetStudyCandidatesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_restaurantpb_proto_msgTypes[93]
+	mi := &file_restaurantpb_proto_msgTypes[113]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6153,7 +7226,7 @@ func (x *GetStudyCandidatesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetStudyCandidatesRequest.ProtoReflect.Descriptor instead.
 func (*GetStudyCandidatesRequest) Descriptor() ([]byte, []int) {
-	return file_restaurantpb_proto_rawDescGZIP(), []int{93}
+	return file_restaurantpb_proto_rawDescGZIP(), []int{113}
 }
 
 func (x *GetStudyCandidatesRequest) GetHostGid() int64 {
@@ -6179,7 +7252,7 @@ type GetStudyCandidatesReply struct {
 
 func (x *GetStudyCandidatesReply) Reset() {
 	*x = GetStudyCandidatesReply{}
-	mi := &file_restaurantpb_proto_msgTypes[94]
+	mi := &file_restaurantpb_proto_msgTypes[114]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6191,7 +7264,7 @@ func (x *GetStudyCandidatesReply) String() string {
 func (*GetStudyCandidatesReply) ProtoMessage() {}
 
 func (x *GetStudyCandidatesReply) ProtoReflect() protoreflect.Message {
-	mi := &file_restaurantpb_proto_msgTypes[94]
+	mi := &file_restaurantpb_proto_msgTypes[114]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6204,7 +7277,7 @@ func (x *GetStudyCandidatesReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetStudyCandidatesReply.ProtoReflect.Descriptor instead.
 func (*GetStudyCandidatesReply) Descriptor() ([]byte, []int) {
-	return file_restaurantpb_proto_rawDescGZIP(), []int{94}
+	return file_restaurantpb_proto_rawDescGZIP(), []int{114}
 }
 
 func (x *GetStudyCandidatesReply) GetCandidates() []*StudyCandidate {
@@ -6225,7 +7298,7 @@ type DispatchStudyRequest struct {
 
 func (x *DispatchStudyRequest) Reset() {
 	*x = DispatchStudyRequest{}
-	mi := &file_restaurantpb_proto_msgTypes[95]
+	mi := &file_restaurantpb_proto_msgTypes[115]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6237,7 +7310,7 @@ func (x *DispatchStudyRequest) String() string {
 func (*DispatchStudyRequest) ProtoMessage() {}
 
 func (x *DispatchStudyRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_restaurantpb_proto_msgTypes[95]
+	mi := &file_restaurantpb_proto_msgTypes[115]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6250,7 +7323,7 @@ func (x *DispatchStudyRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DispatchStudyRequest.ProtoReflect.Descriptor instead.
 func (*DispatchStudyRequest) Descriptor() ([]byte, []int) {
-	return file_restaurantpb_proto_rawDescGZIP(), []int{95}
+	return file_restaurantpb_proto_rawDescGZIP(), []int{115}
 }
 
 func (x *DispatchStudyRequest) GetHostGid() int64 {
@@ -6286,7 +7359,7 @@ type DispatchStudyReply struct {
 
 func (x *DispatchStudyReply) Reset() {
 	*x = DispatchStudyReply{}
-	mi := &file_restaurantpb_proto_msgTypes[96]
+	mi := &file_restaurantpb_proto_msgTypes[116]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6298,7 +7371,7 @@ func (x *DispatchStudyReply) String() string {
 func (*DispatchStudyReply) ProtoMessage() {}
 
 func (x *DispatchStudyReply) ProtoReflect() protoreflect.Message {
-	mi := &file_restaurantpb_proto_msgTypes[96]
+	mi := &file_restaurantpb_proto_msgTypes[116]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6311,7 +7384,7 @@ func (x *DispatchStudyReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DispatchStudyReply.ProtoReflect.Descriptor instead.
 func (*DispatchStudyReply) Descriptor() ([]byte, []int) {
-	return file_restaurantpb_proto_rawDescGZIP(), []int{96}
+	return file_restaurantpb_proto_rawDescGZIP(), []int{116}
 }
 
 func (x *DispatchStudyReply) GetDispatchId() int64 {
@@ -6351,7 +7424,7 @@ type RecallStudyRequest struct {
 
 func (x *RecallStudyRequest) Reset() {
 	*x = RecallStudyRequest{}
-	mi := &file_restaurantpb_proto_msgTypes[97]
+	mi := &file_restaurantpb_proto_msgTypes[117]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6363,7 +7436,7 @@ func (x *RecallStudyRequest) String() string {
 func (*RecallStudyRequest) ProtoMessage() {}
 
 func (x *RecallStudyRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_restaurantpb_proto_msgTypes[97]
+	mi := &file_restaurantpb_proto_msgTypes[117]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6376,7 +7449,7 @@ func (x *RecallStudyRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RecallStudyRequest.ProtoReflect.Descriptor instead.
 func (*RecallStudyRequest) Descriptor() ([]byte, []int) {
-	return file_restaurantpb_proto_rawDescGZIP(), []int{97}
+	return file_restaurantpb_proto_rawDescGZIP(), []int{117}
 }
 
 func (x *RecallStudyRequest) GetDispatchId() int64 {
@@ -6397,7 +7470,7 @@ type RecallStudyReply struct {
 
 func (x *RecallStudyReply) Reset() {
 	*x = RecallStudyReply{}
-	mi := &file_restaurantpb_proto_msgTypes[98]
+	mi := &file_restaurantpb_proto_msgTypes[118]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6409,7 +7482,7 @@ func (x *RecallStudyReply) String() string {
 func (*RecallStudyReply) ProtoMessage() {}
 
 func (x *RecallStudyReply) ProtoReflect() protoreflect.Message {
-	mi := &file_restaurantpb_proto_msgTypes[98]
+	mi := &file_restaurantpb_proto_msgTypes[118]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6422,7 +7495,7 @@ func (x *RecallStudyReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RecallStudyReply.ProtoReflect.Descriptor instead.
 func (*RecallStudyReply) Descriptor() ([]byte, []int) {
-	return file_restaurantpb_proto_rawDescGZIP(), []int{98}
+	return file_restaurantpb_proto_rawDescGZIP(), []int{118}
 }
 
 func (x *RecallStudyReply) GetEndReason() int32 {
@@ -6444,6 +7517,110 @@ func (x *RecallStudyReply) GetGainResult() *StudyGainResult {
 		return x.GainResult
 	}
 	return nil
+}
+
+type PayStudyTuitionRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	DispatchId    int64                  `protobuf:"varint,1,opt,name=dispatch_id,json=dispatchId,proto3" json:"dispatch_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PayStudyTuitionRequest) Reset() {
+	*x = PayStudyTuitionRequest{}
+	mi := &file_restaurantpb_proto_msgTypes[119]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PayStudyTuitionRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PayStudyTuitionRequest) ProtoMessage() {}
+
+func (x *PayStudyTuitionRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_restaurantpb_proto_msgTypes[119]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PayStudyTuitionRequest.ProtoReflect.Descriptor instead.
+func (*PayStudyTuitionRequest) Descriptor() ([]byte, []int) {
+	return file_restaurantpb_proto_rawDescGZIP(), []int{119}
+}
+
+func (x *PayStudyTuitionRequest) GetDispatchId() int64 {
+	if x != nil {
+		return x.DispatchId
+	}
+	return 0
+}
+
+type PayStudyTuitionReply struct {
+	state                protoimpl.MessageState `protogen:"open.v1"`
+	Cost                 *pb.Item               `protobuf:"bytes,1,opt,name=cost,proto3" json:"cost,omitempty"`
+	GainResult           *StudyGainResult       `protobuf:"bytes,2,opt,name=gain_result,json=gainResult,proto3" json:"gain_result,omitempty"`
+	AbandonedProficiency int64                  `protobuf:"varint,3,opt,name=abandoned_proficiency,json=abandonedProficiency,proto3" json:"abandoned_proficiency,omitempty"`
+	unknownFields        protoimpl.UnknownFields
+	sizeCache            protoimpl.SizeCache
+}
+
+func (x *PayStudyTuitionReply) Reset() {
+	*x = PayStudyTuitionReply{}
+	mi := &file_restaurantpb_proto_msgTypes[120]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PayStudyTuitionReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PayStudyTuitionReply) ProtoMessage() {}
+
+func (x *PayStudyTuitionReply) ProtoReflect() protoreflect.Message {
+	mi := &file_restaurantpb_proto_msgTypes[120]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PayStudyTuitionReply.ProtoReflect.Descriptor instead.
+func (*PayStudyTuitionReply) Descriptor() ([]byte, []int) {
+	return file_restaurantpb_proto_rawDescGZIP(), []int{120}
+}
+
+func (x *PayStudyTuitionReply) GetCost() *pb.Item {
+	if x != nil {
+		return x.Cost
+	}
+	return nil
+}
+
+func (x *PayStudyTuitionReply) GetGainResult() *StudyGainResult {
+	if x != nil {
+		return x.GainResult
+	}
+	return nil
+}
+
+func (x *PayStudyTuitionReply) GetAbandonedProficiency() int64 {
+	if x != nil {
+		return x.AbandonedProficiency
+	}
+	return 0
 }
 
 type StudyDispatchView struct {
@@ -6469,7 +7646,7 @@ type StudyDispatchView struct {
 
 func (x *StudyDispatchView) Reset() {
 	*x = StudyDispatchView{}
-	mi := &file_restaurantpb_proto_msgTypes[99]
+	mi := &file_restaurantpb_proto_msgTypes[121]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6481,7 +7658,7 @@ func (x *StudyDispatchView) String() string {
 func (*StudyDispatchView) ProtoMessage() {}
 
 func (x *StudyDispatchView) ProtoReflect() protoreflect.Message {
-	mi := &file_restaurantpb_proto_msgTypes[99]
+	mi := &file_restaurantpb_proto_msgTypes[121]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6494,7 +7671,7 @@ func (x *StudyDispatchView) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StudyDispatchView.ProtoReflect.Descriptor instead.
 func (*StudyDispatchView) Descriptor() ([]byte, []int) {
-	return file_restaurantpb_proto_rawDescGZIP(), []int{99}
+	return file_restaurantpb_proto_rawDescGZIP(), []int{121}
 }
 
 func (x *StudyDispatchView) GetDispatchId() int64 {
@@ -6610,7 +7787,7 @@ type GetStudyDispatchesRequest struct {
 
 func (x *GetStudyDispatchesRequest) Reset() {
 	*x = GetStudyDispatchesRequest{}
-	mi := &file_restaurantpb_proto_msgTypes[100]
+	mi := &file_restaurantpb_proto_msgTypes[122]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6622,7 +7799,7 @@ func (x *GetStudyDispatchesRequest) String() string {
 func (*GetStudyDispatchesRequest) ProtoMessage() {}
 
 func (x *GetStudyDispatchesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_restaurantpb_proto_msgTypes[100]
+	mi := &file_restaurantpb_proto_msgTypes[122]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6635,7 +7812,7 @@ func (x *GetStudyDispatchesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetStudyDispatchesRequest.ProtoReflect.Descriptor instead.
 func (*GetStudyDispatchesRequest) Descriptor() ([]byte, []int) {
-	return file_restaurantpb_proto_rawDescGZIP(), []int{100}
+	return file_restaurantpb_proto_rawDescGZIP(), []int{122}
 }
 
 type GetStudyDispatchesReply struct {
@@ -6648,7 +7825,7 @@ type GetStudyDispatchesReply struct {
 
 func (x *GetStudyDispatchesReply) Reset() {
 	*x = GetStudyDispatchesReply{}
-	mi := &file_restaurantpb_proto_msgTypes[101]
+	mi := &file_restaurantpb_proto_msgTypes[123]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6660,7 +7837,7 @@ func (x *GetStudyDispatchesReply) String() string {
 func (*GetStudyDispatchesReply) ProtoMessage() {}
 
 func (x *GetStudyDispatchesReply) ProtoReflect() protoreflect.Message {
-	mi := &file_restaurantpb_proto_msgTypes[101]
+	mi := &file_restaurantpb_proto_msgTypes[123]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6673,7 +7850,7 @@ func (x *GetStudyDispatchesReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetStudyDispatchesReply.ProtoReflect.Descriptor instead.
 func (*GetStudyDispatchesReply) Descriptor() ([]byte, []int) {
-	return file_restaurantpb_proto_rawDescGZIP(), []int{101}
+	return file_restaurantpb_proto_rawDescGZIP(), []int{123}
 }
 
 func (x *GetStudyDispatchesReply) GetRecords() []*StudyDispatchView {
@@ -6700,7 +7877,7 @@ type HostLearner struct {
 
 func (x *HostLearner) Reset() {
 	*x = HostLearner{}
-	mi := &file_restaurantpb_proto_msgTypes[102]
+	mi := &file_restaurantpb_proto_msgTypes[124]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6712,7 +7889,7 @@ func (x *HostLearner) String() string {
 func (*HostLearner) ProtoMessage() {}
 
 func (x *HostLearner) ProtoReflect() protoreflect.Message {
-	mi := &file_restaurantpb_proto_msgTypes[102]
+	mi := &file_restaurantpb_proto_msgTypes[124]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6725,7 +7902,7 @@ func (x *HostLearner) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use HostLearner.ProtoReflect.Descriptor instead.
 func (*HostLearner) Descriptor() ([]byte, []int) {
-	return file_restaurantpb_proto_rawDescGZIP(), []int{102}
+	return file_restaurantpb_proto_rawDescGZIP(), []int{124}
 }
 
 func (x *HostLearner) GetLearner() *Learner {
@@ -6750,7 +7927,7 @@ type GetHostLearnersRequest struct {
 
 func (x *GetHostLearnersRequest) Reset() {
 	*x = GetHostLearnersRequest{}
-	mi := &file_restaurantpb_proto_msgTypes[103]
+	mi := &file_restaurantpb_proto_msgTypes[125]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6762,7 +7939,7 @@ func (x *GetHostLearnersRequest) String() string {
 func (*GetHostLearnersRequest) ProtoMessage() {}
 
 func (x *GetHostLearnersRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_restaurantpb_proto_msgTypes[103]
+	mi := &file_restaurantpb_proto_msgTypes[125]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6775,7 +7952,7 @@ func (x *GetHostLearnersRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetHostLearnersRequest.ProtoReflect.Descriptor instead.
 func (*GetHostLearnersRequest) Descriptor() ([]byte, []int) {
-	return file_restaurantpb_proto_rawDescGZIP(), []int{103}
+	return file_restaurantpb_proto_rawDescGZIP(), []int{125}
 }
 
 type GetHostLearnersReply struct {
@@ -6789,7 +7966,7 @@ type GetHostLearnersReply struct {
 
 func (x *GetHostLearnersReply) Reset() {
 	*x = GetHostLearnersReply{}
-	mi := &file_restaurantpb_proto_msgTypes[104]
+	mi := &file_restaurantpb_proto_msgTypes[126]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6801,7 +7978,7 @@ func (x *GetHostLearnersReply) String() string {
 func (*GetHostLearnersReply) ProtoMessage() {}
 
 func (x *GetHostLearnersReply) ProtoReflect() protoreflect.Message {
-	mi := &file_restaurantpb_proto_msgTypes[104]
+	mi := &file_restaurantpb_proto_msgTypes[126]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6814,7 +7991,7 @@ func (x *GetHostLearnersReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetHostLearnersReply.ProtoReflect.Descriptor instead.
 func (*GetHostLearnersReply) Descriptor() ([]byte, []int) {
-	return file_restaurantpb_proto_rawDescGZIP(), []int{104}
+	return file_restaurantpb_proto_rawDescGZIP(), []int{126}
 }
 
 func (x *GetHostLearnersReply) GetLearners() []*HostLearner {
@@ -6851,7 +8028,7 @@ type BuildRedDot struct {
 
 func (x *BuildRedDot) Reset() {
 	*x = BuildRedDot{}
-	mi := &file_restaurantpb_proto_msgTypes[105]
+	mi := &file_restaurantpb_proto_msgTypes[127]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6863,7 +8040,7 @@ func (x *BuildRedDot) String() string {
 func (*BuildRedDot) ProtoMessage() {}
 
 func (x *BuildRedDot) ProtoReflect() protoreflect.Message {
-	mi := &file_restaurantpb_proto_msgTypes[105]
+	mi := &file_restaurantpb_proto_msgTypes[127]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6876,7 +8053,7 @@ func (x *BuildRedDot) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BuildRedDot.ProtoReflect.Descriptor instead.
 func (*BuildRedDot) Descriptor() ([]byte, []int) {
-	return file_restaurantpb_proto_rawDescGZIP(), []int{105}
+	return file_restaurantpb_proto_rawDescGZIP(), []int{127}
 }
 
 func (x *BuildRedDot) GetNewFurnitureIds() []int64 {
@@ -6915,7 +8092,7 @@ type GetBuildInventoryRequest struct {
 
 func (x *GetBuildInventoryRequest) Reset() {
 	*x = GetBuildInventoryRequest{}
-	mi := &file_restaurantpb_proto_msgTypes[106]
+	mi := &file_restaurantpb_proto_msgTypes[128]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6927,7 +8104,7 @@ func (x *GetBuildInventoryRequest) String() string {
 func (*GetBuildInventoryRequest) ProtoMessage() {}
 
 func (x *GetBuildInventoryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_restaurantpb_proto_msgTypes[106]
+	mi := &file_restaurantpb_proto_msgTypes[128]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6940,7 +8117,7 @@ func (x *GetBuildInventoryRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetBuildInventoryRequest.ProtoReflect.Descriptor instead.
 func (*GetBuildInventoryRequest) Descriptor() ([]byte, []int) {
-	return file_restaurantpb_proto_rawDescGZIP(), []int{106}
+	return file_restaurantpb_proto_rawDescGZIP(), []int{128}
 }
 
 type GetBuildInventoryReply struct {
@@ -6958,7 +8135,7 @@ type GetBuildInventoryReply struct {
 
 func (x *GetBuildInventoryReply) Reset() {
 	*x = GetBuildInventoryReply{}
-	mi := &file_restaurantpb_proto_msgTypes[107]
+	mi := &file_restaurantpb_proto_msgTypes[129]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6970,7 +8147,7 @@ func (x *GetBuildInventoryReply) String() string {
 func (*GetBuildInventoryReply) ProtoMessage() {}
 
 func (x *GetBuildInventoryReply) ProtoReflect() protoreflect.Message {
-	mi := &file_restaurantpb_proto_msgTypes[107]
+	mi := &file_restaurantpb_proto_msgTypes[129]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6983,7 +8160,7 @@ func (x *GetBuildInventoryReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetBuildInventoryReply.ProtoReflect.Descriptor instead.
 func (*GetBuildInventoryReply) Descriptor() ([]byte, []int) {
-	return file_restaurantpb_proto_rawDescGZIP(), []int{107}
+	return file_restaurantpb_proto_rawDescGZIP(), []int{129}
 }
 
 func (x *GetBuildInventoryReply) GetFurnitures() []*Furniture {
@@ -7046,7 +8223,7 @@ type GetFurnitureLimitsRequest struct {
 
 func (x *GetFurnitureLimitsRequest) Reset() {
 	*x = GetFurnitureLimitsRequest{}
-	mi := &file_restaurantpb_proto_msgTypes[108]
+	mi := &file_restaurantpb_proto_msgTypes[130]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7058,7 +8235,7 @@ func (x *GetFurnitureLimitsRequest) String() string {
 func (*GetFurnitureLimitsRequest) ProtoMessage() {}
 
 func (x *GetFurnitureLimitsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_restaurantpb_proto_msgTypes[108]
+	mi := &file_restaurantpb_proto_msgTypes[130]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7071,7 +8248,7 @@ func (x *GetFurnitureLimitsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetFurnitureLimitsRequest.ProtoReflect.Descriptor instead.
 func (*GetFurnitureLimitsRequest) Descriptor() ([]byte, []int) {
-	return file_restaurantpb_proto_rawDescGZIP(), []int{108}
+	return file_restaurantpb_proto_rawDescGZIP(), []int{130}
 }
 
 func (x *GetFurnitureLimitsRequest) GetType() int32 {
@@ -7105,7 +8282,7 @@ type RestaurantFurnitureLimit struct {
 
 func (x *RestaurantFurnitureLimit) Reset() {
 	*x = RestaurantFurnitureLimit{}
-	mi := &file_restaurantpb_proto_msgTypes[109]
+	mi := &file_restaurantpb_proto_msgTypes[131]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7117,7 +8294,7 @@ func (x *RestaurantFurnitureLimit) String() string {
 func (*RestaurantFurnitureLimit) ProtoMessage() {}
 
 func (x *RestaurantFurnitureLimit) ProtoReflect() protoreflect.Message {
-	mi := &file_restaurantpb_proto_msgTypes[109]
+	mi := &file_restaurantpb_proto_msgTypes[131]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7130,7 +8307,7 @@ func (x *RestaurantFurnitureLimit) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RestaurantFurnitureLimit.ProtoReflect.Descriptor instead.
 func (*RestaurantFurnitureLimit) Descriptor() ([]byte, []int) {
-	return file_restaurantpb_proto_rawDescGZIP(), []int{109}
+	return file_restaurantpb_proto_rawDescGZIP(), []int{131}
 }
 
 func (x *RestaurantFurnitureLimit) GetLevel() int64 {
@@ -7157,7 +8334,7 @@ type FurnitureLimit struct {
 
 func (x *FurnitureLimit) Reset() {
 	*x = FurnitureLimit{}
-	mi := &file_restaurantpb_proto_msgTypes[110]
+	mi := &file_restaurantpb_proto_msgTypes[132]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7169,7 +8346,7 @@ func (x *FurnitureLimit) String() string {
 func (*FurnitureLimit) ProtoMessage() {}
 
 func (x *FurnitureLimit) ProtoReflect() protoreflect.Message {
-	mi := &file_restaurantpb_proto_msgTypes[110]
+	mi := &file_restaurantpb_proto_msgTypes[132]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7182,7 +8359,7 @@ func (x *FurnitureLimit) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FurnitureLimit.ProtoReflect.Descriptor instead.
 func (*FurnitureLimit) Descriptor() ([]byte, []int) {
-	return file_restaurantpb_proto_rawDescGZIP(), []int{110}
+	return file_restaurantpb_proto_rawDescGZIP(), []int{132}
 }
 
 func (x *FurnitureLimit) GetType() int32 {
@@ -7208,7 +8385,7 @@ type GetFurnitureLimitsReply struct {
 
 func (x *GetFurnitureLimitsReply) Reset() {
 	*x = GetFurnitureLimitsReply{}
-	mi := &file_restaurantpb_proto_msgTypes[111]
+	mi := &file_restaurantpb_proto_msgTypes[133]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7220,7 +8397,7 @@ func (x *GetFurnitureLimitsReply) String() string {
 func (*GetFurnitureLimitsReply) ProtoMessage() {}
 
 func (x *GetFurnitureLimitsReply) ProtoReflect() protoreflect.Message {
-	mi := &file_restaurantpb_proto_msgTypes[111]
+	mi := &file_restaurantpb_proto_msgTypes[133]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7233,7 +8410,7 @@ func (x *GetFurnitureLimitsReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetFurnitureLimitsReply.ProtoReflect.Descriptor instead.
 func (*GetFurnitureLimitsReply) Descriptor() ([]byte, []int) {
-	return file_restaurantpb_proto_rawDescGZIP(), []int{111}
+	return file_restaurantpb_proto_rawDescGZIP(), []int{133}
 }
 
 func (x *GetFurnitureLimitsReply) GetLimits() []*RestaurantFurnitureLimit {
@@ -7254,7 +8431,7 @@ type DecorLevelReward struct {
 
 func (x *DecorLevelReward) Reset() {
 	*x = DecorLevelReward{}
-	mi := &file_restaurantpb_proto_msgTypes[112]
+	mi := &file_restaurantpb_proto_msgTypes[134]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7266,7 +8443,7 @@ func (x *DecorLevelReward) String() string {
 func (*DecorLevelReward) ProtoMessage() {}
 
 func (x *DecorLevelReward) ProtoReflect() protoreflect.Message {
-	mi := &file_restaurantpb_proto_msgTypes[112]
+	mi := &file_restaurantpb_proto_msgTypes[134]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7279,7 +8456,7 @@ func (x *DecorLevelReward) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DecorLevelReward.ProtoReflect.Descriptor instead.
 func (*DecorLevelReward) Descriptor() ([]byte, []int) {
-	return file_restaurantpb_proto_rawDescGZIP(), []int{112}
+	return file_restaurantpb_proto_rawDescGZIP(), []int{134}
 }
 
 func (x *DecorLevelReward) GetLevel() int64 {
@@ -7311,7 +8488,7 @@ type GetDecorLevelRewardsRequest struct {
 
 func (x *GetDecorLevelRewardsRequest) Reset() {
 	*x = GetDecorLevelRewardsRequest{}
-	mi := &file_restaurantpb_proto_msgTypes[113]
+	mi := &file_restaurantpb_proto_msgTypes[135]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7323,7 +8500,7 @@ func (x *GetDecorLevelRewardsRequest) String() string {
 func (*GetDecorLevelRewardsRequest) ProtoMessage() {}
 
 func (x *GetDecorLevelRewardsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_restaurantpb_proto_msgTypes[113]
+	mi := &file_restaurantpb_proto_msgTypes[135]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7336,7 +8513,7 @@ func (x *GetDecorLevelRewardsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetDecorLevelRewardsRequest.ProtoReflect.Descriptor instead.
 func (*GetDecorLevelRewardsRequest) Descriptor() ([]byte, []int) {
-	return file_restaurantpb_proto_rawDescGZIP(), []int{113}
+	return file_restaurantpb_proto_rawDescGZIP(), []int{135}
 }
 
 type GetDecorLevelRewardsReply struct {
@@ -7348,7 +8525,7 @@ type GetDecorLevelRewardsReply struct {
 
 func (x *GetDecorLevelRewardsReply) Reset() {
 	*x = GetDecorLevelRewardsReply{}
-	mi := &file_restaurantpb_proto_msgTypes[114]
+	mi := &file_restaurantpb_proto_msgTypes[136]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7360,7 +8537,7 @@ func (x *GetDecorLevelRewardsReply) String() string {
 func (*GetDecorLevelRewardsReply) ProtoMessage() {}
 
 func (x *GetDecorLevelRewardsReply) ProtoReflect() protoreflect.Message {
-	mi := &file_restaurantpb_proto_msgTypes[114]
+	mi := &file_restaurantpb_proto_msgTypes[136]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7373,7 +8550,7 @@ func (x *GetDecorLevelRewardsReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetDecorLevelRewardsReply.ProtoReflect.Descriptor instead.
 func (*GetDecorLevelRewardsReply) Descriptor() ([]byte, []int) {
-	return file_restaurantpb_proto_rawDescGZIP(), []int{114}
+	return file_restaurantpb_proto_rawDescGZIP(), []int{136}
 }
 
 func (x *GetDecorLevelRewardsReply) GetLevels() []*DecorLevelReward {
@@ -7397,7 +8574,7 @@ type LayoutScorePreview struct {
 
 func (x *LayoutScorePreview) Reset() {
 	*x = LayoutScorePreview{}
-	mi := &file_restaurantpb_proto_msgTypes[115]
+	mi := &file_restaurantpb_proto_msgTypes[137]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7409,7 +8586,7 @@ func (x *LayoutScorePreview) String() string {
 func (*LayoutScorePreview) ProtoMessage() {}
 
 func (x *LayoutScorePreview) ProtoReflect() protoreflect.Message {
-	mi := &file_restaurantpb_proto_msgTypes[115]
+	mi := &file_restaurantpb_proto_msgTypes[137]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7422,7 +8599,7 @@ func (x *LayoutScorePreview) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LayoutScorePreview.ProtoReflect.Descriptor instead.
 func (*LayoutScorePreview) Descriptor() ([]byte, []int) {
-	return file_restaurantpb_proto_rawDescGZIP(), []int{115}
+	return file_restaurantpb_proto_rawDescGZIP(), []int{137}
 }
 
 func (x *LayoutScorePreview) GetBeforeTotal() int64 {
@@ -7477,7 +8654,7 @@ type PreviewSaveLayoutRequest struct {
 
 func (x *PreviewSaveLayoutRequest) Reset() {
 	*x = PreviewSaveLayoutRequest{}
-	mi := &file_restaurantpb_proto_msgTypes[116]
+	mi := &file_restaurantpb_proto_msgTypes[138]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7489,7 +8666,7 @@ func (x *PreviewSaveLayoutRequest) String() string {
 func (*PreviewSaveLayoutRequest) ProtoMessage() {}
 
 func (x *PreviewSaveLayoutRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_restaurantpb_proto_msgTypes[116]
+	mi := &file_restaurantpb_proto_msgTypes[138]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7502,7 +8679,7 @@ func (x *PreviewSaveLayoutRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PreviewSaveLayoutRequest.ProtoReflect.Descriptor instead.
 func (*PreviewSaveLayoutRequest) Descriptor() ([]byte, []int) {
-	return file_restaurantpb_proto_rawDescGZIP(), []int{116}
+	return file_restaurantpb_proto_rawDescGZIP(), []int{138}
 }
 
 func (x *PreviewSaveLayoutRequest) GetLayoutId() int64 {
@@ -7530,7 +8707,7 @@ type PreviewSaveLayoutReply struct {
 
 func (x *PreviewSaveLayoutReply) Reset() {
 	*x = PreviewSaveLayoutReply{}
-	mi := &file_restaurantpb_proto_msgTypes[117]
+	mi := &file_restaurantpb_proto_msgTypes[139]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7542,7 +8719,7 @@ func (x *PreviewSaveLayoutReply) String() string {
 func (*PreviewSaveLayoutReply) ProtoMessage() {}
 
 func (x *PreviewSaveLayoutReply) ProtoReflect() protoreflect.Message {
-	mi := &file_restaurantpb_proto_msgTypes[117]
+	mi := &file_restaurantpb_proto_msgTypes[139]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7555,7 +8732,7 @@ func (x *PreviewSaveLayoutReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PreviewSaveLayoutReply.ProtoReflect.Descriptor instead.
 func (*PreviewSaveLayoutReply) Descriptor() ([]byte, []int) {
-	return file_restaurantpb_proto_rawDescGZIP(), []int{117}
+	return file_restaurantpb_proto_rawDescGZIP(), []int{139}
 }
 
 func (x *PreviewSaveLayoutReply) GetChange() *LayoutChange {
@@ -7590,7 +8767,7 @@ type SaveLayoutRequest struct {
 
 func (x *SaveLayoutRequest) Reset() {
 	*x = SaveLayoutRequest{}
-	mi := &file_restaurantpb_proto_msgTypes[118]
+	mi := &file_restaurantpb_proto_msgTypes[140]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7602,7 +8779,7 @@ func (x *SaveLayoutRequest) String() string {
 func (*SaveLayoutRequest) ProtoMessage() {}
 
 func (x *SaveLayoutRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_restaurantpb_proto_msgTypes[118]
+	mi := &file_restaurantpb_proto_msgTypes[140]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7615,7 +8792,7 @@ func (x *SaveLayoutRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SaveLayoutRequest.ProtoReflect.Descriptor instead.
 func (*SaveLayoutRequest) Descriptor() ([]byte, []int) {
-	return file_restaurantpb_proto_rawDescGZIP(), []int{118}
+	return file_restaurantpb_proto_rawDescGZIP(), []int{140}
 }
 
 func (x *SaveLayoutRequest) GetLayoutId() int64 {
@@ -7649,7 +8826,7 @@ type SaveLayoutReply struct {
 
 func (x *SaveLayoutReply) Reset() {
 	*x = SaveLayoutReply{}
-	mi := &file_restaurantpb_proto_msgTypes[119]
+	mi := &file_restaurantpb_proto_msgTypes[141]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7661,7 +8838,7 @@ func (x *SaveLayoutReply) String() string {
 func (*SaveLayoutReply) ProtoMessage() {}
 
 func (x *SaveLayoutReply) ProtoReflect() protoreflect.Message {
-	mi := &file_restaurantpb_proto_msgTypes[119]
+	mi := &file_restaurantpb_proto_msgTypes[141]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7674,7 +8851,7 @@ func (x *SaveLayoutReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SaveLayoutReply.ProtoReflect.Descriptor instead.
 func (*SaveLayoutReply) Descriptor() ([]byte, []int) {
-	return file_restaurantpb_proto_rawDescGZIP(), []int{119}
+	return file_restaurantpb_proto_rawDescGZIP(), []int{141}
 }
 
 func (x *SaveLayoutReply) GetLayout() *Layout {
@@ -7701,7 +8878,7 @@ type MoochDishRequest struct {
 
 func (x *MoochDishRequest) Reset() {
 	*x = MoochDishRequest{}
-	mi := &file_restaurantpb_proto_msgTypes[120]
+	mi := &file_restaurantpb_proto_msgTypes[142]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7713,7 +8890,7 @@ func (x *MoochDishRequest) String() string {
 func (*MoochDishRequest) ProtoMessage() {}
 
 func (x *MoochDishRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_restaurantpb_proto_msgTypes[120]
+	mi := &file_restaurantpb_proto_msgTypes[142]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7726,7 +8903,7 @@ func (x *MoochDishRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MoochDishRequest.ProtoReflect.Descriptor instead.
 func (*MoochDishRequest) Descriptor() ([]byte, []int) {
-	return file_restaurantpb_proto_rawDescGZIP(), []int{120}
+	return file_restaurantpb_proto_rawDescGZIP(), []int{142}
 }
 
 func (x *MoochDishRequest) GetHostGid() int64 {
@@ -7746,7 +8923,7 @@ type MoochedDish struct {
 
 func (x *MoochedDish) Reset() {
 	*x = MoochedDish{}
-	mi := &file_restaurantpb_proto_msgTypes[121]
+	mi := &file_restaurantpb_proto_msgTypes[143]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7758,7 +8935,7 @@ func (x *MoochedDish) String() string {
 func (*MoochedDish) ProtoMessage() {}
 
 func (x *MoochedDish) ProtoReflect() protoreflect.Message {
-	mi := &file_restaurantpb_proto_msgTypes[121]
+	mi := &file_restaurantpb_proto_msgTypes[143]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7771,7 +8948,7 @@ func (x *MoochedDish) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MoochedDish.ProtoReflect.Descriptor instead.
 func (*MoochedDish) Descriptor() ([]byte, []int) {
-	return file_restaurantpb_proto_rawDescGZIP(), []int{121}
+	return file_restaurantpb_proto_rawDescGZIP(), []int{143}
 }
 
 func (x *MoochedDish) GetDishId() int64 {
@@ -7798,7 +8975,7 @@ type MoochGuardResult struct {
 
 func (x *MoochGuardResult) Reset() {
 	*x = MoochGuardResult{}
-	mi := &file_restaurantpb_proto_msgTypes[122]
+	mi := &file_restaurantpb_proto_msgTypes[144]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7810,7 +8987,7 @@ func (x *MoochGuardResult) String() string {
 func (*MoochGuardResult) ProtoMessage() {}
 
 func (x *MoochGuardResult) ProtoReflect() protoreflect.Message {
-	mi := &file_restaurantpb_proto_msgTypes[122]
+	mi := &file_restaurantpb_proto_msgTypes[144]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7823,7 +9000,7 @@ func (x *MoochGuardResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MoochGuardResult.ProtoReflect.Descriptor instead.
 func (*MoochGuardResult) Descriptor() ([]byte, []int) {
-	return file_restaurantpb_proto_rawDescGZIP(), []int{122}
+	return file_restaurantpb_proto_rawDescGZIP(), []int{144}
 }
 
 func (x *MoochGuardResult) GetIsMoocherGuard() bool {
@@ -7855,7 +9032,7 @@ type MoochDishReply struct {
 
 func (x *MoochDishReply) Reset() {
 	*x = MoochDishReply{}
-	mi := &file_restaurantpb_proto_msgTypes[123]
+	mi := &file_restaurantpb_proto_msgTypes[145]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7867,7 +9044,7 @@ func (x *MoochDishReply) String() string {
 func (*MoochDishReply) ProtoMessage() {}
 
 func (x *MoochDishReply) ProtoReflect() protoreflect.Message {
-	mi := &file_restaurantpb_proto_msgTypes[123]
+	mi := &file_restaurantpb_proto_msgTypes[145]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7880,7 +9057,7 @@ func (x *MoochDishReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MoochDishReply.ProtoReflect.Descriptor instead.
 func (*MoochDishReply) Descriptor() ([]byte, []int) {
-	return file_restaurantpb_proto_rawDescGZIP(), []int{123}
+	return file_restaurantpb_proto_rawDescGZIP(), []int{145}
 }
 
 func (x *MoochDishReply) GetDishes() []*MoochedDish {
@@ -7942,7 +9119,7 @@ type CleanTrashRequest struct {
 
 func (x *CleanTrashRequest) Reset() {
 	*x = CleanTrashRequest{}
-	mi := &file_restaurantpb_proto_msgTypes[124]
+	mi := &file_restaurantpb_proto_msgTypes[146]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7954,7 +9131,7 @@ func (x *CleanTrashRequest) String() string {
 func (*CleanTrashRequest) ProtoMessage() {}
 
 func (x *CleanTrashRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_restaurantpb_proto_msgTypes[124]
+	mi := &file_restaurantpb_proto_msgTypes[146]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7967,7 +9144,7 @@ func (x *CleanTrashRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CleanTrashRequest.ProtoReflect.Descriptor instead.
 func (*CleanTrashRequest) Descriptor() ([]byte, []int) {
-	return file_restaurantpb_proto_rawDescGZIP(), []int{124}
+	return file_restaurantpb_proto_rawDescGZIP(), []int{146}
 }
 
 func (x *CleanTrashRequest) GetHostGid() int64 {
@@ -7993,7 +9170,7 @@ type TrashCleanResult struct {
 
 func (x *TrashCleanResult) Reset() {
 	*x = TrashCleanResult{}
-	mi := &file_restaurantpb_proto_msgTypes[125]
+	mi := &file_restaurantpb_proto_msgTypes[147]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8005,7 +9182,7 @@ func (x *TrashCleanResult) String() string {
 func (*TrashCleanResult) ProtoMessage() {}
 
 func (x *TrashCleanResult) ProtoReflect() protoreflect.Message {
-	mi := &file_restaurantpb_proto_msgTypes[125]
+	mi := &file_restaurantpb_proto_msgTypes[147]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8018,7 +9195,7 @@ func (x *TrashCleanResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TrashCleanResult.ProtoReflect.Descriptor instead.
 func (*TrashCleanResult) Descriptor() ([]byte, []int) {
-	return file_restaurantpb_proto_rawDescGZIP(), []int{125}
+	return file_restaurantpb_proto_rawDescGZIP(), []int{147}
 }
 
 func (x *TrashCleanResult) GetRewards() []*pb.Item {
@@ -8040,7 +9217,7 @@ type CleanTrashReply struct {
 
 func (x *CleanTrashReply) Reset() {
 	*x = CleanTrashReply{}
-	mi := &file_restaurantpb_proto_msgTypes[126]
+	mi := &file_restaurantpb_proto_msgTypes[148]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8052,7 +9229,7 @@ func (x *CleanTrashReply) String() string {
 func (*CleanTrashReply) ProtoMessage() {}
 
 func (x *CleanTrashReply) ProtoReflect() protoreflect.Message {
-	mi := &file_restaurantpb_proto_msgTypes[126]
+	mi := &file_restaurantpb_proto_msgTypes[148]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8065,7 +9242,7 @@ func (x *CleanTrashReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CleanTrashReply.ProtoReflect.Descriptor instead.
 func (*CleanTrashReply) Descriptor() ([]byte, []int) {
-	return file_restaurantpb_proto_rawDescGZIP(), []int{126}
+	return file_restaurantpb_proto_rawDescGZIP(), []int{148}
 }
 
 func (x *CleanTrashReply) GetTrashes() []*Trash {
@@ -8096,6 +9273,102 @@ func (x *CleanTrashReply) GetCleanResults() map[int64]*TrashCleanResult {
 	return nil
 }
 
+type CleanSocialItemsRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	InstanceIds   []int64                `protobuf:"varint,1,rep,packed,name=instance_ids,json=instanceIds,proto3" json:"instance_ids,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CleanSocialItemsRequest) Reset() {
+	*x = CleanSocialItemsRequest{}
+	mi := &file_restaurantpb_proto_msgTypes[149]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CleanSocialItemsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CleanSocialItemsRequest) ProtoMessage() {}
+
+func (x *CleanSocialItemsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_restaurantpb_proto_msgTypes[149]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CleanSocialItemsRequest.ProtoReflect.Descriptor instead.
+func (*CleanSocialItemsRequest) Descriptor() ([]byte, []int) {
+	return file_restaurantpb_proto_rawDescGZIP(), []int{149}
+}
+
+func (x *CleanSocialItemsRequest) GetInstanceIds() []int64 {
+	if x != nil {
+		return x.InstanceIds
+	}
+	return nil
+}
+
+type CleanSocialItemsReply struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	SocialItems   []*SocialItem          `protobuf:"bytes,1,rep,name=social_items,json=socialItems,proto3" json:"social_items,omitempty"`
+	CleanedCount  int64                  `protobuf:"varint,2,opt,name=cleaned_count,json=cleanedCount,proto3" json:"cleaned_count,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CleanSocialItemsReply) Reset() {
+	*x = CleanSocialItemsReply{}
+	mi := &file_restaurantpb_proto_msgTypes[150]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CleanSocialItemsReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CleanSocialItemsReply) ProtoMessage() {}
+
+func (x *CleanSocialItemsReply) ProtoReflect() protoreflect.Message {
+	mi := &file_restaurantpb_proto_msgTypes[150]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CleanSocialItemsReply.ProtoReflect.Descriptor instead.
+func (*CleanSocialItemsReply) Descriptor() ([]byte, []int) {
+	return file_restaurantpb_proto_rawDescGZIP(), []int{150}
+}
+
+func (x *CleanSocialItemsReply) GetSocialItems() []*SocialItem {
+	if x != nil {
+		return x.SocialItems
+	}
+	return nil
+}
+
+func (x *CleanSocialItemsReply) GetCleanedCount() int64 {
+	if x != nil {
+		return x.CleanedCount
+	}
+	return 0
+}
+
 // ==== 场景进出（visitpb.VisitService）====
 type EnterSceneRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
@@ -8109,7 +9382,7 @@ type EnterSceneRequest struct {
 
 func (x *EnterSceneRequest) Reset() {
 	*x = EnterSceneRequest{}
-	mi := &file_restaurantpb_proto_msgTypes[127]
+	mi := &file_restaurantpb_proto_msgTypes[151]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8121,7 +9394,7 @@ func (x *EnterSceneRequest) String() string {
 func (*EnterSceneRequest) ProtoMessage() {}
 
 func (x *EnterSceneRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_restaurantpb_proto_msgTypes[127]
+	mi := &file_restaurantpb_proto_msgTypes[151]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8134,7 +9407,7 @@ func (x *EnterSceneRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EnterSceneRequest.ProtoReflect.Descriptor instead.
 func (*EnterSceneRequest) Descriptor() ([]byte, []int) {
-	return file_restaurantpb_proto_rawDescGZIP(), []int{127}
+	return file_restaurantpb_proto_rawDescGZIP(), []int{151}
 }
 
 func (x *EnterSceneRequest) GetHostGid() int64 {
@@ -8174,7 +9447,7 @@ type EnterSceneReply struct {
 
 func (x *EnterSceneReply) Reset() {
 	*x = EnterSceneReply{}
-	mi := &file_restaurantpb_proto_msgTypes[128]
+	mi := &file_restaurantpb_proto_msgTypes[152]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8186,7 +9459,7 @@ func (x *EnterSceneReply) String() string {
 func (*EnterSceneReply) ProtoMessage() {}
 
 func (x *EnterSceneReply) ProtoReflect() protoreflect.Message {
-	mi := &file_restaurantpb_proto_msgTypes[128]
+	mi := &file_restaurantpb_proto_msgTypes[152]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8199,7 +9472,7 @@ func (x *EnterSceneReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EnterSceneReply.ProtoReflect.Descriptor instead.
 func (*EnterSceneReply) Descriptor() ([]byte, []int) {
-	return file_restaurantpb_proto_rawDescGZIP(), []int{128}
+	return file_restaurantpb_proto_rawDescGZIP(), []int{152}
 }
 
 func (x *EnterSceneReply) GetGlobalSceneId() int32 {
@@ -8220,7 +9493,7 @@ type LeaveSceneRequest struct {
 
 func (x *LeaveSceneRequest) Reset() {
 	*x = LeaveSceneRequest{}
-	mi := &file_restaurantpb_proto_msgTypes[129]
+	mi := &file_restaurantpb_proto_msgTypes[153]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8232,7 +9505,7 @@ func (x *LeaveSceneRequest) String() string {
 func (*LeaveSceneRequest) ProtoMessage() {}
 
 func (x *LeaveSceneRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_restaurantpb_proto_msgTypes[129]
+	mi := &file_restaurantpb_proto_msgTypes[153]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8245,7 +9518,7 @@ func (x *LeaveSceneRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LeaveSceneRequest.ProtoReflect.Descriptor instead.
 func (*LeaveSceneRequest) Descriptor() ([]byte, []int) {
-	return file_restaurantpb_proto_rawDescGZIP(), []int{129}
+	return file_restaurantpb_proto_rawDescGZIP(), []int{153}
 }
 
 func (x *LeaveSceneRequest) GetHostGid() int64 {
@@ -8277,7 +9550,7 @@ type LeaveSceneReply struct {
 
 func (x *LeaveSceneReply) Reset() {
 	*x = LeaveSceneReply{}
-	mi := &file_restaurantpb_proto_msgTypes[130]
+	mi := &file_restaurantpb_proto_msgTypes[154]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8289,7 +9562,7 @@ func (x *LeaveSceneReply) String() string {
 func (*LeaveSceneReply) ProtoMessage() {}
 
 func (x *LeaveSceneReply) ProtoReflect() protoreflect.Message {
-	mi := &file_restaurantpb_proto_msgTypes[130]
+	mi := &file_restaurantpb_proto_msgTypes[154]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8302,7 +9575,7 @@ func (x *LeaveSceneReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LeaveSceneReply.ProtoReflect.Descriptor instead.
 func (*LeaveSceneReply) Descriptor() ([]byte, []int) {
-	return file_restaurantpb_proto_rawDescGZIP(), []int{130}
+	return file_restaurantpb_proto_rawDescGZIP(), []int{154}
 }
 
 // ==== 背包（itempb.ItemService）====
@@ -8316,7 +9589,7 @@ type GetBagRequest struct {
 
 func (x *GetBagRequest) Reset() {
 	*x = GetBagRequest{}
-	mi := &file_restaurantpb_proto_msgTypes[131]
+	mi := &file_restaurantpb_proto_msgTypes[155]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8328,7 +9601,7 @@ func (x *GetBagRequest) String() string {
 func (*GetBagRequest) ProtoMessage() {}
 
 func (x *GetBagRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_restaurantpb_proto_msgTypes[131]
+	mi := &file_restaurantpb_proto_msgTypes[155]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8341,7 +9614,7 @@ func (x *GetBagRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetBagRequest.ProtoReflect.Descriptor instead.
 func (*GetBagRequest) Descriptor() ([]byte, []int) {
-	return file_restaurantpb_proto_rawDescGZIP(), []int{131}
+	return file_restaurantpb_proto_rawDescGZIP(), []int{155}
 }
 
 func (x *GetBagRequest) GetGlobalSceneId() int32 {
@@ -8371,7 +9644,7 @@ type GetBagReply struct {
 
 func (x *GetBagReply) Reset() {
 	*x = GetBagReply{}
-	mi := &file_restaurantpb_proto_msgTypes[132]
+	mi := &file_restaurantpb_proto_msgTypes[156]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8383,7 +9656,7 @@ func (x *GetBagReply) String() string {
 func (*GetBagReply) ProtoMessage() {}
 
 func (x *GetBagReply) ProtoReflect() protoreflect.Message {
-	mi := &file_restaurantpb_proto_msgTypes[132]
+	mi := &file_restaurantpb_proto_msgTypes[156]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8396,7 +9669,7 @@ func (x *GetBagReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetBagReply.ProtoReflect.Descriptor instead.
 func (*GetBagReply) Descriptor() ([]byte, []int) {
-	return file_restaurantpb_proto_rawDescGZIP(), []int{132}
+	return file_restaurantpb_proto_rawDescGZIP(), []int{156}
 }
 
 func (x *GetBagReply) GetPhysicalItems() []*pb.Item {
@@ -8443,7 +9716,7 @@ type GetBagTabRequest struct {
 
 func (x *GetBagTabRequest) Reset() {
 	*x = GetBagTabRequest{}
-	mi := &file_restaurantpb_proto_msgTypes[133]
+	mi := &file_restaurantpb_proto_msgTypes[157]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8455,7 +9728,7 @@ func (x *GetBagTabRequest) String() string {
 func (*GetBagTabRequest) ProtoMessage() {}
 
 func (x *GetBagTabRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_restaurantpb_proto_msgTypes[133]
+	mi := &file_restaurantpb_proto_msgTypes[157]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8468,7 +9741,7 @@ func (x *GetBagTabRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetBagTabRequest.ProtoReflect.Descriptor instead.
 func (*GetBagTabRequest) Descriptor() ([]byte, []int) {
-	return file_restaurantpb_proto_rawDescGZIP(), []int{133}
+	return file_restaurantpb_proto_rawDescGZIP(), []int{157}
 }
 
 func (x *GetBagTabRequest) GetGlobalSceneId() int32 {
@@ -8490,7 +9763,7 @@ type BagTabInfo struct {
 
 func (x *BagTabInfo) Reset() {
 	*x = BagTabInfo{}
-	mi := &file_restaurantpb_proto_msgTypes[134]
+	mi := &file_restaurantpb_proto_msgTypes[158]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8502,7 +9775,7 @@ func (x *BagTabInfo) String() string {
 func (*BagTabInfo) ProtoMessage() {}
 
 func (x *BagTabInfo) ProtoReflect() protoreflect.Message {
-	mi := &file_restaurantpb_proto_msgTypes[134]
+	mi := &file_restaurantpb_proto_msgTypes[158]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8515,7 +9788,7 @@ func (x *BagTabInfo) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BagTabInfo.ProtoReflect.Descriptor instead.
 func (*BagTabInfo) Descriptor() ([]byte, []int) {
-	return file_restaurantpb_proto_rawDescGZIP(), []int{134}
+	return file_restaurantpb_proto_rawDescGZIP(), []int{158}
 }
 
 func (x *BagTabInfo) GetTabId() int64 {
@@ -8556,7 +9829,7 @@ type GetBagTabReply struct {
 
 func (x *GetBagTabReply) Reset() {
 	*x = GetBagTabReply{}
-	mi := &file_restaurantpb_proto_msgTypes[135]
+	mi := &file_restaurantpb_proto_msgTypes[159]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8568,7 +9841,7 @@ func (x *GetBagTabReply) String() string {
 func (*GetBagTabReply) ProtoMessage() {}
 
 func (x *GetBagTabReply) ProtoReflect() protoreflect.Message {
-	mi := &file_restaurantpb_proto_msgTypes[135]
+	mi := &file_restaurantpb_proto_msgTypes[159]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8581,7 +9854,7 @@ func (x *GetBagTabReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetBagTabReply.ProtoReflect.Descriptor instead.
 func (*GetBagTabReply) Descriptor() ([]byte, []int) {
-	return file_restaurantpb_proto_rawDescGZIP(), []int{135}
+	return file_restaurantpb_proto_rawDescGZIP(), []int{159}
 }
 
 func (x *GetBagTabReply) GetTabs() []*BagTabInfo {
@@ -8606,7 +9879,7 @@ type RestockDishRequest_Empty struct {
 
 func (x *RestockDishRequest_Empty) Reset() {
 	*x = RestockDishRequest_Empty{}
-	mi := &file_restaurantpb_proto_msgTypes[137]
+	mi := &file_restaurantpb_proto_msgTypes[161]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8618,7 +9891,7 @@ func (x *RestockDishRequest_Empty) String() string {
 func (*RestockDishRequest_Empty) ProtoMessage() {}
 
 func (x *RestockDishRequest_Empty) ProtoReflect() protoreflect.Message {
-	mi := &file_restaurantpb_proto_msgTypes[137]
+	mi := &file_restaurantpb_proto_msgTypes[161]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8631,7 +9904,7 @@ func (x *RestockDishRequest_Empty) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RestockDishRequest_Empty.ProtoReflect.Descriptor instead.
 func (*RestockDishRequest_Empty) Descriptor() ([]byte, []int) {
-	return file_restaurantpb_proto_rawDescGZIP(), []int{72, 0}
+	return file_restaurantpb_proto_rawDescGZIP(), []int{92, 0}
 }
 
 var File_restaurantpb_proto protoreflect.FileDescriptor
@@ -8809,7 +10082,12 @@ const file_restaurantpb_proto_rawDesc = "" +
 	"\ruse_config_id\x18\x05 \x01(\x03R\vuseConfigId\x12\f\n" +
 	"\x01x\x18\x06 \x01(\x03R\x01x\x12\f\n" +
 	"\x01y\x18\a \x01(\x03R\x01y\x12*\n" +
-	"\x11placer_avatar_url\x18\b \x01(\tR\x0fplacerAvatarUrl\"\xab\x01\n" +
+	"\x11placer_avatar_url\x18\b \x01(\tR\x0fplacerAvatarUrl\"\xf6\x01\n" +
+	"\x17RestaurantItemUseResult\x124\n" +
+	"\atrashes\x18\x01 \x03(\v2\x1a.gamepb.restaurantpb.TrashR\atrashes\x122\n" +
+	"\x15remaining_throw_times\x18\x02 \x01(\x03R\x13remainingThrowTimes\x12B\n" +
+	"\fsocial_items\x18\x03 \x03(\v2\x1f.gamepb.restaurantpb.SocialItemR\vsocialItems\x12-\n" +
+	"\x12remaining_capacity\x18\x04 \x01(\x03R\x11remainingCapacity\"\xab\x01\n" +
 	"\vMoochStatus\x12\x18\n" +
 	"\aenabled\x18\x01 \x01(\bR\aenabled\x12\x1b\n" +
 	"\tcan_mooch\x18\x02 \x01(\bR\bcanMooch\x12'\n" +
@@ -8968,7 +10246,72 @@ const file_restaurantpb_proto_rawDesc = "" +
 	"\x11HireStaffResponse\x129\n" +
 	"\aresults\x18\x01 \x03(\v2\x1f.gamepb.restaurantpb.HireResultR\aresults\x12+\n" +
 	"\n" +
-	"total_cost\x18\x02 \x01(\v2\f.corepb.ItemR\ttotalCost\"\xde\x05\n" +
+	"total_cost\x18\x02 \x01(\v2\f.corepb.ItemR\ttotalCost\"A\n" +
+	"\x1aPreviewDismissStaffRequest\x12#\n" +
+	"\remployment_id\x18\x01 \x01(\x03R\femploymentId\"Z\n" +
+	"\x1bPreviewDismissStaffResponse\x12#\n" +
+	"\remployment_id\x18\x01 \x01(\x03R\femploymentId\x12\x16\n" +
+	"\x06refund\x18\x02 \x01(\x03R\x06refund\":\n" +
+	"\x13DismissStaffRequest\x12#\n" +
+	"\remployment_id\x18\x01 \x01(\x03R\femploymentId\"a\n" +
+	"\x14DismissStaffResponse\x12#\n" +
+	"\remployment_id\x18\x01 \x01(\x03R\femploymentId\x12$\n" +
+	"\x06refund\x18\x02 \x01(\v2\f.corepb.ItemR\x06refund\"E\n" +
+	"\x1ePreviewResignEmploymentRequest\x12#\n" +
+	"\remployment_id\x18\x01 \x01(\x03R\femploymentId\"c\n" +
+	"\x1fPreviewResignEmploymentResponse\x12#\n" +
+	"\remployment_id\x18\x01 \x01(\x03R\femploymentId\x12\x1b\n" +
+	"\tlost_wage\x18\x02 \x01(\x03R\blostWage\">\n" +
+	"\x17ResignEmploymentRequest\x12#\n" +
+	"\remployment_id\x18\x01 \x01(\x03R\femploymentId\"<\n" +
+	"\x18ResignEmploymentResponse\x12 \n" +
+	"\x04wage\x18\x01 \x01(\v2\f.corepb.ItemR\x04wage\"\x9a\x01\n" +
+	"\x10TrustCheckResult\x12\x1d\n" +
+	"\n" +
+	"sender_win\x18\x01 \x01(\x03R\tsenderWin\x12\x1f\n" +
+	"\vsender_lose\x18\x02 \x01(\x03R\n" +
+	"senderLose\x12!\n" +
+	"\freceiver_win\x18\x03 \x01(\x03R\vreceiverWin\x12#\n" +
+	"\rreceiver_lose\x18\x04 \x01(\x03R\freceiverLose\"\xa0\x01\n" +
+	"\x11TrustCheckOutcome\x12#\n" +
+	"\rsender_option\x18\x01 \x01(\x05R\fsenderOption\x12'\n" +
+	"\x0freceiver_option\x18\x02 \x01(\x05R\x0ereceiverOption\x12=\n" +
+	"\x06result\x18\x03 \x01(\v2%.gamepb.restaurantpb.TrustCheckResultR\x06result\"\xcf\x03\n" +
+	"\n" +
+	"TrustCheck\x12\x19\n" +
+	"\bcheck_id\x18\x01 \x01(\x03R\acheckId\x12\x1d\n" +
+	"\n" +
+	"started_at\x18\x02 \x01(\x03R\tstartedAt\x12\x1f\n" +
+	"\vdeadline_at\x18\x03 \x01(\x03R\n" +
+	"deadlineAt\x12#\n" +
+	"\rsender_option\x18\x04 \x01(\x05R\fsenderOption\x12'\n" +
+	"\x0freceiver_option\x18\x05 \x01(\x05R\x0ereceiverOption\x12\x1d\n" +
+	"\n" +
+	"by_timeout\x18\x06 \x01(\bR\tbyTimeout\x12\x1f\n" +
+	"\vnext_action\x18\a \x01(\x05R\n" +
+	"nextAction\x12*\n" +
+	"\x11has_unread_result\x18\b \x01(\bR\x0fhasUnreadResult\x12=\n" +
+	"\x06result\x18\t \x01(\v2%.gamepb.restaurantpb.TrustCheckResultR\x06result\x12B\n" +
+	"\boutcomes\x18\n" +
+	" \x03(\v2&.gamepb.restaurantpb.TrustCheckOutcomeR\boutcomes\x12)\n" +
+	"\tcost_item\x18\v \x01(\v2\f.corepb.ItemR\bcostItem\"U\n" +
+	"\x16TrustCheckStartRequest\x12#\n" +
+	"\remployment_id\x18\x01 \x01(\x03R\femploymentId\x12\x16\n" +
+	"\x06option\x18\x02 \x01(\x05R\x06option\"X\n" +
+	"\x14TrustCheckStartReply\x12@\n" +
+	"\vtrust_check\x18\x01 \x01(\v2\x1f.gamepb.restaurantpb.TrustCheckR\n" +
+	"trustCheck\"q\n" +
+	"\x17TrustCheckDecideRequest\x12#\n" +
+	"\remployment_id\x18\x01 \x01(\x03R\femploymentId\x12\x19\n" +
+	"\bcheck_id\x18\x02 \x01(\x03R\acheckId\x12\x16\n" +
+	"\x06option\x18\x03 \x01(\x05R\x06option\"Y\n" +
+	"\x15TrustCheckDecideReply\x12@\n" +
+	"\vtrust_check\x18\x01 \x01(\v2\x1f.gamepb.restaurantpb.TrustCheckR\n" +
+	"trustCheck\"]\n" +
+	"\x1bTrustCheckMarkViewedRequest\x12#\n" +
+	"\remployment_id\x18\x01 \x01(\x03R\femploymentId\x12\x19\n" +
+	"\bcheck_id\x18\x02 \x01(\x03R\acheckId\"\x1b\n" +
+	"\x19TrustCheckMarkViewedReply\"\xde\x05\n" +
 	"\n" +
 	"Restaurant\x12@\n" +
 	"\aprofile\x18\x01 \x01(\v2&.gamepb.restaurantpb.RestaurantProfileR\aprofile\x12\x16\n" +
@@ -8990,7 +10333,11 @@ const file_restaurantpb_proto_rawDesc = "" +
 	"\x12GetRestaurantReply\x12?\n" +
 	"\n" +
 	"restaurant\x18\x01 \x01(\v2\x1f.gamepb.restaurantpb.RestaurantR\n" +
-	"restaurant\"o\n" +
+	"restaurant\"-\n" +
+	"\x17RenameRestaurantRequest\x12\x12\n" +
+	"\x04name\x18\x01 \x01(\tR\x04name\"Y\n" +
+	"\x15RenameRestaurantReply\x12@\n" +
+	"\aprofile\x18\x01 \x01(\v2&.gamepb.restaurantpb.RestaurantProfileR\aprofile\"o\n" +
 	"\x17CreateRestaurantRequest\x12\x12\n" +
 	"\x04name\x18\x01 \x01(\tR\x04name\x12\x1d\n" +
 	"\n" +
@@ -9167,7 +10514,15 @@ const file_restaurantpb_proto_rawDesc = "" +
 	"\vlearned_sec\x18\x02 \x01(\x03R\n" +
 	"learnedSec\x12E\n" +
 	"\vgain_result\x18\x03 \x01(\v2$.gamepb.restaurantpb.StudyGainResultR\n" +
-	"gainResult\"\xab\x04\n" +
+	"gainResult\"9\n" +
+	"\x16PayStudyTuitionRequest\x12\x1f\n" +
+	"\vdispatch_id\x18\x01 \x01(\x03R\n" +
+	"dispatchId\"\xb4\x01\n" +
+	"\x14PayStudyTuitionReply\x12 \n" +
+	"\x04cost\x18\x01 \x01(\v2\f.corepb.ItemR\x04cost\x12E\n" +
+	"\vgain_result\x18\x02 \x01(\v2$.gamepb.restaurantpb.StudyGainResultR\n" +
+	"gainResult\x123\n" +
+	"\x15abandoned_proficiency\x18\x03 \x01(\x03R\x14abandonedProficiency\"\xab\x04\n" +
 	"\x11StudyDispatchView\x12\x1f\n" +
 	"\vdispatch_id\x18\x01 \x01(\x03R\n" +
 	"dispatchId\x12\x14\n" +
@@ -9299,7 +10654,12 @@ const file_restaurantpb_proto_rawDesc = "" +
 	"\rclean_results\x18\x04 \x03(\v26.gamepb.restaurantpb.CleanTrashReply.CleanResultsEntryR\fcleanResults\x1af\n" +
 	"\x11CleanResultsEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\x03R\x03key\x12;\n" +
-	"\x05value\x18\x02 \x01(\v2%.gamepb.restaurantpb.TrashCleanResultR\x05value:\x028\x01\"\x8b\x01\n" +
+	"\x05value\x18\x02 \x01(\v2%.gamepb.restaurantpb.TrashCleanResultR\x05value:\x028\x01\"<\n" +
+	"\x17CleanSocialItemsRequest\x12!\n" +
+	"\finstance_ids\x18\x01 \x03(\x03R\vinstanceIds\"\x80\x01\n" +
+	"\x15CleanSocialItemsReply\x12B\n" +
+	"\fsocial_items\x18\x01 \x03(\v2\x1f.gamepb.restaurantpb.SocialItemR\vsocialItems\x12#\n" +
+	"\rcleaned_count\x18\x02 \x01(\x03R\fcleanedCount\"\x8b\x01\n" +
 	"\x11EnterSceneRequest\x12\x19\n" +
 	"\bhost_gid\x18\x01 \x01(\x03R\ahostGid\x12&\n" +
 	"\x0fglobal_scene_id\x18\x02 \x01(\x05R\rglobalSceneId\x12\x16\n" +
@@ -9354,7 +10714,7 @@ func file_restaurantpb_proto_rawDescGZIP() []byte {
 }
 
 var file_restaurantpb_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
-var file_restaurantpb_proto_msgTypes = make([]protoimpl.MessageInfo, 141)
+var file_restaurantpb_proto_msgTypes = make([]protoimpl.MessageInfo, 165)
 var file_restaurantpb_proto_goTypes = []any{
 	(RecipeState)(0),                        // 0: gamepb.restaurantpb.RecipeState
 	(*Profile)(nil),                         // 1: gamepb.restaurantpb.Profile
@@ -9382,124 +10742,148 @@ var file_restaurantpb_proto_goTypes = []any{
 	(*Order)(nil),                           // 23: gamepb.restaurantpb.Order
 	(*Trash)(nil),                           // 24: gamepb.restaurantpb.Trash
 	(*SocialItem)(nil),                      // 25: gamepb.restaurantpb.SocialItem
-	(*MoochStatus)(nil),                     // 26: gamepb.restaurantpb.MoochStatus
-	(*SocialView)(nil),                      // 27: gamepb.restaurantpb.SocialView
-	(*Learner)(nil),                         // 28: gamepb.restaurantpb.Learner
-	(*Staff)(nil),                           // 29: gamepb.restaurantpb.Staff
-	(*Employment)(nil),                      // 30: gamepb.restaurantpb.Employment
-	(*EmployerState)(nil),                   // 31: gamepb.restaurantpb.EmployerState
-	(*StaffQuota)(nil),                      // 32: gamepb.restaurantpb.StaffQuota
-	(*EmployeeState)(nil),                   // 33: gamepb.restaurantpb.EmployeeState
-	(*GetEmployOverviewRequest)(nil),        // 34: gamepb.restaurantpb.GetEmployOverviewRequest
-	(*GetEmployOverviewResponse)(nil),       // 35: gamepb.restaurantpb.GetEmployOverviewResponse
-	(*ChangeStaffJobRequest)(nil),           // 36: gamepb.restaurantpb.ChangeStaffJobRequest
-	(*ChangeStaffJobResponse)(nil),          // 37: gamepb.restaurantpb.ChangeStaffJobResponse
-	(*ClaimWageRequest)(nil),                // 38: gamepb.restaurantpb.ClaimWageRequest
-	(*ClaimWageResponse)(nil),               // 39: gamepb.restaurantpb.ClaimWageResponse
-	(*ClaimEmploymentRewardRequest)(nil),    // 40: gamepb.restaurantpb.ClaimEmploymentRewardRequest
-	(*ClaimEmploymentRewardResponse)(nil),   // 41: gamepb.restaurantpb.ClaimEmploymentRewardResponse
-	(*GetEmploymentRecordsRequest)(nil),     // 42: gamepb.restaurantpb.GetEmploymentRecordsRequest
-	(*EmploymentRecord)(nil),                // 43: gamepb.restaurantpb.EmploymentRecord
-	(*GetEmploymentRecordsResponse)(nil),    // 44: gamepb.restaurantpb.GetEmploymentRecordsResponse
-	(*HireCostPreview)(nil),                 // 45: gamepb.restaurantpb.HireCostPreview
-	(*StaffCandidate)(nil),                  // 46: gamepb.restaurantpb.StaffCandidate
-	(*GetStaffCandidatesRequest)(nil),       // 47: gamepb.restaurantpb.GetStaffCandidatesRequest
-	(*GetStaffCandidatesResponse)(nil),      // 48: gamepb.restaurantpb.GetStaffCandidatesResponse
-	(*HireTarget)(nil),                      // 49: gamepb.restaurantpb.HireTarget
-	(*HireStaffRequest)(nil),                // 50: gamepb.restaurantpb.HireStaffRequest
-	(*HireResult)(nil),                      // 51: gamepb.restaurantpb.HireResult
-	(*HireStaffResponse)(nil),               // 52: gamepb.restaurantpb.HireStaffResponse
-	(*Restaurant)(nil),                      // 53: gamepb.restaurantpb.Restaurant
-	(*GetRestaurantRequest)(nil),            // 54: gamepb.restaurantpb.GetRestaurantRequest
-	(*GetRestaurantReply)(nil),              // 55: gamepb.restaurantpb.GetRestaurantReply
-	(*CreateRestaurantRequest)(nil),         // 56: gamepb.restaurantpb.CreateRestaurantRequest
-	(*CreateRestaurantReply)(nil),           // 57: gamepb.restaurantpb.CreateRestaurantReply
-	(*GetRestaurantVisitorViewRequest)(nil), // 58: gamepb.restaurantpb.GetRestaurantVisitorViewRequest
-	(*RestaurantVisitorView)(nil),           // 59: gamepb.restaurantpb.RestaurantVisitorView
-	(*GetRestaurantVisitorViewReply)(nil),   // 60: gamepb.restaurantpb.GetRestaurantVisitorViewReply
-	(*RecipeResearchProgress)(nil),          // 61: gamepb.restaurantpb.RecipeResearchProgress
-	(*RecipeTrialProgress)(nil),             // 62: gamepb.restaurantpb.RecipeTrialProgress
-	(*RecipeProgress)(nil),                  // 63: gamepb.restaurantpb.RecipeProgress
-	(*RecipeSettings)(nil),                  // 64: gamepb.restaurantpb.RecipeSettings
-	(*RecipeProgressOverview)(nil),          // 65: gamepb.restaurantpb.RecipeProgressOverview
-	(*GetAllRecipeProgressRequest)(nil),     // 66: gamepb.restaurantpb.GetAllRecipeProgressRequest
-	(*RecipeProgressChange)(nil),            // 67: gamepb.restaurantpb.RecipeProgressChange
-	(*SelectCuisineRequest)(nil),            // 68: gamepb.restaurantpb.SelectCuisineRequest
-	(*SelectCuisineReply)(nil),              // 69: gamepb.restaurantpb.SelectCuisineReply
-	(*ResearchRecipeRequest)(nil),           // 70: gamepb.restaurantpb.ResearchRecipeRequest
-	(*ResearchRecipeReply)(nil),             // 71: gamepb.restaurantpb.ResearchRecipeReply
-	(*RestockDishSlot)(nil),                 // 72: gamepb.restaurantpb.RestockDishSlot
-	(*RestockDishRequest)(nil),              // 73: gamepb.restaurantpb.RestockDishRequest
-	(*RestockDishReply)(nil),                // 74: gamepb.restaurantpb.RestockDishReply
-	(*ReplaceDishRequest)(nil),              // 75: gamepb.restaurantpb.ReplaceDishRequest
-	(*ReplaceDishReply)(nil),                // 76: gamepb.restaurantpb.ReplaceDishReply
-	(*TrialRecipeSlotMatch)(nil),            // 77: gamepb.restaurantpb.TrialRecipeSlotMatch
-	(*TrialRecipeRequest)(nil),              // 78: gamepb.restaurantpb.TrialRecipeRequest
-	(*TrialRecipeReply)(nil),                // 79: gamepb.restaurantpb.TrialRecipeReply
-	(*RevealRecipeRequest)(nil),             // 80: gamepb.restaurantpb.RevealRecipeRequest
-	(*RevealRecipeReply)(nil),               // 81: gamepb.restaurantpb.RevealRecipeReply
-	(*MarkRecipeViewedRequest)(nil),         // 82: gamepb.restaurantpb.MarkRecipeViewedRequest
-	(*MarkRecipeViewedReply)(nil),           // 83: gamepb.restaurantpb.MarkRecipeViewedReply
-	(*MarkResearchableRedDotRequest)(nil),   // 84: gamepb.restaurantpb.MarkResearchableRedDotRequest
-	(*MarkResearchableRedDotReply)(nil),     // 85: gamepb.restaurantpb.MarkResearchableRedDotReply
-	(*MarkResearchPopupViewedRequest)(nil),  // 86: gamepb.restaurantpb.MarkResearchPopupViewedRequest
-	(*MarkResearchPopupViewedReply)(nil),    // 87: gamepb.restaurantpb.MarkResearchPopupViewedReply
-	(*PlaceOrder)(nil),                      // 88: gamepb.restaurantpb.PlaceOrder
-	(*ProcessOrdersRequest)(nil),            // 89: gamepb.restaurantpb.ProcessOrdersRequest
-	(*ProcessOrdersReply)(nil),              // 90: gamepb.restaurantpb.ProcessOrdersReply
-	(*StudyPreview)(nil),                    // 91: gamepb.restaurantpb.StudyPreview
-	(*StudyGainResult)(nil),                 // 92: gamepb.restaurantpb.StudyGainResult
-	(*StudyCandidate)(nil),                  // 93: gamepb.restaurantpb.StudyCandidate
-	(*GetStudyCandidatesRequest)(nil),       // 94: gamepb.restaurantpb.GetStudyCandidatesRequest
-	(*GetStudyCandidatesReply)(nil),         // 95: gamepb.restaurantpb.GetStudyCandidatesReply
-	(*DispatchStudyRequest)(nil),            // 96: gamepb.restaurantpb.DispatchStudyRequest
-	(*DispatchStudyReply)(nil),              // 97: gamepb.restaurantpb.DispatchStudyReply
-	(*RecallStudyRequest)(nil),              // 98: gamepb.restaurantpb.RecallStudyRequest
-	(*RecallStudyReply)(nil),                // 99: gamepb.restaurantpb.RecallStudyReply
-	(*StudyDispatchView)(nil),               // 100: gamepb.restaurantpb.StudyDispatchView
-	(*GetStudyDispatchesRequest)(nil),       // 101: gamepb.restaurantpb.GetStudyDispatchesRequest
-	(*GetStudyDispatchesReply)(nil),         // 102: gamepb.restaurantpb.GetStudyDispatchesReply
-	(*HostLearner)(nil),                     // 103: gamepb.restaurantpb.HostLearner
-	(*GetHostLearnersRequest)(nil),          // 104: gamepb.restaurantpb.GetHostLearnersRequest
-	(*GetHostLearnersReply)(nil),            // 105: gamepb.restaurantpb.GetHostLearnersReply
-	(*BuildRedDot)(nil),                     // 106: gamepb.restaurantpb.BuildRedDot
-	(*GetBuildInventoryRequest)(nil),        // 107: gamepb.restaurantpb.GetBuildInventoryRequest
-	(*GetBuildInventoryReply)(nil),          // 108: gamepb.restaurantpb.GetBuildInventoryReply
-	(*GetFurnitureLimitsRequest)(nil),       // 109: gamepb.restaurantpb.GetFurnitureLimitsRequest
-	(*RestaurantFurnitureLimit)(nil),        // 110: gamepb.restaurantpb.RestaurantFurnitureLimit
-	(*FurnitureLimit)(nil),                  // 111: gamepb.restaurantpb.FurnitureLimit
-	(*GetFurnitureLimitsReply)(nil),         // 112: gamepb.restaurantpb.GetFurnitureLimitsReply
-	(*DecorLevelReward)(nil),                // 113: gamepb.restaurantpb.DecorLevelReward
-	(*GetDecorLevelRewardsRequest)(nil),     // 114: gamepb.restaurantpb.GetDecorLevelRewardsRequest
-	(*GetDecorLevelRewardsReply)(nil),       // 115: gamepb.restaurantpb.GetDecorLevelRewardsReply
-	(*LayoutScorePreview)(nil),              // 116: gamepb.restaurantpb.LayoutScorePreview
-	(*PreviewSaveLayoutRequest)(nil),        // 117: gamepb.restaurantpb.PreviewSaveLayoutRequest
-	(*PreviewSaveLayoutReply)(nil),          // 118: gamepb.restaurantpb.PreviewSaveLayoutReply
-	(*SaveLayoutRequest)(nil),               // 119: gamepb.restaurantpb.SaveLayoutRequest
-	(*SaveLayoutReply)(nil),                 // 120: gamepb.restaurantpb.SaveLayoutReply
-	(*MoochDishRequest)(nil),                // 121: gamepb.restaurantpb.MoochDishRequest
-	(*MoochedDish)(nil),                     // 122: gamepb.restaurantpb.MoochedDish
-	(*MoochGuardResult)(nil),                // 123: gamepb.restaurantpb.MoochGuardResult
-	(*MoochDishReply)(nil),                  // 124: gamepb.restaurantpb.MoochDishReply
-	(*CleanTrashRequest)(nil),               // 125: gamepb.restaurantpb.CleanTrashRequest
-	(*TrashCleanResult)(nil),                // 126: gamepb.restaurantpb.TrashCleanResult
-	(*CleanTrashReply)(nil),                 // 127: gamepb.restaurantpb.CleanTrashReply
-	(*EnterSceneRequest)(nil),               // 128: gamepb.restaurantpb.EnterSceneRequest
-	(*EnterSceneReply)(nil),                 // 129: gamepb.restaurantpb.EnterSceneReply
-	(*LeaveSceneRequest)(nil),               // 130: gamepb.restaurantpb.LeaveSceneRequest
-	(*LeaveSceneReply)(nil),                 // 131: gamepb.restaurantpb.LeaveSceneReply
-	(*GetBagRequest)(nil),                   // 132: gamepb.restaurantpb.GetBagRequest
-	(*GetBagReply)(nil),                     // 133: gamepb.restaurantpb.GetBagReply
-	(*GetBagTabRequest)(nil),                // 134: gamepb.restaurantpb.GetBagTabRequest
-	(*BagTabInfo)(nil),                      // 135: gamepb.restaurantpb.BagTabInfo
-	(*GetBagTabReply)(nil),                  // 136: gamepb.restaurantpb.GetBagTabReply
-	nil,                                     // 137: gamepb.restaurantpb.RecipeProgressOverview.RecipesEntry
-	(*RestockDishRequest_Empty)(nil),        // 138: gamepb.restaurantpb.RestockDishRequest.Empty
-	nil,                                     // 139: gamepb.restaurantpb.GetBuildInventoryReply.LimitByFurnitureTypeEntry
-	nil,                                     // 140: gamepb.restaurantpb.GetBuildInventoryReply.OwnedByFurnitureTypeEntry
-	nil,                                     // 141: gamepb.restaurantpb.CleanTrashReply.CleanResultsEntry
-	(*pb.Item)(nil),                         // 142: corepb.Item
-	(*pb.GoodsInfo)(nil),                    // 143: gamepb.shoppb.GoodsInfo
+	(*RestaurantItemUseResult)(nil),         // 26: gamepb.restaurantpb.RestaurantItemUseResult
+	(*MoochStatus)(nil),                     // 27: gamepb.restaurantpb.MoochStatus
+	(*SocialView)(nil),                      // 28: gamepb.restaurantpb.SocialView
+	(*Learner)(nil),                         // 29: gamepb.restaurantpb.Learner
+	(*Staff)(nil),                           // 30: gamepb.restaurantpb.Staff
+	(*Employment)(nil),                      // 31: gamepb.restaurantpb.Employment
+	(*EmployerState)(nil),                   // 32: gamepb.restaurantpb.EmployerState
+	(*StaffQuota)(nil),                      // 33: gamepb.restaurantpb.StaffQuota
+	(*EmployeeState)(nil),                   // 34: gamepb.restaurantpb.EmployeeState
+	(*GetEmployOverviewRequest)(nil),        // 35: gamepb.restaurantpb.GetEmployOverviewRequest
+	(*GetEmployOverviewResponse)(nil),       // 36: gamepb.restaurantpb.GetEmployOverviewResponse
+	(*ChangeStaffJobRequest)(nil),           // 37: gamepb.restaurantpb.ChangeStaffJobRequest
+	(*ChangeStaffJobResponse)(nil),          // 38: gamepb.restaurantpb.ChangeStaffJobResponse
+	(*ClaimWageRequest)(nil),                // 39: gamepb.restaurantpb.ClaimWageRequest
+	(*ClaimWageResponse)(nil),               // 40: gamepb.restaurantpb.ClaimWageResponse
+	(*ClaimEmploymentRewardRequest)(nil),    // 41: gamepb.restaurantpb.ClaimEmploymentRewardRequest
+	(*ClaimEmploymentRewardResponse)(nil),   // 42: gamepb.restaurantpb.ClaimEmploymentRewardResponse
+	(*GetEmploymentRecordsRequest)(nil),     // 43: gamepb.restaurantpb.GetEmploymentRecordsRequest
+	(*EmploymentRecord)(nil),                // 44: gamepb.restaurantpb.EmploymentRecord
+	(*GetEmploymentRecordsResponse)(nil),    // 45: gamepb.restaurantpb.GetEmploymentRecordsResponse
+	(*HireCostPreview)(nil),                 // 46: gamepb.restaurantpb.HireCostPreview
+	(*StaffCandidate)(nil),                  // 47: gamepb.restaurantpb.StaffCandidate
+	(*GetStaffCandidatesRequest)(nil),       // 48: gamepb.restaurantpb.GetStaffCandidatesRequest
+	(*GetStaffCandidatesResponse)(nil),      // 49: gamepb.restaurantpb.GetStaffCandidatesResponse
+	(*HireTarget)(nil),                      // 50: gamepb.restaurantpb.HireTarget
+	(*HireStaffRequest)(nil),                // 51: gamepb.restaurantpb.HireStaffRequest
+	(*HireResult)(nil),                      // 52: gamepb.restaurantpb.HireResult
+	(*HireStaffResponse)(nil),               // 53: gamepb.restaurantpb.HireStaffResponse
+	(*PreviewDismissStaffRequest)(nil),      // 54: gamepb.restaurantpb.PreviewDismissStaffRequest
+	(*PreviewDismissStaffResponse)(nil),     // 55: gamepb.restaurantpb.PreviewDismissStaffResponse
+	(*DismissStaffRequest)(nil),             // 56: gamepb.restaurantpb.DismissStaffRequest
+	(*DismissStaffResponse)(nil),            // 57: gamepb.restaurantpb.DismissStaffResponse
+	(*PreviewResignEmploymentRequest)(nil),  // 58: gamepb.restaurantpb.PreviewResignEmploymentRequest
+	(*PreviewResignEmploymentResponse)(nil), // 59: gamepb.restaurantpb.PreviewResignEmploymentResponse
+	(*ResignEmploymentRequest)(nil),         // 60: gamepb.restaurantpb.ResignEmploymentRequest
+	(*ResignEmploymentResponse)(nil),        // 61: gamepb.restaurantpb.ResignEmploymentResponse
+	(*TrustCheckResult)(nil),                // 62: gamepb.restaurantpb.TrustCheckResult
+	(*TrustCheckOutcome)(nil),               // 63: gamepb.restaurantpb.TrustCheckOutcome
+	(*TrustCheck)(nil),                      // 64: gamepb.restaurantpb.TrustCheck
+	(*TrustCheckStartRequest)(nil),          // 65: gamepb.restaurantpb.TrustCheckStartRequest
+	(*TrustCheckStartReply)(nil),            // 66: gamepb.restaurantpb.TrustCheckStartReply
+	(*TrustCheckDecideRequest)(nil),         // 67: gamepb.restaurantpb.TrustCheckDecideRequest
+	(*TrustCheckDecideReply)(nil),           // 68: gamepb.restaurantpb.TrustCheckDecideReply
+	(*TrustCheckMarkViewedRequest)(nil),     // 69: gamepb.restaurantpb.TrustCheckMarkViewedRequest
+	(*TrustCheckMarkViewedReply)(nil),       // 70: gamepb.restaurantpb.TrustCheckMarkViewedReply
+	(*Restaurant)(nil),                      // 71: gamepb.restaurantpb.Restaurant
+	(*GetRestaurantRequest)(nil),            // 72: gamepb.restaurantpb.GetRestaurantRequest
+	(*GetRestaurantReply)(nil),              // 73: gamepb.restaurantpb.GetRestaurantReply
+	(*RenameRestaurantRequest)(nil),         // 74: gamepb.restaurantpb.RenameRestaurantRequest
+	(*RenameRestaurantReply)(nil),           // 75: gamepb.restaurantpb.RenameRestaurantReply
+	(*CreateRestaurantRequest)(nil),         // 76: gamepb.restaurantpb.CreateRestaurantRequest
+	(*CreateRestaurantReply)(nil),           // 77: gamepb.restaurantpb.CreateRestaurantReply
+	(*GetRestaurantVisitorViewRequest)(nil), // 78: gamepb.restaurantpb.GetRestaurantVisitorViewRequest
+	(*RestaurantVisitorView)(nil),           // 79: gamepb.restaurantpb.RestaurantVisitorView
+	(*GetRestaurantVisitorViewReply)(nil),   // 80: gamepb.restaurantpb.GetRestaurantVisitorViewReply
+	(*RecipeResearchProgress)(nil),          // 81: gamepb.restaurantpb.RecipeResearchProgress
+	(*RecipeTrialProgress)(nil),             // 82: gamepb.restaurantpb.RecipeTrialProgress
+	(*RecipeProgress)(nil),                  // 83: gamepb.restaurantpb.RecipeProgress
+	(*RecipeSettings)(nil),                  // 84: gamepb.restaurantpb.RecipeSettings
+	(*RecipeProgressOverview)(nil),          // 85: gamepb.restaurantpb.RecipeProgressOverview
+	(*GetAllRecipeProgressRequest)(nil),     // 86: gamepb.restaurantpb.GetAllRecipeProgressRequest
+	(*RecipeProgressChange)(nil),            // 87: gamepb.restaurantpb.RecipeProgressChange
+	(*SelectCuisineRequest)(nil),            // 88: gamepb.restaurantpb.SelectCuisineRequest
+	(*SelectCuisineReply)(nil),              // 89: gamepb.restaurantpb.SelectCuisineReply
+	(*ResearchRecipeRequest)(nil),           // 90: gamepb.restaurantpb.ResearchRecipeRequest
+	(*ResearchRecipeReply)(nil),             // 91: gamepb.restaurantpb.ResearchRecipeReply
+	(*RestockDishSlot)(nil),                 // 92: gamepb.restaurantpb.RestockDishSlot
+	(*RestockDishRequest)(nil),              // 93: gamepb.restaurantpb.RestockDishRequest
+	(*RestockDishReply)(nil),                // 94: gamepb.restaurantpb.RestockDishReply
+	(*ReplaceDishRequest)(nil),              // 95: gamepb.restaurantpb.ReplaceDishRequest
+	(*ReplaceDishReply)(nil),                // 96: gamepb.restaurantpb.ReplaceDishReply
+	(*TrialRecipeSlotMatch)(nil),            // 97: gamepb.restaurantpb.TrialRecipeSlotMatch
+	(*TrialRecipeRequest)(nil),              // 98: gamepb.restaurantpb.TrialRecipeRequest
+	(*TrialRecipeReply)(nil),                // 99: gamepb.restaurantpb.TrialRecipeReply
+	(*RevealRecipeRequest)(nil),             // 100: gamepb.restaurantpb.RevealRecipeRequest
+	(*RevealRecipeReply)(nil),               // 101: gamepb.restaurantpb.RevealRecipeReply
+	(*MarkRecipeViewedRequest)(nil),         // 102: gamepb.restaurantpb.MarkRecipeViewedRequest
+	(*MarkRecipeViewedReply)(nil),           // 103: gamepb.restaurantpb.MarkRecipeViewedReply
+	(*MarkResearchableRedDotRequest)(nil),   // 104: gamepb.restaurantpb.MarkResearchableRedDotRequest
+	(*MarkResearchableRedDotReply)(nil),     // 105: gamepb.restaurantpb.MarkResearchableRedDotReply
+	(*MarkResearchPopupViewedRequest)(nil),  // 106: gamepb.restaurantpb.MarkResearchPopupViewedRequest
+	(*MarkResearchPopupViewedReply)(nil),    // 107: gamepb.restaurantpb.MarkResearchPopupViewedReply
+	(*PlaceOrder)(nil),                      // 108: gamepb.restaurantpb.PlaceOrder
+	(*ProcessOrdersRequest)(nil),            // 109: gamepb.restaurantpb.ProcessOrdersRequest
+	(*ProcessOrdersReply)(nil),              // 110: gamepb.restaurantpb.ProcessOrdersReply
+	(*StudyPreview)(nil),                    // 111: gamepb.restaurantpb.StudyPreview
+	(*StudyGainResult)(nil),                 // 112: gamepb.restaurantpb.StudyGainResult
+	(*StudyCandidate)(nil),                  // 113: gamepb.restaurantpb.StudyCandidate
+	(*GetStudyCandidatesRequest)(nil),       // 114: gamepb.restaurantpb.GetStudyCandidatesRequest
+	(*GetStudyCandidatesReply)(nil),         // 115: gamepb.restaurantpb.GetStudyCandidatesReply
+	(*DispatchStudyRequest)(nil),            // 116: gamepb.restaurantpb.DispatchStudyRequest
+	(*DispatchStudyReply)(nil),              // 117: gamepb.restaurantpb.DispatchStudyReply
+	(*RecallStudyRequest)(nil),              // 118: gamepb.restaurantpb.RecallStudyRequest
+	(*RecallStudyReply)(nil),                // 119: gamepb.restaurantpb.RecallStudyReply
+	(*PayStudyTuitionRequest)(nil),          // 120: gamepb.restaurantpb.PayStudyTuitionRequest
+	(*PayStudyTuitionReply)(nil),            // 121: gamepb.restaurantpb.PayStudyTuitionReply
+	(*StudyDispatchView)(nil),               // 122: gamepb.restaurantpb.StudyDispatchView
+	(*GetStudyDispatchesRequest)(nil),       // 123: gamepb.restaurantpb.GetStudyDispatchesRequest
+	(*GetStudyDispatchesReply)(nil),         // 124: gamepb.restaurantpb.GetStudyDispatchesReply
+	(*HostLearner)(nil),                     // 125: gamepb.restaurantpb.HostLearner
+	(*GetHostLearnersRequest)(nil),          // 126: gamepb.restaurantpb.GetHostLearnersRequest
+	(*GetHostLearnersReply)(nil),            // 127: gamepb.restaurantpb.GetHostLearnersReply
+	(*BuildRedDot)(nil),                     // 128: gamepb.restaurantpb.BuildRedDot
+	(*GetBuildInventoryRequest)(nil),        // 129: gamepb.restaurantpb.GetBuildInventoryRequest
+	(*GetBuildInventoryReply)(nil),          // 130: gamepb.restaurantpb.GetBuildInventoryReply
+	(*GetFurnitureLimitsRequest)(nil),       // 131: gamepb.restaurantpb.GetFurnitureLimitsRequest
+	(*RestaurantFurnitureLimit)(nil),        // 132: gamepb.restaurantpb.RestaurantFurnitureLimit
+	(*FurnitureLimit)(nil),                  // 133: gamepb.restaurantpb.FurnitureLimit
+	(*GetFurnitureLimitsReply)(nil),         // 134: gamepb.restaurantpb.GetFurnitureLimitsReply
+	(*DecorLevelReward)(nil),                // 135: gamepb.restaurantpb.DecorLevelReward
+	(*GetDecorLevelRewardsRequest)(nil),     // 136: gamepb.restaurantpb.GetDecorLevelRewardsRequest
+	(*GetDecorLevelRewardsReply)(nil),       // 137: gamepb.restaurantpb.GetDecorLevelRewardsReply
+	(*LayoutScorePreview)(nil),              // 138: gamepb.restaurantpb.LayoutScorePreview
+	(*PreviewSaveLayoutRequest)(nil),        // 139: gamepb.restaurantpb.PreviewSaveLayoutRequest
+	(*PreviewSaveLayoutReply)(nil),          // 140: gamepb.restaurantpb.PreviewSaveLayoutReply
+	(*SaveLayoutRequest)(nil),               // 141: gamepb.restaurantpb.SaveLayoutRequest
+	(*SaveLayoutReply)(nil),                 // 142: gamepb.restaurantpb.SaveLayoutReply
+	(*MoochDishRequest)(nil),                // 143: gamepb.restaurantpb.MoochDishRequest
+	(*MoochedDish)(nil),                     // 144: gamepb.restaurantpb.MoochedDish
+	(*MoochGuardResult)(nil),                // 145: gamepb.restaurantpb.MoochGuardResult
+	(*MoochDishReply)(nil),                  // 146: gamepb.restaurantpb.MoochDishReply
+	(*CleanTrashRequest)(nil),               // 147: gamepb.restaurantpb.CleanTrashRequest
+	(*TrashCleanResult)(nil),                // 148: gamepb.restaurantpb.TrashCleanResult
+	(*CleanTrashReply)(nil),                 // 149: gamepb.restaurantpb.CleanTrashReply
+	(*CleanSocialItemsRequest)(nil),         // 150: gamepb.restaurantpb.CleanSocialItemsRequest
+	(*CleanSocialItemsReply)(nil),           // 151: gamepb.restaurantpb.CleanSocialItemsReply
+	(*EnterSceneRequest)(nil),               // 152: gamepb.restaurantpb.EnterSceneRequest
+	(*EnterSceneReply)(nil),                 // 153: gamepb.restaurantpb.EnterSceneReply
+	(*LeaveSceneRequest)(nil),               // 154: gamepb.restaurantpb.LeaveSceneRequest
+	(*LeaveSceneReply)(nil),                 // 155: gamepb.restaurantpb.LeaveSceneReply
+	(*GetBagRequest)(nil),                   // 156: gamepb.restaurantpb.GetBagRequest
+	(*GetBagReply)(nil),                     // 157: gamepb.restaurantpb.GetBagReply
+	(*GetBagTabRequest)(nil),                // 158: gamepb.restaurantpb.GetBagTabRequest
+	(*BagTabInfo)(nil),                      // 159: gamepb.restaurantpb.BagTabInfo
+	(*GetBagTabReply)(nil),                  // 160: gamepb.restaurantpb.GetBagTabReply
+	nil,                                     // 161: gamepb.restaurantpb.RecipeProgressOverview.RecipesEntry
+	(*RestockDishRequest_Empty)(nil),        // 162: gamepb.restaurantpb.RestockDishRequest.Empty
+	nil,                                     // 163: gamepb.restaurantpb.GetBuildInventoryReply.LimitByFurnitureTypeEntry
+	nil,                                     // 164: gamepb.restaurantpb.GetBuildInventoryReply.OwnedByFurnitureTypeEntry
+	nil,                                     // 165: gamepb.restaurantpb.CleanTrashReply.CleanResultsEntry
+	(*pb.Item)(nil),                         // 166: corepb.Item
+	(*pb.GoodsInfo)(nil),                    // 167: gamepb.shoppb.GoodsInfo
 }
 var file_restaurantpb_proto_depIdxs = []int32{
 	5,   // 0: gamepb.restaurantpb.Furniture.placement:type_name -> gamepb.restaurantpb.Placement
@@ -9518,140 +10902,154 @@ var file_restaurantpb_proto_depIdxs = []int32{
 	16,  // 13: gamepb.restaurantpb.DecorScoreChange.after:type_name -> gamepb.restaurantpb.DecorScore
 	21,  // 14: gamepb.restaurantpb.DishSlots.main_slot:type_name -> gamepb.restaurantpb.DishSlot
 	21,  // 15: gamepb.restaurantpb.DishSlots.side_slot:type_name -> gamepb.restaurantpb.DishSlot
-	142, // 16: gamepb.restaurantpb.Trash.item:type_name -> corepb.Item
-	26,  // 17: gamepb.restaurantpb.SocialView.mooch_status:type_name -> gamepb.restaurantpb.MoochStatus
-	24,  // 18: gamepb.restaurantpb.SocialView.trashes:type_name -> gamepb.restaurantpb.Trash
-	25,  // 19: gamepb.restaurantpb.SocialView.social_items:type_name -> gamepb.restaurantpb.SocialItem
-	1,   // 20: gamepb.restaurantpb.Learner.profile:type_name -> gamepb.restaurantpb.Profile
-	1,   // 21: gamepb.restaurantpb.Staff.profile:type_name -> gamepb.restaurantpb.Profile
-	2,   // 22: gamepb.restaurantpb.Staff.buffs:type_name -> gamepb.restaurantpb.Buff
-	1,   // 23: gamepb.restaurantpb.Employment.profile:type_name -> gamepb.restaurantpb.Profile
-	15,  // 24: gamepb.restaurantpb.Employment.shop:type_name -> gamepb.restaurantpb.RestaurantBrief
-	2,   // 25: gamepb.restaurantpb.Employment.buffs:type_name -> gamepb.restaurantpb.Buff
-	29,  // 26: gamepb.restaurantpb.EmployerState.staffs:type_name -> gamepb.restaurantpb.Staff
-	32,  // 27: gamepb.restaurantpb.EmployerState.quotas:type_name -> gamepb.restaurantpb.StaffQuota
-	30,  // 28: gamepb.restaurantpb.EmployeeState.active:type_name -> gamepb.restaurantpb.Employment
-	30,  // 29: gamepb.restaurantpb.EmployeeState.history:type_name -> gamepb.restaurantpb.Employment
-	2,   // 30: gamepb.restaurantpb.EmployeeState.today_buffs:type_name -> gamepb.restaurantpb.Buff
-	31,  // 31: gamepb.restaurantpb.GetEmployOverviewResponse.employer_state:type_name -> gamepb.restaurantpb.EmployerState
-	33,  // 32: gamepb.restaurantpb.GetEmployOverviewResponse.employee_state:type_name -> gamepb.restaurantpb.EmployeeState
-	2,   // 33: gamepb.restaurantpb.GetEmployOverviewResponse.active_buffs:type_name -> gamepb.restaurantpb.Buff
-	29,  // 34: gamepb.restaurantpb.ChangeStaffJobResponse.staff:type_name -> gamepb.restaurantpb.Staff
-	142, // 35: gamepb.restaurantpb.ClaimWageResponse.wage:type_name -> corepb.Item
-	142, // 36: gamepb.restaurantpb.ClaimEmploymentRewardResponse.rewards:type_name -> corepb.Item
-	1,   // 37: gamepb.restaurantpb.EmploymentRecord.profile:type_name -> gamepb.restaurantpb.Profile
-	142, // 38: gamepb.restaurantpb.EmploymentRecord.claimable_rewards:type_name -> corepb.Item
-	43,  // 39: gamepb.restaurantpb.GetEmploymentRecordsResponse.records:type_name -> gamepb.restaurantpb.EmploymentRecord
-	142, // 40: gamepb.restaurantpb.GetEmploymentRecordsResponse.pending_rewards:type_name -> corepb.Item
-	1,   // 41: gamepb.restaurantpb.StaffCandidate.target:type_name -> gamepb.restaurantpb.Profile
-	15,  // 42: gamepb.restaurantpb.StaffCandidate.shop:type_name -> gamepb.restaurantpb.RestaurantBrief
-	2,   // 43: gamepb.restaurantpb.StaffCandidate.buffs:type_name -> gamepb.restaurantpb.Buff
-	15,  // 44: gamepb.restaurantpb.StaffCandidate.employer_shop:type_name -> gamepb.restaurantpb.RestaurantBrief
-	45,  // 45: gamepb.restaurantpb.StaffCandidate.hire_costs:type_name -> gamepb.restaurantpb.HireCostPreview
-	46,  // 46: gamepb.restaurantpb.GetStaffCandidatesResponse.candidates:type_name -> gamepb.restaurantpb.StaffCandidate
-	49,  // 47: gamepb.restaurantpb.HireStaffRequest.targets:type_name -> gamepb.restaurantpb.HireTarget
-	29,  // 48: gamepb.restaurantpb.HireResult.staff:type_name -> gamepb.restaurantpb.Staff
-	51,  // 49: gamepb.restaurantpb.HireStaffResponse.results:type_name -> gamepb.restaurantpb.HireResult
-	142, // 50: gamepb.restaurantpb.HireStaffResponse.total_cost:type_name -> corepb.Item
-	14,  // 51: gamepb.restaurantpb.Restaurant.profile:type_name -> gamepb.restaurantpb.RestaurantProfile
-	29,  // 52: gamepb.restaurantpb.Restaurant.staffs:type_name -> gamepb.restaurantpb.Staff
-	22,  // 53: gamepb.restaurantpb.Restaurant.dish_slots:type_name -> gamepb.restaurantpb.DishSlots
-	23,  // 54: gamepb.restaurantpb.Restaurant.open_orders:type_name -> gamepb.restaurantpb.Order
-	12,  // 55: gamepb.restaurantpb.Restaurant.layout:type_name -> gamepb.restaurantpb.Layout
-	13,  // 56: gamepb.restaurantpb.Restaurant.expansion:type_name -> gamepb.restaurantpb.Expansion
-	16,  // 57: gamepb.restaurantpb.Restaurant.score:type_name -> gamepb.restaurantpb.DecorScore
-	20,  // 58: gamepb.restaurantpb.Restaurant.offline_settlement:type_name -> gamepb.restaurantpb.OfflineSettlement
-	19,  // 59: gamepb.restaurantpb.Restaurant.business_forecast:type_name -> gamepb.restaurantpb.BusinessForecast
-	28,  // 60: gamepb.restaurantpb.Restaurant.learners:type_name -> gamepb.restaurantpb.Learner
-	27,  // 61: gamepb.restaurantpb.Restaurant.social:type_name -> gamepb.restaurantpb.SocialView
-	53,  // 62: gamepb.restaurantpb.GetRestaurantReply.restaurant:type_name -> gamepb.restaurantpb.Restaurant
-	53,  // 63: gamepb.restaurantpb.CreateRestaurantReply.restaurant:type_name -> gamepb.restaurantpb.Restaurant
-	15,  // 64: gamepb.restaurantpb.RestaurantVisitorView.brief:type_name -> gamepb.restaurantpb.RestaurantBrief
-	29,  // 65: gamepb.restaurantpb.RestaurantVisitorView.staffs:type_name -> gamepb.restaurantpb.Staff
-	12,  // 66: gamepb.restaurantpb.RestaurantVisitorView.layout:type_name -> gamepb.restaurantpb.Layout
-	13,  // 67: gamepb.restaurantpb.RestaurantVisitorView.expansion:type_name -> gamepb.restaurantpb.Expansion
-	28,  // 68: gamepb.restaurantpb.RestaurantVisitorView.learners:type_name -> gamepb.restaurantpb.Learner
-	22,  // 69: gamepb.restaurantpb.RestaurantVisitorView.dish_slots:type_name -> gamepb.restaurantpb.DishSlots
-	19,  // 70: gamepb.restaurantpb.RestaurantVisitorView.business_forecast:type_name -> gamepb.restaurantpb.BusinessForecast
-	17,  // 71: gamepb.restaurantpb.RestaurantVisitorView.score:type_name -> gamepb.restaurantpb.DecorScoreBrief
-	27,  // 72: gamepb.restaurantpb.RestaurantVisitorView.social:type_name -> gamepb.restaurantpb.SocialView
-	59,  // 73: gamepb.restaurantpb.GetRestaurantVisitorViewReply.restaurant:type_name -> gamepb.restaurantpb.RestaurantVisitorView
-	61,  // 74: gamepb.restaurantpb.RecipeProgress.research_progress:type_name -> gamepb.restaurantpb.RecipeResearchProgress
-	62,  // 75: gamepb.restaurantpb.RecipeProgress.trial_progress:type_name -> gamepb.restaurantpb.RecipeTrialProgress
-	137, // 76: gamepb.restaurantpb.RecipeProgressOverview.recipes:type_name -> gamepb.restaurantpb.RecipeProgressOverview.RecipesEntry
-	64,  // 77: gamepb.restaurantpb.RecipeProgressOverview.settings:type_name -> gamepb.restaurantpb.RecipeSettings
-	63,  // 78: gamepb.restaurantpb.RecipeProgressChange.from:type_name -> gamepb.restaurantpb.RecipeProgress
-	63,  // 79: gamepb.restaurantpb.RecipeProgressChange.to:type_name -> gamepb.restaurantpb.RecipeProgress
-	142, // 80: gamepb.restaurantpb.SelectCuisineReply.costs:type_name -> corepb.Item
-	67,  // 81: gamepb.restaurantpb.SelectCuisineReply.changes:type_name -> gamepb.restaurantpb.RecipeProgressChange
-	63,  // 82: gamepb.restaurantpb.ResearchRecipeReply.recipe:type_name -> gamepb.restaurantpb.RecipeProgress
-	142, // 83: gamepb.restaurantpb.ResearchRecipeReply.costs:type_name -> corepb.Item
-	72,  // 84: gamepb.restaurantpb.RestockDishRequest.slot:type_name -> gamepb.restaurantpb.RestockDishSlot
-	138, // 85: gamepb.restaurantpb.RestockDishRequest.all:type_name -> gamepb.restaurantpb.RestockDishRequest.Empty
-	21,  // 86: gamepb.restaurantpb.RestockDishReply.slots:type_name -> gamepb.restaurantpb.DishSlot
-	142, // 87: gamepb.restaurantpb.RestockDishReply.costs:type_name -> corepb.Item
-	21,  // 88: gamepb.restaurantpb.ReplaceDishReply.slot:type_name -> gamepb.restaurantpb.DishSlot
-	77,  // 89: gamepb.restaurantpb.TrialRecipeReply.slots:type_name -> gamepb.restaurantpb.TrialRecipeSlotMatch
-	142, // 90: gamepb.restaurantpb.TrialRecipeReply.research_cost:type_name -> corepb.Item
-	62,  // 91: gamepb.restaurantpb.TrialRecipeReply.trial_progress:type_name -> gamepb.restaurantpb.RecipeTrialProgress
-	142, // 92: gamepb.restaurantpb.RevealRecipeReply.costs:type_name -> corepb.Item
-	63,  // 93: gamepb.restaurantpb.MarkRecipeViewedReply.recipes:type_name -> gamepb.restaurantpb.RecipeProgress
-	63,  // 94: gamepb.restaurantpb.MarkResearchableRedDotReply.recipes:type_name -> gamepb.restaurantpb.RecipeProgress
-	88,  // 95: gamepb.restaurantpb.ProcessOrdersRequest.orders:type_name -> gamepb.restaurantpb.PlaceOrder
-	23,  // 96: gamepb.restaurantpb.ProcessOrdersReply.accepted_orders:type_name -> gamepb.restaurantpb.Order
-	23,  // 97: gamepb.restaurantpb.ProcessOrdersReply.rejected_orders:type_name -> gamepb.restaurantpb.Order
-	142, // 98: gamepb.restaurantpb.ProcessOrdersReply.rewards:type_name -> corepb.Item
-	142, // 99: gamepb.restaurantpb.ProcessOrdersReply.costs:type_name -> corepb.Item
-	142, // 100: gamepb.restaurantpb.StudyPreview.max_tuition:type_name -> corepb.Item
-	91,  // 101: gamepb.restaurantpb.StudyCandidate.preview:type_name -> gamepb.restaurantpb.StudyPreview
-	142, // 102: gamepb.restaurantpb.StudyCandidate.saved_cost:type_name -> corepb.Item
-	93,  // 103: gamepb.restaurantpb.GetStudyCandidatesReply.candidates:type_name -> gamepb.restaurantpb.StudyCandidate
-	91,  // 104: gamepb.restaurantpb.DispatchStudyReply.preview:type_name -> gamepb.restaurantpb.StudyPreview
-	92,  // 105: gamepb.restaurantpb.RecallStudyReply.gain_result:type_name -> gamepb.restaurantpb.StudyGainResult
-	142, // 106: gamepb.restaurantpb.StudyDispatchView.tuition:type_name -> corepb.Item
-	100, // 107: gamepb.restaurantpb.GetStudyDispatchesReply.records:type_name -> gamepb.restaurantpb.StudyDispatchView
-	28,  // 108: gamepb.restaurantpb.HostLearner.learner:type_name -> gamepb.restaurantpb.Learner
-	142, // 109: gamepb.restaurantpb.HostLearner.payable_tuition:type_name -> corepb.Item
-	103, // 110: gamepb.restaurantpb.GetHostLearnersReply.learners:type_name -> gamepb.restaurantpb.HostLearner
-	142, // 111: gamepb.restaurantpb.GetHostLearnersReply.daily_tuition_earned:type_name -> corepb.Item
-	142, // 112: gamepb.restaurantpb.GetHostLearnersReply.daily_tuition_cap:type_name -> corepb.Item
-	7,   // 113: gamepb.restaurantpb.GetBuildInventoryReply.furnitures:type_name -> gamepb.restaurantpb.Furniture
-	143, // 114: gamepb.restaurantpb.GetBuildInventoryReply.furniture_goods:type_name -> gamepb.shoppb.GoodsInfo
-	139, // 115: gamepb.restaurantpb.GetBuildInventoryReply.limit_by_furniture_type:type_name -> gamepb.restaurantpb.GetBuildInventoryReply.LimitByFurnitureTypeEntry
-	140, // 116: gamepb.restaurantpb.GetBuildInventoryReply.owned_by_furniture_type:type_name -> gamepb.restaurantpb.GetBuildInventoryReply.OwnedByFurnitureTypeEntry
-	143, // 117: gamepb.restaurantpb.GetBuildInventoryReply.skin_goods:type_name -> gamepb.shoppb.GoodsInfo
-	106, // 118: gamepb.restaurantpb.GetBuildInventoryReply.red_dot:type_name -> gamepb.restaurantpb.BuildRedDot
-	111, // 119: gamepb.restaurantpb.RestaurantFurnitureLimit.limit:type_name -> gamepb.restaurantpb.FurnitureLimit
-	110, // 120: gamepb.restaurantpb.GetFurnitureLimitsReply.limits:type_name -> gamepb.restaurantpb.RestaurantFurnitureLimit
-	3,   // 121: gamepb.restaurantpb.DecorLevelReward.buffs:type_name -> gamepb.restaurantpb.DecorBuff
-	113, // 122: gamepb.restaurantpb.GetDecorLevelRewardsReply.levels:type_name -> gamepb.restaurantpb.DecorLevelReward
-	3,   // 123: gamepb.restaurantpb.LayoutScorePreview.before_buffs:type_name -> gamepb.restaurantpb.DecorBuff
-	3,   // 124: gamepb.restaurantpb.LayoutScorePreview.after_buffs:type_name -> gamepb.restaurantpb.DecorBuff
-	11,  // 125: gamepb.restaurantpb.PreviewSaveLayoutRequest.change:type_name -> gamepb.restaurantpb.LayoutChange
-	11,  // 126: gamepb.restaurantpb.PreviewSaveLayoutReply.change:type_name -> gamepb.restaurantpb.LayoutChange
-	142, // 127: gamepb.restaurantpb.PreviewSaveLayoutReply.costs:type_name -> corepb.Item
-	116, // 128: gamepb.restaurantpb.PreviewSaveLayoutReply.score_preview:type_name -> gamepb.restaurantpb.LayoutScorePreview
-	11,  // 129: gamepb.restaurantpb.SaveLayoutRequest.change:type_name -> gamepb.restaurantpb.LayoutChange
-	12,  // 130: gamepb.restaurantpb.SaveLayoutReply.layout:type_name -> gamepb.restaurantpb.Layout
-	142, // 131: gamepb.restaurantpb.SaveLayoutReply.costs:type_name -> corepb.Item
-	122, // 132: gamepb.restaurantpb.MoochDishReply.dishes:type_name -> gamepb.restaurantpb.MoochedDish
-	22,  // 133: gamepb.restaurantpb.MoochDishReply.dish_slots:type_name -> gamepb.restaurantpb.DishSlots
-	142, // 134: gamepb.restaurantpb.MoochDishReply.lost_items:type_name -> corepb.Item
-	123, // 135: gamepb.restaurantpb.MoochDishReply.guard_catch:type_name -> gamepb.restaurantpb.MoochGuardResult
-	142, // 136: gamepb.restaurantpb.TrashCleanResult.rewards:type_name -> corepb.Item
-	24,  // 137: gamepb.restaurantpb.CleanTrashReply.trashes:type_name -> gamepb.restaurantpb.Trash
-	142, // 138: gamepb.restaurantpb.CleanTrashReply.rewards:type_name -> corepb.Item
-	141, // 139: gamepb.restaurantpb.CleanTrashReply.clean_results:type_name -> gamepb.restaurantpb.CleanTrashReply.CleanResultsEntry
-	142, // 140: gamepb.restaurantpb.GetBagReply.physical_items:type_name -> corepb.Item
-	142, // 141: gamepb.restaurantpb.GetBagReply.virtual_items:type_name -> corepb.Item
-	135, // 142: gamepb.restaurantpb.GetBagTabReply.tabs:type_name -> gamepb.restaurantpb.BagTabInfo
-	63,  // 143: gamepb.restaurantpb.RecipeProgressOverview.RecipesEntry.value:type_name -> gamepb.restaurantpb.RecipeProgress
-	126, // 144: gamepb.restaurantpb.CleanTrashReply.CleanResultsEntry.value:type_name -> gamepb.restaurantpb.TrashCleanResult
-	145, // [145:145] is the sub-list for method output_type
-	145, // [145:145] is the sub-list for method input_type
-	145, // [145:145] is the sub-list for extension type_name
-	145, // [145:145] is the sub-list for extension extendee
-	0,   // [0:145] is the sub-list for field type_name
+	166, // 16: gamepb.restaurantpb.Trash.item:type_name -> corepb.Item
+	24,  // 17: gamepb.restaurantpb.RestaurantItemUseResult.trashes:type_name -> gamepb.restaurantpb.Trash
+	25,  // 18: gamepb.restaurantpb.RestaurantItemUseResult.social_items:type_name -> gamepb.restaurantpb.SocialItem
+	27,  // 19: gamepb.restaurantpb.SocialView.mooch_status:type_name -> gamepb.restaurantpb.MoochStatus
+	24,  // 20: gamepb.restaurantpb.SocialView.trashes:type_name -> gamepb.restaurantpb.Trash
+	25,  // 21: gamepb.restaurantpb.SocialView.social_items:type_name -> gamepb.restaurantpb.SocialItem
+	1,   // 22: gamepb.restaurantpb.Learner.profile:type_name -> gamepb.restaurantpb.Profile
+	1,   // 23: gamepb.restaurantpb.Staff.profile:type_name -> gamepb.restaurantpb.Profile
+	2,   // 24: gamepb.restaurantpb.Staff.buffs:type_name -> gamepb.restaurantpb.Buff
+	1,   // 25: gamepb.restaurantpb.Employment.profile:type_name -> gamepb.restaurantpb.Profile
+	15,  // 26: gamepb.restaurantpb.Employment.shop:type_name -> gamepb.restaurantpb.RestaurantBrief
+	2,   // 27: gamepb.restaurantpb.Employment.buffs:type_name -> gamepb.restaurantpb.Buff
+	30,  // 28: gamepb.restaurantpb.EmployerState.staffs:type_name -> gamepb.restaurantpb.Staff
+	33,  // 29: gamepb.restaurantpb.EmployerState.quotas:type_name -> gamepb.restaurantpb.StaffQuota
+	31,  // 30: gamepb.restaurantpb.EmployeeState.active:type_name -> gamepb.restaurantpb.Employment
+	31,  // 31: gamepb.restaurantpb.EmployeeState.history:type_name -> gamepb.restaurantpb.Employment
+	2,   // 32: gamepb.restaurantpb.EmployeeState.today_buffs:type_name -> gamepb.restaurantpb.Buff
+	32,  // 33: gamepb.restaurantpb.GetEmployOverviewResponse.employer_state:type_name -> gamepb.restaurantpb.EmployerState
+	34,  // 34: gamepb.restaurantpb.GetEmployOverviewResponse.employee_state:type_name -> gamepb.restaurantpb.EmployeeState
+	2,   // 35: gamepb.restaurantpb.GetEmployOverviewResponse.active_buffs:type_name -> gamepb.restaurantpb.Buff
+	30,  // 36: gamepb.restaurantpb.ChangeStaffJobResponse.staff:type_name -> gamepb.restaurantpb.Staff
+	166, // 37: gamepb.restaurantpb.ClaimWageResponse.wage:type_name -> corepb.Item
+	166, // 38: gamepb.restaurantpb.ClaimEmploymentRewardResponse.rewards:type_name -> corepb.Item
+	1,   // 39: gamepb.restaurantpb.EmploymentRecord.profile:type_name -> gamepb.restaurantpb.Profile
+	166, // 40: gamepb.restaurantpb.EmploymentRecord.claimable_rewards:type_name -> corepb.Item
+	44,  // 41: gamepb.restaurantpb.GetEmploymentRecordsResponse.records:type_name -> gamepb.restaurantpb.EmploymentRecord
+	166, // 42: gamepb.restaurantpb.GetEmploymentRecordsResponse.pending_rewards:type_name -> corepb.Item
+	1,   // 43: gamepb.restaurantpb.StaffCandidate.target:type_name -> gamepb.restaurantpb.Profile
+	15,  // 44: gamepb.restaurantpb.StaffCandidate.shop:type_name -> gamepb.restaurantpb.RestaurantBrief
+	2,   // 45: gamepb.restaurantpb.StaffCandidate.buffs:type_name -> gamepb.restaurantpb.Buff
+	15,  // 46: gamepb.restaurantpb.StaffCandidate.employer_shop:type_name -> gamepb.restaurantpb.RestaurantBrief
+	46,  // 47: gamepb.restaurantpb.StaffCandidate.hire_costs:type_name -> gamepb.restaurantpb.HireCostPreview
+	47,  // 48: gamepb.restaurantpb.GetStaffCandidatesResponse.candidates:type_name -> gamepb.restaurantpb.StaffCandidate
+	50,  // 49: gamepb.restaurantpb.HireStaffRequest.targets:type_name -> gamepb.restaurantpb.HireTarget
+	30,  // 50: gamepb.restaurantpb.HireResult.staff:type_name -> gamepb.restaurantpb.Staff
+	52,  // 51: gamepb.restaurantpb.HireStaffResponse.results:type_name -> gamepb.restaurantpb.HireResult
+	166, // 52: gamepb.restaurantpb.HireStaffResponse.total_cost:type_name -> corepb.Item
+	166, // 53: gamepb.restaurantpb.DismissStaffResponse.refund:type_name -> corepb.Item
+	166, // 54: gamepb.restaurantpb.ResignEmploymentResponse.wage:type_name -> corepb.Item
+	62,  // 55: gamepb.restaurantpb.TrustCheckOutcome.result:type_name -> gamepb.restaurantpb.TrustCheckResult
+	62,  // 56: gamepb.restaurantpb.TrustCheck.result:type_name -> gamepb.restaurantpb.TrustCheckResult
+	63,  // 57: gamepb.restaurantpb.TrustCheck.outcomes:type_name -> gamepb.restaurantpb.TrustCheckOutcome
+	166, // 58: gamepb.restaurantpb.TrustCheck.cost_item:type_name -> corepb.Item
+	64,  // 59: gamepb.restaurantpb.TrustCheckStartReply.trust_check:type_name -> gamepb.restaurantpb.TrustCheck
+	64,  // 60: gamepb.restaurantpb.TrustCheckDecideReply.trust_check:type_name -> gamepb.restaurantpb.TrustCheck
+	14,  // 61: gamepb.restaurantpb.Restaurant.profile:type_name -> gamepb.restaurantpb.RestaurantProfile
+	30,  // 62: gamepb.restaurantpb.Restaurant.staffs:type_name -> gamepb.restaurantpb.Staff
+	22,  // 63: gamepb.restaurantpb.Restaurant.dish_slots:type_name -> gamepb.restaurantpb.DishSlots
+	23,  // 64: gamepb.restaurantpb.Restaurant.open_orders:type_name -> gamepb.restaurantpb.Order
+	12,  // 65: gamepb.restaurantpb.Restaurant.layout:type_name -> gamepb.restaurantpb.Layout
+	13,  // 66: gamepb.restaurantpb.Restaurant.expansion:type_name -> gamepb.restaurantpb.Expansion
+	16,  // 67: gamepb.restaurantpb.Restaurant.score:type_name -> gamepb.restaurantpb.DecorScore
+	20,  // 68: gamepb.restaurantpb.Restaurant.offline_settlement:type_name -> gamepb.restaurantpb.OfflineSettlement
+	19,  // 69: gamepb.restaurantpb.Restaurant.business_forecast:type_name -> gamepb.restaurantpb.BusinessForecast
+	29,  // 70: gamepb.restaurantpb.Restaurant.learners:type_name -> gamepb.restaurantpb.Learner
+	28,  // 71: gamepb.restaurantpb.Restaurant.social:type_name -> gamepb.restaurantpb.SocialView
+	71,  // 72: gamepb.restaurantpb.GetRestaurantReply.restaurant:type_name -> gamepb.restaurantpb.Restaurant
+	14,  // 73: gamepb.restaurantpb.RenameRestaurantReply.profile:type_name -> gamepb.restaurantpb.RestaurantProfile
+	71,  // 74: gamepb.restaurantpb.CreateRestaurantReply.restaurant:type_name -> gamepb.restaurantpb.Restaurant
+	15,  // 75: gamepb.restaurantpb.RestaurantVisitorView.brief:type_name -> gamepb.restaurantpb.RestaurantBrief
+	30,  // 76: gamepb.restaurantpb.RestaurantVisitorView.staffs:type_name -> gamepb.restaurantpb.Staff
+	12,  // 77: gamepb.restaurantpb.RestaurantVisitorView.layout:type_name -> gamepb.restaurantpb.Layout
+	13,  // 78: gamepb.restaurantpb.RestaurantVisitorView.expansion:type_name -> gamepb.restaurantpb.Expansion
+	29,  // 79: gamepb.restaurantpb.RestaurantVisitorView.learners:type_name -> gamepb.restaurantpb.Learner
+	22,  // 80: gamepb.restaurantpb.RestaurantVisitorView.dish_slots:type_name -> gamepb.restaurantpb.DishSlots
+	19,  // 81: gamepb.restaurantpb.RestaurantVisitorView.business_forecast:type_name -> gamepb.restaurantpb.BusinessForecast
+	17,  // 82: gamepb.restaurantpb.RestaurantVisitorView.score:type_name -> gamepb.restaurantpb.DecorScoreBrief
+	28,  // 83: gamepb.restaurantpb.RestaurantVisitorView.social:type_name -> gamepb.restaurantpb.SocialView
+	79,  // 84: gamepb.restaurantpb.GetRestaurantVisitorViewReply.restaurant:type_name -> gamepb.restaurantpb.RestaurantVisitorView
+	81,  // 85: gamepb.restaurantpb.RecipeProgress.research_progress:type_name -> gamepb.restaurantpb.RecipeResearchProgress
+	82,  // 86: gamepb.restaurantpb.RecipeProgress.trial_progress:type_name -> gamepb.restaurantpb.RecipeTrialProgress
+	161, // 87: gamepb.restaurantpb.RecipeProgressOverview.recipes:type_name -> gamepb.restaurantpb.RecipeProgressOverview.RecipesEntry
+	84,  // 88: gamepb.restaurantpb.RecipeProgressOverview.settings:type_name -> gamepb.restaurantpb.RecipeSettings
+	83,  // 89: gamepb.restaurantpb.RecipeProgressChange.from:type_name -> gamepb.restaurantpb.RecipeProgress
+	83,  // 90: gamepb.restaurantpb.RecipeProgressChange.to:type_name -> gamepb.restaurantpb.RecipeProgress
+	166, // 91: gamepb.restaurantpb.SelectCuisineReply.costs:type_name -> corepb.Item
+	87,  // 92: gamepb.restaurantpb.SelectCuisineReply.changes:type_name -> gamepb.restaurantpb.RecipeProgressChange
+	83,  // 93: gamepb.restaurantpb.ResearchRecipeReply.recipe:type_name -> gamepb.restaurantpb.RecipeProgress
+	166, // 94: gamepb.restaurantpb.ResearchRecipeReply.costs:type_name -> corepb.Item
+	92,  // 95: gamepb.restaurantpb.RestockDishRequest.slot:type_name -> gamepb.restaurantpb.RestockDishSlot
+	162, // 96: gamepb.restaurantpb.RestockDishRequest.all:type_name -> gamepb.restaurantpb.RestockDishRequest.Empty
+	21,  // 97: gamepb.restaurantpb.RestockDishReply.slots:type_name -> gamepb.restaurantpb.DishSlot
+	166, // 98: gamepb.restaurantpb.RestockDishReply.costs:type_name -> corepb.Item
+	21,  // 99: gamepb.restaurantpb.ReplaceDishReply.slot:type_name -> gamepb.restaurantpb.DishSlot
+	97,  // 100: gamepb.restaurantpb.TrialRecipeReply.slots:type_name -> gamepb.restaurantpb.TrialRecipeSlotMatch
+	166, // 101: gamepb.restaurantpb.TrialRecipeReply.research_cost:type_name -> corepb.Item
+	82,  // 102: gamepb.restaurantpb.TrialRecipeReply.trial_progress:type_name -> gamepb.restaurantpb.RecipeTrialProgress
+	166, // 103: gamepb.restaurantpb.RevealRecipeReply.costs:type_name -> corepb.Item
+	83,  // 104: gamepb.restaurantpb.MarkRecipeViewedReply.recipes:type_name -> gamepb.restaurantpb.RecipeProgress
+	83,  // 105: gamepb.restaurantpb.MarkResearchableRedDotReply.recipes:type_name -> gamepb.restaurantpb.RecipeProgress
+	108, // 106: gamepb.restaurantpb.ProcessOrdersRequest.orders:type_name -> gamepb.restaurantpb.PlaceOrder
+	23,  // 107: gamepb.restaurantpb.ProcessOrdersReply.accepted_orders:type_name -> gamepb.restaurantpb.Order
+	23,  // 108: gamepb.restaurantpb.ProcessOrdersReply.rejected_orders:type_name -> gamepb.restaurantpb.Order
+	166, // 109: gamepb.restaurantpb.ProcessOrdersReply.rewards:type_name -> corepb.Item
+	166, // 110: gamepb.restaurantpb.ProcessOrdersReply.costs:type_name -> corepb.Item
+	166, // 111: gamepb.restaurantpb.StudyPreview.max_tuition:type_name -> corepb.Item
+	111, // 112: gamepb.restaurantpb.StudyCandidate.preview:type_name -> gamepb.restaurantpb.StudyPreview
+	166, // 113: gamepb.restaurantpb.StudyCandidate.saved_cost:type_name -> corepb.Item
+	113, // 114: gamepb.restaurantpb.GetStudyCandidatesReply.candidates:type_name -> gamepb.restaurantpb.StudyCandidate
+	111, // 115: gamepb.restaurantpb.DispatchStudyReply.preview:type_name -> gamepb.restaurantpb.StudyPreview
+	112, // 116: gamepb.restaurantpb.RecallStudyReply.gain_result:type_name -> gamepb.restaurantpb.StudyGainResult
+	166, // 117: gamepb.restaurantpb.PayStudyTuitionReply.cost:type_name -> corepb.Item
+	112, // 118: gamepb.restaurantpb.PayStudyTuitionReply.gain_result:type_name -> gamepb.restaurantpb.StudyGainResult
+	166, // 119: gamepb.restaurantpb.StudyDispatchView.tuition:type_name -> corepb.Item
+	122, // 120: gamepb.restaurantpb.GetStudyDispatchesReply.records:type_name -> gamepb.restaurantpb.StudyDispatchView
+	29,  // 121: gamepb.restaurantpb.HostLearner.learner:type_name -> gamepb.restaurantpb.Learner
+	166, // 122: gamepb.restaurantpb.HostLearner.payable_tuition:type_name -> corepb.Item
+	125, // 123: gamepb.restaurantpb.GetHostLearnersReply.learners:type_name -> gamepb.restaurantpb.HostLearner
+	166, // 124: gamepb.restaurantpb.GetHostLearnersReply.daily_tuition_earned:type_name -> corepb.Item
+	166, // 125: gamepb.restaurantpb.GetHostLearnersReply.daily_tuition_cap:type_name -> corepb.Item
+	7,   // 126: gamepb.restaurantpb.GetBuildInventoryReply.furnitures:type_name -> gamepb.restaurantpb.Furniture
+	167, // 127: gamepb.restaurantpb.GetBuildInventoryReply.furniture_goods:type_name -> gamepb.shoppb.GoodsInfo
+	163, // 128: gamepb.restaurantpb.GetBuildInventoryReply.limit_by_furniture_type:type_name -> gamepb.restaurantpb.GetBuildInventoryReply.LimitByFurnitureTypeEntry
+	164, // 129: gamepb.restaurantpb.GetBuildInventoryReply.owned_by_furniture_type:type_name -> gamepb.restaurantpb.GetBuildInventoryReply.OwnedByFurnitureTypeEntry
+	167, // 130: gamepb.restaurantpb.GetBuildInventoryReply.skin_goods:type_name -> gamepb.shoppb.GoodsInfo
+	128, // 131: gamepb.restaurantpb.GetBuildInventoryReply.red_dot:type_name -> gamepb.restaurantpb.BuildRedDot
+	133, // 132: gamepb.restaurantpb.RestaurantFurnitureLimit.limit:type_name -> gamepb.restaurantpb.FurnitureLimit
+	132, // 133: gamepb.restaurantpb.GetFurnitureLimitsReply.limits:type_name -> gamepb.restaurantpb.RestaurantFurnitureLimit
+	3,   // 134: gamepb.restaurantpb.DecorLevelReward.buffs:type_name -> gamepb.restaurantpb.DecorBuff
+	135, // 135: gamepb.restaurantpb.GetDecorLevelRewardsReply.levels:type_name -> gamepb.restaurantpb.DecorLevelReward
+	3,   // 136: gamepb.restaurantpb.LayoutScorePreview.before_buffs:type_name -> gamepb.restaurantpb.DecorBuff
+	3,   // 137: gamepb.restaurantpb.LayoutScorePreview.after_buffs:type_name -> gamepb.restaurantpb.DecorBuff
+	11,  // 138: gamepb.restaurantpb.PreviewSaveLayoutRequest.change:type_name -> gamepb.restaurantpb.LayoutChange
+	11,  // 139: gamepb.restaurantpb.PreviewSaveLayoutReply.change:type_name -> gamepb.restaurantpb.LayoutChange
+	166, // 140: gamepb.restaurantpb.PreviewSaveLayoutReply.costs:type_name -> corepb.Item
+	138, // 141: gamepb.restaurantpb.PreviewSaveLayoutReply.score_preview:type_name -> gamepb.restaurantpb.LayoutScorePreview
+	11,  // 142: gamepb.restaurantpb.SaveLayoutRequest.change:type_name -> gamepb.restaurantpb.LayoutChange
+	12,  // 143: gamepb.restaurantpb.SaveLayoutReply.layout:type_name -> gamepb.restaurantpb.Layout
+	166, // 144: gamepb.restaurantpb.SaveLayoutReply.costs:type_name -> corepb.Item
+	144, // 145: gamepb.restaurantpb.MoochDishReply.dishes:type_name -> gamepb.restaurantpb.MoochedDish
+	22,  // 146: gamepb.restaurantpb.MoochDishReply.dish_slots:type_name -> gamepb.restaurantpb.DishSlots
+	166, // 147: gamepb.restaurantpb.MoochDishReply.lost_items:type_name -> corepb.Item
+	145, // 148: gamepb.restaurantpb.MoochDishReply.guard_catch:type_name -> gamepb.restaurantpb.MoochGuardResult
+	166, // 149: gamepb.restaurantpb.TrashCleanResult.rewards:type_name -> corepb.Item
+	24,  // 150: gamepb.restaurantpb.CleanTrashReply.trashes:type_name -> gamepb.restaurantpb.Trash
+	166, // 151: gamepb.restaurantpb.CleanTrashReply.rewards:type_name -> corepb.Item
+	165, // 152: gamepb.restaurantpb.CleanTrashReply.clean_results:type_name -> gamepb.restaurantpb.CleanTrashReply.CleanResultsEntry
+	25,  // 153: gamepb.restaurantpb.CleanSocialItemsReply.social_items:type_name -> gamepb.restaurantpb.SocialItem
+	166, // 154: gamepb.restaurantpb.GetBagReply.physical_items:type_name -> corepb.Item
+	166, // 155: gamepb.restaurantpb.GetBagReply.virtual_items:type_name -> corepb.Item
+	159, // 156: gamepb.restaurantpb.GetBagTabReply.tabs:type_name -> gamepb.restaurantpb.BagTabInfo
+	83,  // 157: gamepb.restaurantpb.RecipeProgressOverview.RecipesEntry.value:type_name -> gamepb.restaurantpb.RecipeProgress
+	148, // 158: gamepb.restaurantpb.CleanTrashReply.CleanResultsEntry.value:type_name -> gamepb.restaurantpb.TrashCleanResult
+	159, // [159:159] is the sub-list for method output_type
+	159, // [159:159] is the sub-list for method input_type
+	159, // [159:159] is the sub-list for extension type_name
+	159, // [159:159] is the sub-list for extension extendee
+	0,   // [0:159] is the sub-list for field type_name
 }
 
 func init() { file_restaurantpb_proto_init() }
@@ -9659,7 +11057,7 @@ func file_restaurantpb_proto_init() {
 	if File_restaurantpb_proto != nil {
 		return
 	}
-	file_restaurantpb_proto_msgTypes[72].OneofWrappers = []any{
+	file_restaurantpb_proto_msgTypes[92].OneofWrappers = []any{
 		(*RestockDishRequest_Slot)(nil),
 		(*RestockDishRequest_All)(nil),
 	}
@@ -9669,7 +11067,7 @@ func file_restaurantpb_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_restaurantpb_proto_rawDesc), len(file_restaurantpb_proto_rawDesc)),
 			NumEnums:      1,
-			NumMessages:   141,
+			NumMessages:   165,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

@@ -291,9 +291,20 @@ func (a *Automation) patrolRanch() {
 
 	// Post-chore maintenance: place cubs, top up grass, use cans and feed animals.
 	maint := a.maintainRanches(ranches, facilities)
+	upActivated, upCompleted, upUpgraded := 0, 0, 0
+	if a.opts.DoRanchUpgrade {
+		func() {
+			defer func() {
+				if r := recover(); r != nil {
+					a.logger.Errorf("牧场升级异常: %v", r)
+				}
+			}()
+			upActivated, upCompleted, upUpgraded = a.maintainRanchUpgrades(facilities, maint.Bag)
+		}()
+	}
 	soldStacks := a.maybeSellRanchProducts()
 
-	parts := make([]string, 0, 9)
+	parts := make([]string, 0, 12)
 	if collected > 0 {
 		parts = append(parts, fmt.Sprintf("收产物%d栏", collected))
 	}
@@ -320,6 +331,15 @@ func (a *Automation) patrolRanch() {
 	}
 	if soldStacks > 0 {
 		parts = append(parts, fmt.Sprintf("出售%d", soldStacks))
+	}
+	if upActivated > 0 {
+		parts = append(parts, fmt.Sprintf("激活设施%d", upActivated))
+	}
+	if upCompleted > 0 {
+		parts = append(parts, fmt.Sprintf("完成升级%d", upCompleted))
+	}
+	if upUpgraded > 0 {
+		parts = append(parts, fmt.Sprintf("升级设施%d", upUpgraded))
 	}
 	// Recompute totals after placement/feeding for the summary line.
 	totalAnimals = 0
@@ -383,8 +403,21 @@ func (a *Automation) patrolRanch() {
 		a.logger.Debugf("牧场状态：栏舍 %d，动物 %d（可产%d/可收%d/可喂%d），牧草机 %d/%d，背包 幼崽%d/牧草%d/罐头%d/金券%d",
 			len(ranches), totalAnimals, canProduce, canHarvest, canFeed, feedCount, feedCap, cubs, grass, cans, vouchers)
 	}
-	// Ranch daily/growth tasks and the free ranch daily benefit run in the ranch scene just
+	// Publish a structured ranch overview for the status-first console.
+	a.captureRanchStatus(ranches, facilities)
+
+	// Ranch daily share, tasks and the free ranch daily benefit run in the ranch scene just
 	// before switching back.
+	if a.opts.DoRanchShare {
+		func() {
+			defer func() {
+				if r := recover(); r != nil {
+					a.logger.Errorf("牧场分享异常: %v", r)
+				}
+			}()
+			a.maybeClaimRanchShare()
+		}()
+	}
 	if a.opts.DoRanchTasks {
 		a.maybeClaimRanchTasks()
 		a.maybeClaimRanchDailyBenefit()

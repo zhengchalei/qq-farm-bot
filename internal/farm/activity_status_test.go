@@ -31,8 +31,10 @@ func TestSummarizeActiveActivities(t *testing.T) {
 	if items[0].Title != "川蜀纪行" || items[0].Category != "ranch" || items[0].Type != 23 || !items[0].Automated {
 		t.Fatalf("unexpected ranch activity: %+v", items[0])
 	}
-	if items[1].Title != "餐厅相聚" || items[1].Category != "farm" || items[1].Automated {
-		t.Fatalf("unexpected farm activity: %+v", items[1])
+	// 餐厅相聚 belongs to the restaurant scene; the legacy Category bucket stays "farm" so old
+	// console builds keep working, while Scene drives the new status console.
+	if items[1].Title != "餐厅相聚" || items[1].Category != "farm" || items[1].Scene != "restaurant" || !items[1].Automated {
+		t.Fatalf("unexpected restaurant activity: %+v", items[1])
 	}
 
 	// An active QingMei group is classified as a farm activity and marked as automated.
