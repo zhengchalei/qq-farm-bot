@@ -89,3 +89,24 @@ func TestBuildToday(t *testing.T) {
 		t.Fatalf("hourly histogram mismatch: %+v", second.Hourly)
 	}
 }
+
+// TestBuildTodayOfflineKeepsBaseline verifies an offline account never turns its whole balance
+// into a fake daily gain when it reconnects later the same day.
+func TestBuildTodayOfflineKeepsBaseline(t *testing.T) {
+	now := time.Date(2027, 1, 1, 12, 0, 0, 0, time.Local)
+	baseline := todayBaseline{}
+	offline := buildToday(nil, &baseline, nil, 0, now)
+	if offline.GoldDelta != 0 || offline.FoodCoinDelta != 0 || baseline.Seeded {
+		t.Fatalf("offline status must not seed a baseline: %+v / %+v", offline, baseline)
+	}
+	user := &gateway.UserState{Gold: 5000}
+	online := buildToday(nil, &baseline, user, 300, now)
+	if online.GoldDelta != 0 || online.FoodCoinDelta != 0 {
+		t.Fatalf("first online observation must be the baseline: %+v", online)
+	}
+	user.Gold = 5200
+	later := buildToday(nil, &baseline, user, 400, now.Add(time.Minute))
+	if later.GoldDelta != 200 || later.FoodCoinDelta != 100 {
+		t.Fatalf("deltas should start after the baseline: %+v", later)
+	}
+}

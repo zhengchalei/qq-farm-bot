@@ -73,6 +73,7 @@ type DashboardEvent struct {
 // show deltas without persisting a separate ledger.
 type todayBaseline struct {
 	Day      string
+	Seeded   bool
 	Gold     int64
 	Coupon   int64
 	GoldBean int64
@@ -80,32 +81,38 @@ type todayBaseline struct {
 	Since    time.Time
 }
 
-// ensure resets the baseline when the calendar day changes.
+// ensure seeds the baseline once per day, and only while a live player profile is available so
+// an offline account never turns its whole balance into a fake daily gain.
 func (b *todayBaseline) ensure(day string, user *gateway.UserState, foodCoin int64, now time.Time) {
-	if b.Day == day {
+	if user == nil {
+		return
+	}
+	if b.Day == day && b.Seeded {
 		return
 	}
 	b.Day = day
+	b.Seeded = true
 	b.Since = now
 	b.FoodCoin = foodCoin
-	if user != nil {
-		b.Gold = user.Gold
-		b.Coupon = user.Coupon
-		b.GoldBean = user.GoldBean
-	}
+	b.Gold = user.Gold
+	b.Coupon = user.Coupon
+	b.GoldBean = user.GoldBean
 }
 
 // buildToday derives daily deltas and the hourly action histogram from the log ring.
 func buildToday(logs []logx.Entry, baseline *todayBaseline, user *gateway.UserState, foodCoin int64, now time.Time) TodayStatus {
 	day := now.Format("2006-01-02")
 	baseline.ensure(day, user, foodCoin, now)
-	status := TodayStatus{Day: day, Since: baseline.Since.Format("15:04")}
-	if user != nil {
+	status := TodayStatus{Day: day}
+	if !baseline.Since.IsZero() {
+		status.Since = baseline.Since.Format("15:04")
+	}
+	if user != nil && baseline.Seeded {
 		status.GoldDelta = user.Gold - baseline.Gold
 		status.CouponDelta = user.Coupon - baseline.Coupon
 		status.GoldBeanDelta = user.GoldBean - baseline.GoldBean
+		status.FoodCoinDelta = foodCoin - baseline.FoodCoin
 	}
-	status.FoodCoinDelta = foodCoin - baseline.FoodCoin
 	for _, entry := range logs {
 		if entry.Time.Format("2006-01-02") != day {
 			continue

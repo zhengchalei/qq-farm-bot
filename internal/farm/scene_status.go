@@ -112,9 +112,6 @@ func (a *Automation) captureRanchStatus(ranches []*pb.Animal_RanchDetail, facili
 			case animal.GetCanHarvest():
 				item.State = "ready"
 				status.Ready++
-			case animal.GetCanFeed() && !animal.GetCanHarvest():
-				item.State = "hungry"
-				status.Hungry++
 			case animal.GetProducing() || readyAt > now*1000:
 				item.State = "producing"
 				status.Producing++
@@ -127,6 +124,9 @@ func (a *Automation) captureRanchStatus(ranches []*pb.Animal_RanchDetail, facili
 						nextAt = readyAt / 1000
 					}
 				}
+			case animal.GetCanFeed():
+				item.State = "hungry"
+				status.Hungry++
 			default:
 				item.State = "idle"
 				status.Idle++
