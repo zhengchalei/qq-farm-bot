@@ -1018,7 +1018,7 @@
       return {
         scene: sceneKey(activity.scene || activity.category),
         title: activity.title,
-        end: end ? `${fmtDay(end)} 结束` : '长期活动',
+        end: end ? fmtDay(end) : '长期活动',
         progress,
         auto: !!activity.automated,
       };
