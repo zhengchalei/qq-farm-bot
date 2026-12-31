@@ -238,8 +238,9 @@ func humanAge(d time.Duration) string {
 	}
 }
 
-// buildAttention collects recent warnings and errors that may need manual action.
-func buildAttention(logs []logx.Entry, lastError string, now time.Time) []AttentionItem {
+// buildAttention collects recent warnings and errors that may need manual action. Entries from
+// before the current gateway session are dropped so a resolved login failure never lingers.
+func buildAttention(logs []logx.Entry, lastError string, now, connectedAt time.Time) []AttentionItem {
 	items := make([]AttentionItem, 0, 6)
 	seen := map[string]bool{}
 	for i := len(logs) - 1; i >= 0 && len(items) < 5; i-- {
@@ -248,6 +249,9 @@ func buildAttention(logs []logx.Entry, lastError string, now time.Time) []Attent
 			continue
 		}
 		if now.Sub(entry.Time) > 30*time.Minute {
+			continue
+		}
+		if !connectedAt.IsZero() && entry.Time.Before(connectedAt) {
 			continue
 		}
 		title, detail := splitEventText(entry.Message)

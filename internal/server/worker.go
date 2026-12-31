@@ -211,6 +211,9 @@ type Worker struct {
 	lastPatrolAt     time.Time
 	snapshot         *farm.Snapshot
 	logs             []logx.Entry
+	// lastConnectedAt marks the start of the current gateway session so warnings from a previous
+	// session (for example an expired login code) never linger in the console attention list.
+	lastConnectedAt time.Time
 	// today remembers the first observed asset values of the current day for delta display.
 	today todayBaseline
 }
@@ -430,6 +433,7 @@ func (w *Worker) connectWith(code string) bool {
 	w.reconnectAttempt = 0
 	w.lastError = ""
 	w.state = StateRunning
+	w.lastConnectedAt = time.Now()
 	if w.account != nil {
 		w.account.Code = code
 		w.account.CodeUpdatedAt = time.Now()
@@ -729,6 +733,7 @@ func (w *Worker) Status(account *Account) AccountStatus {
 	lastPatrolAt := w.lastPatrolAt
 	logs := append([]logx.Entry{}, w.logs...)
 	baseline := w.today
+	connectedAt := w.lastConnectedAt
 	w.mu.Unlock()
 
 	now := time.Now()
@@ -783,7 +788,7 @@ func (w *Worker) Status(account *Account) AccountStatus {
 		foodCoin = status.Restaurant.Coin
 	}
 	status.Today = buildToday(logs, &baseline, user, foodCoin, now)
-	status.Attention = buildAttention(logs, lastError, now)
+	status.Attention = buildAttention(logs, lastError, now, connectedAt)
 	status.Health = buildHealth(state, account.Paused, lastError, len(status.Attention), status.Automation.PatrolCount, lastPatrolAt, now)
 	var nextMature *farm.NextMature
 	if status.Farm != nil {

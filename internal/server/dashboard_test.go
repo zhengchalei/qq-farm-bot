@@ -90,6 +90,26 @@ func TestBuildToday(t *testing.T) {
 	}
 }
 
+// TestBuildAttentionDropsPreviousSession verifies warnings from before the current gateway
+// session (for example an expired login code) never linger after a successful reconnect.
+func TestBuildAttentionDropsPreviousSession(t *testing.T) {
+	now := time.Date(2027, 1, 1, 4, 40, 0, 0, time.Local)
+	connectedAt := now.Add(-5 * time.Minute)
+	logs := []logx.Entry{
+		{Time: now.Add(-8 * time.Minute), Level: "warn", Tag: "server", Message: "登录 code 已失效（websocket handshake failed），请重新扫码登录"},
+		{Time: now.Add(-2 * time.Minute), Level: "warn", Tag: "auto", Message: "分享活动：雪乡围炉 首次分享失败：code=1034005"},
+	}
+	items := buildAttention(logs, "", now, connectedAt)
+	if len(items) != 1 || items[0].Title != "分享活动" {
+		t.Fatalf("stale session warnings must be dropped: %+v", items)
+	}
+	// Without a known session start every recent warning is still surfaced.
+	all := buildAttention(logs, "", now, time.Time{})
+	if len(all) != 2 {
+		t.Fatalf("expected both warnings without a session start: %+v", all)
+	}
+}
+
 // TestBuildTodayOfflineKeepsBaseline verifies an offline account never turns its whole balance
 // into a fake daily gain when it reconnects later the same day.
 func TestBuildTodayOfflineKeepsBaseline(t *testing.T) {
