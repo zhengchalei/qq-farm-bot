@@ -112,7 +112,7 @@ func TriggerProduce(c *gateway.Client, hostGID, ranchID int64, animalInstID int3
 
 // animalCanProduce mirrors the official client's produce availability rule.
 func animalCanProduce(a *pb.Animal_AnimalDetail) bool {
-	return a != nil && a.GetStage() == 3 && !a.GetProducing() && a.GetCanDeliver()
+	return a != nil && a.GetCanDeliver()
 }
 
 // applyRanchUpdates replaces matching ranches in the current list with fresh reply snapshots.

@@ -1,16 +1,10 @@
 #!/usr/bin/env bash
-# Prepares host directories and secrets for a fresh server deployment before docker compose up.
-# Safe to re-run: existing .env and NapCat token files are left untouched.
+# Prepares host directories and .env for a fresh server deployment before docker compose up.
+# Safe to re-run: an existing .env is left untouched.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-mkdir -p data/secrets data/napcat/config data/napcat/QQ
-
-umask 077
-if [[ ! -s data/secrets/napcat-token ]]; then
-  od -An -N32 -tx1 /dev/urandom | tr -d ' \n' > data/secrets/napcat-token
-  echo "[init] generated data/secrets/napcat-token"
-fi
+mkdir -p data
 
 if [[ ! -f .env ]]; then
   cp .env.example .env
@@ -27,5 +21,5 @@ else
   echo "[init] .env already exists, leaving it unchanged"
 fi
 
-chmod 600 data/secrets/napcat-token .env 2>/dev/null || true
+chmod 600 .env 2>/dev/null || true
 echo "[init] done. Next: docker compose up -d --build"

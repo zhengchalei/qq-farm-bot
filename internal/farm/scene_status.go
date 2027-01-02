@@ -16,7 +16,9 @@ import (
 type RanchAnimalStatus struct {
 	ID           int32  `json:"id"`
 	Name         string `json:"name,omitempty"`
-	State        string `json:"state"` // producing | ready | hungry | idle
+	State        string `json:"state"` // ready | produce | producing | growing | hungry | idle
+	Stage        int32  `json:"stage,omitempty"`
+	StageName    string `json:"stageName,omitempty"`
 	RemainingSec int64  `json:"remainingSec,omitempty"`
 }
 
@@ -26,7 +28,9 @@ type RanchStatus struct {
 	Ranches      int                 `json:"ranches"`
 	Animals      []RanchAnimalStatus `json:"animals"`
 	Producing    int                 `json:"producing"`
+	CanProduce   int                 `json:"canProduce"`
 	Ready        int                 `json:"ready"`
+	Growing      int                 `json:"growing"`
 	Hungry       int                 `json:"hungry"`
 	Idle         int                 `json:"idle"`
 	FeedCount    int64               `json:"feedCount"`
@@ -97,6 +101,21 @@ func (a *Automation) captureRanchStatus(ranches []*pb.Animal_RanchDetail, facili
 		}
 	}
 	status := &RanchStatus{SavedAt: time.Now(), Ranches: len(ranches)}
+	stageNames := []string{"未知", "幼崽期", "成长期", "生产期", "成熟期", "可收获"}
+	stageReadyAt := func(animal *pb.Animal_AnimalDetail) int64 {
+		switch animal.GetStage() {
+		case 1:
+			return animal.GetInfantReadyAtMs()
+		case 2:
+			return animal.GetGrowReadyAtMs()
+		case 3:
+			return animal.GetProduceReadyAtMs()
+		case 4:
+			return animal.GetMatureReadyAtMs()
+		default:
+			return 0
+		}
+	}
 	var nextAt int64
 	for _, ranch := range ranches {
 		if ranch == nil {
@@ -106,30 +125,43 @@ func (a *Automation) captureRanchStatus(ranches []*pb.Animal_RanchDetail, facili
 			if animal == nil {
 				continue
 			}
-			item := RanchAnimalStatus{ID: animal.GetAnimalInstId(), Name: names[animal.GetAnimalId()]}
-			readyAt := animal.GetProduceReadyAtMs()
+			item := RanchAnimalStatus{
+				ID:    animal.GetAnimalInstId(),
+				Name:  names[animal.GetAnimalId()],
+				Stage: animal.GetStage(),
+			}
+			readyAt := stageReadyAt(animal)
+			if animal.GetStage() >= 1 && int(animal.GetStage()) < len(stageNames) {
+				item.StageName = stageNames[animal.GetStage()]
+			}
 			switch {
 			case animal.GetCanHarvest():
 				item.State = "ready"
+				item.StageName = "可收获"
 				status.Ready++
-			case animal.GetProducing() || readyAt > now*1000:
+			case animal.GetCanDeliver():
+				item.State = "produce"
+				item.StageName = "可生产"
+				status.CanProduce++
+			case animal.GetGrassBlocked():
+				item.State = "hungry"
+				item.StageName = "缺少牧草"
+				status.Hungry++
+			case animal.GetProducing() || (animal.GetStage() >= 3 && animal.GetStage() <= 4):
 				item.State = "producing"
 				status.Producing++
-				if readyAt > 0 {
-					item.RemainingSec = readyAt/1000 - now
-					if item.RemainingSec < 0 {
-						item.RemainingSec = 0
-					}
-					if nextAt == 0 || readyAt/1000 < nextAt {
-						nextAt = readyAt / 1000
-					}
-				}
-			case animal.GetCanFeed():
-				item.State = "hungry"
-				status.Hungry++
+			case animal.GetStage() >= 1 && animal.GetStage() <= 2:
+				item.State = "growing"
+				status.Growing++
 			default:
 				item.State = "idle"
 				status.Idle++
+			}
+			if readyAt > now*1000 {
+				item.RemainingSec = readyAt/1000 - now
+				if nextAt == 0 || readyAt/1000 < nextAt {
+					nextAt = readyAt / 1000
+				}
 			}
 			status.Animals = append(status.Animals, item)
 		}

@@ -389,7 +389,9 @@ func (m *Manager) Start() {
 	for _, w := range workers {
 		w.Start()
 	}
-	go m.idleNapcatGuard()
+	if m.napcat != nil && m.napcat.Capability().Configured {
+		go m.idleNapcatGuard()
+	}
 }
 
 // autoCodeRefreshCooldown limits how often an account may ask the persistent NapCat session
@@ -466,7 +468,7 @@ func (m *Manager) idleNapcatGuard() {
 	}
 }
 
-// Stop tears down every worker, saves accounts, and disposes NapCat session state.
+// Stop tears down every worker, saves accounts, and disposes optional legacy NapCat state.
 func (m *Manager) Stop() {
 	m.mu.Lock()
 	if m.stopped {

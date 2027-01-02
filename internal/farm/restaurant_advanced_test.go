@@ -71,9 +71,52 @@ func TestSelectRestaurantHireNPCOnly(t *testing.T) {
 	}
 	quotas := []*rpb.StaffQuota{{Job: 1}, {Job: 2}, {Job: 3}}
 	targets := map[int32]int64{1: 2, 2: 1, 3: 0}
-	target, cost, cand, ok := selectRestaurantHire(staffs, candidates, targets, 4, quotas, 500, map[int64]bool{})
+	target, cost, cand, ok := selectRestaurantHire(staffs, candidates, targets, 4, quotas, 500, 999, map[int64]bool{}, map[int64]bool{})
 	if !ok || target.GetCfgId() != 22 || target.GetJob() != 1 || cand.GetCfgId() != 22 || cost.GetWage() != 100 {
 		t.Fatalf("selected target=%+v cost=%+v cand=%+v ok=%v", target, cost, cand, ok)
+	}
+	// Friend candidates are supported when no better NPC matches; self is rejected.
+	friendTargets := map[int32]int64{1: 2, 2: 0, 3: 0}
+	friendOnly := []*rpb.StaffCandidate{{
+		Target:     &rpb.Profile{Source: 2, Gid: 12345, Name: "好友员工"},
+		State:      1,
+		WorkingJob: 1,
+		HireCosts:  []*rpb.HireCostPreview{{TierId: 3, Wage: 50, HireSec: restaurantHireSeconds6}},
+	}}
+	if _, _, _, ok := selectRestaurantHire(staffs, friendOnly, friendTargets, 4, quotas, 500, 12345, map[int64]bool{}, map[int64]bool{}); ok {
+		t.Fatalf("self candidate must be rejected")
+	}
+	friendTarget, _, _, ok := selectRestaurantHire(staffs, friendOnly, friendTargets, 4, quotas, 500, 999, map[int64]bool{}, map[int64]bool{})
+	if !ok || friendTarget.GetSource() != 2 || friendTarget.GetTargetId() != 12345 || friendTarget.GetJob() != 1 {
+		t.Fatalf("friend target=%+v ok=%v", friendTarget, ok)
+	}
+	// Source may be omitted (0): infer NPC without shop brief and friend with a shop brief.
+	implicit := []*rpb.StaffCandidate{
+		{
+			Target:    &rpb.Profile{Gid: 0, Name: "隐式 NPC"},
+			State:     1,
+			CfgId:     33,
+			HireCosts: []*rpb.HireCostPreview{{TierId: 4, Wage: 60, HireSec: restaurantHireSeconds6}},
+		},
+		{
+			Target:    &rpb.Profile{Gid: 54321, Name: "隐式好友"},
+			Shop:      &rpb.RestaurantBrief{Name: "好友餐厅"},
+			State:     1,
+			HireCosts: []*rpb.HireCostPreview{{TierId: 5, Wage: 70, HireSec: restaurantHireSeconds6}},
+		},
+	}
+	implicitTargets := map[int32]int64{1: 2, 2: 0, 3: 0}
+	first, _, _, ok := selectRestaurantHire(staffs, implicit[:1], implicitTargets, 4, quotas, 500, 999, map[int64]bool{}, map[int64]bool{})
+	if !ok || first.GetSource() != 1 || first.GetCfgId() != 33 {
+		t.Fatalf("implicit npc target=%+v ok=%v", first, ok)
+	}
+	second, _, _, ok := selectRestaurantHire(staffs, implicit, implicitTargets, 4, quotas, 500, 999, map[int64]bool{}, map[int64]bool{})
+	if !ok || second.GetSource() != 1 || second.GetCfgId() != 33 {
+		t.Fatalf("implicit npc preferred target=%+v ok=%v", second, ok)
+	}
+	friendImplicit, _, _, ok := selectRestaurantHire(staffs, implicit[1:], friendTargets, 4, quotas, 500, 999, map[int64]bool{}, map[int64]bool{})
+	if !ok || friendImplicit.GetSource() != 2 || friendImplicit.GetTargetId() != 54321 {
+		t.Fatalf("implicit friend target=%+v ok=%v", friendImplicit, ok)
 	}
 }
 

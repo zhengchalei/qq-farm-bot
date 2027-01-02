@@ -526,7 +526,7 @@
       <div class="menu-wrap">
         <button class="icon-btn" id="menuButton" title="账号菜单"></button>
         <div class="menu hidden" id="accountMenu">
-          <button data-menu="scan"><span data-icon="qr"></span>扫码更新登录</button>
+          <button data-menu="code"><span data-icon="info"></span>更新登录 code</button>
           <button data-menu="add"><span data-icon="info"></span>手动添加账号</button>
           <button data-menu="pause"><span data-icon="pause"></span><span id="pauseText">暂停全部自动化</span></button>
           <div class="sep"></div>
@@ -645,22 +645,25 @@
 
   function ranchArt(ranch) {
     const cols = 4, cellW = 108, cellH = 48, gap = 6, startX = 12, startY = 12;
-    const stateText = { producing: '生产中', ready: '可收获', hungry: '待喂养', idle: '可生产' };
-    const stateHint = { producing: '剩余', ready: '等待收获', hungry: '等待喂养', idle: '等待触发' };
-    const stateColor = { producing: '#d9822b', ready: '#2e9e62', hungry: '#d64545', idle: '#98a39a' };
-    const stateBg = { producing: '#fff7ea', ready: '#e9f5e9', hungry: '#fdeee8', idle: '#f4f1e8' };
+    const stateText = { producing: '生产中', produce: '可生产', ready: '可收获', growing: '成长中', hungry: '缺少牧草', idle: '空闲' };
+    const stateColor = { producing: '#d9822b', produce: '#c88a12', ready: '#2e9e62', growing: '#3b82c4', hungry: '#d64545', idle: '#98a39a' };
+    const stateBg = { producing: '#fff7ea', produce: '#fbf1d6', ready: '#e9f5e9', growing: '#eef4fb', hungry: '#fdeee8', idle: '#f4f1e8' };
     const cards = (ranch.animals || []).map((animal, index) => {
       const col = index % cols, row = Math.floor(index / cols);
       const x = startX + col * (cellW + gap), y = startY + row * (cellH + gap);
       const color = stateColor[animal.state] || stateColor.idle;
-      const hint = animal.state === 'producing' && animal.remainingSec > 0
+      const label = animal.stageName || stateText[animal.state] || animal.state || '未知';
+      const hint = animal.remainingSec > 0
         ? '剩余 ' + fmtDuration(animal.remainingSec)
-        : stateHint[animal.state] || '';
+        : animal.state === 'ready' ? '等待收获'
+        : animal.state === 'produce' ? '等待触发'
+        : animal.state === 'hungry' ? '牧草不足'
+        : '';
       return `<g>
         <rect x="${x}" y="${y}" width="${cellW}" height="${cellH}" rx="12" fill="${stateBg[animal.state] || stateBg.idle}" stroke="${color}" stroke-opacity=".28"/>
         <circle cx="${x + 19}" cy="${y + 18}" r="11" fill="${color}" opacity=".16"/>
         <text x="${x + 19}" y="${y + 22}" text-anchor="middle" font-size="10" font-weight="700" fill="${color}">#${index + 1}</text>
-        <text x="${x + 38}" y="${y + 17}" font-size="11" font-weight="700" fill="#1f2a24">${esc(stateText[animal.state] || animal.state)}</text>
+        <text x="${x + 38}" y="${y + 17}" font-size="11" font-weight="700" fill="#1f2a24">${esc(label)}</text>
         <text x="${x + 38}" y="${y + 30}" font-size="9" fill="#6b7a70">${esc(hint)}</text>
       </g>`;
     }).join('');
@@ -811,7 +814,7 @@
   function statusCard(data) {
     const tone = data.health.tone;
     const pills = data.health.pills.map(([t, text]) => `<span class="pill ${t}">${icon(t === 'ok' ? 'check' : t === 'danger' ? 'alert' : 'info', 14)}<b>${esc(text)}</b></span>`).join('');
-    const actions = data.health.actions ? `<div class="hero-actions"><button class="btn primary">${icon('qr', 16)}扫码更新登录</button><button class="btn">${icon('info', 16)}查看原因</button></div>` : '';
+    const actions = data.health.actions ? `<div class="hero-actions"><button class="btn primary" data-action="update-code">${icon('info', 16)}更新登录 code</button><button class="btn">${icon('info', 16)}查看原因</button></div>` : '';
     return `<section class="status-card"><div class="status-ring ${tone === 'ok' ? '' : tone}">${healthRing(tone)}<span>${icon(tone === 'ok' ? 'check' : 'alert', 30)}</span></div><div class="hero-copy"><div class="eyebrow">当前状态</div><h2>${esc(data.health.title)}</h2><p>${esc(data.health.detail)}</p><div class="status-pills">${pills}</div>${actions}</div></section>`;
   }
   function nextEvents(data) {
@@ -834,7 +837,7 @@
   function ranchCard(ranch) {
     return `<article class="scene-card" style="${sceneVars('ranch')}">
       <div class="scene-card-head"><div class="scene-icon">${icon('cow', 23)}</div><div class="scene-title"><h3>牧场</h3><p>12 只动物 · 自动生产与喂养</p></div><span class="scene-state ${ranch.stateTone}">${esc(ranch.state)}</span></div>
-      <div class="scene-art">${ranchArt(ranch)}<div class="art-caption"><span class="legend"><span><i style="background:var(--ranch)"></i>生产中</span><span><i style="background:var(--ok)"></i>可收获</span><span><i style="background:#d98a6a"></i>待喂养</span></span><span>每格 = 一只动物 · 底部条 = 进度</span></div></div>
+      <div class="scene-art">${ranchArt(ranch)}<div class="art-caption"><span class="legend"><span><i style="background:#3b82c4"></i>成长中</span><span><i style="background:var(--ranch)"></i>生产中</span><span><i style="background:#c88a12"></i>可生产</span><span><i style="background:var(--ok)"></i>可收获</span><span><i style="background:#d64545"></i>缺牧草</span></span><span>每格 = 一只动物 · 文字 = 当前阶段</span></div></div>
       <div class="metrics">${ranch.metrics.map(([k, v]) => `<div class="metric"><span>${esc(k)}</span><b class="num">${esc(v)}</b></div>`).join('')}</div>
       <div class="scene-foot">${icon(ranch.stateTone ? 'alert' : 'check', 15)}<span>${esc(ranch.foot)}</span></div>
     </article>`;
@@ -958,19 +961,26 @@
     const ranch = account.ranch;
     if (!ranch) return null;
     const animals = ranch.animals || [];
-    const stateText = ranch.hungry > 0 ? `${ranch.hungry} 只待喂养` : ranch.ready > 0 ? `${ranch.ready} 只可收获` : '生产顺利';
+    const hungry = ranch.hungry || 0;
+    const canProduce = ranch.canProduce || 0;
+    const ready = ranch.ready || 0;
+    const stateText = hungry > 0 ? `${hungry} 只缺少牧草`
+      : canProduce > 0 ? `${canProduce} 只可生产`
+      : ready > 0 ? `${ready} 只可收获`
+      : ranch.producing > 0 ? '生产顺利'
+      : '成长中';
     return {
       animals,
       feedCount: ranch.feedCount || 0,
       feedCapacity: ranch.feedCapacity || 0,
       state: stateText,
-      stateTone: ranch.hungry > 0 ? 'warn' : '',
+      stateTone: hungry > 0 ? 'warn' : '',
       metrics: [
-        ['可收获', `${ranch.ready || 0}`],
-        ['生产中', `${ranch.producing || 0}`],
+        ['可收获', `${ready}`],
+        ['可生产', `${canProduce}`],
         ['下一产出', ranch.nextReadyIn > 0 ? fmtDuration(ranch.nextReadyIn) : '—'],
       ],
-      foot: ranch.hungry > 0 ? `${ranch.hungry} 只动物等待喂养` : `共 ${animals.length} 只动物，牧草机 ${ranch.feedCount || 0}/${ranch.feedCapacity || 0}`,
+      foot: hungry > 0 ? `${hungry} 只动物缺少牧草` : `共 ${animals.length} 只动物，牧草机 ${ranch.feedCount || 0}/${ranch.feedCapacity || 0}`,
     };
   }
 
@@ -1049,7 +1059,6 @@
       system: [
         `TSDK ${(status.config || {}).tsdkVersion || '—'}`,
         `客户端 ${(status.config || {}).clientVersion || '—'}`,
-        (status.napcat || {}).keepLogin ? 'NapCat 常驻登录' : 'NapCat 扫码登录',
         `配置表 ${(((status.config || {}).gameConfig) || {}).plants || 0} 种作物`,
       ],
     };
@@ -1071,7 +1080,7 @@
       ${activities(data)}${events(data)}`;
     const pill = $('livePill');
     pill.className = `live-pill ${data.health.tone === 'ok' ? '' : data.health.tone}`;
-    pill.textContent = data.health.tone === 'ok' ? '运行中' : data.health.tone === 'warn' ? '运行中 · 有提醒' : '等待扫码';
+    pill.textContent = data.health.tone === 'ok' ? '运行中' : data.health.tone === 'warn' ? '运行中 · 有提醒' : '等待登录';
     $('systemBar').innerHTML = data.system.map((item) => `<span>${icon('check', 14)}<b>${esc(item)}</b></span>`).join('');
     const account = currentAccount();
     if (account) {
@@ -1109,7 +1118,7 @@
       $('tokenGate').classList.add('hidden');
       $('errorBox').classList.add('hidden');
       if (state.data) render();
-      else $('appRoot').innerHTML = '<div class="empty-state">还没有账号，请点击右上角菜单 → 扫码添加账号</div>';
+      else $('appRoot').innerHTML = '<div class="empty-state">还没有账号，请点击右上角菜单 → 手动添加账号</div>';
     } catch (error) {
       const box = $('errorBox');
       box.textContent = error.message;
@@ -1123,12 +1132,12 @@
     state.panel = name;
     const host = $('panelHost');
     host.classList.remove('hidden');
-    if (name === 'qr') {
-      host.innerHTML = `<section class="panel-box"><h3>QQ 扫码授权</h3><p>用手机 QQ 扫描二维码并确认登录，服务端会自动获取新的农场 code。</p>
-        <div class="panel-row"><div class="qr-box" id="qrBox"><span class="muted">二维码生成中…</span></div>
-        <div><div id="qrStatus" class="muted">正在向 NapCat 请求二维码…</div><div id="qrUser" class="muted" style="margin-top:6px"></div>
-        <div class="panel-row" style="margin-top:12px"><button class="btn" id="btnQrCancel">取消扫码</button></div></div></div></section>`;
-      $('btnQrCancel').addEventListener('click', cancelTask);
+    if (name === 'code') {
+      const account = currentAccount();
+      host.innerHTML = `<section class="panel-box"><h3>更新登录 code</h3><p>在 Windows 本机运行 <code>python scripts/get-code.py</code> 获取新 code，或手动粘贴 32 位登录 code。当前账号：${esc(account ? (account.label || account.name || account.id) : '—')}</p>
+        <div class="panel-row"><input id="codeInput" type="text" placeholder="农场登录 code（32 位）" autocomplete="off" style="min-width:300px"><button class="btn primary" id="btnCodeSubmit">验证并更新</button><button class="btn" id="btnPanelClose">关闭</button></div></section>`;
+      $('btnCodeSubmit').addEventListener('click', submitCodeUpdate);
+      $('btnPanelClose').addEventListener('click', closePanel);
     } else if (name === 'manual') {
       host.innerHTML = `<section class="panel-box"><h3>手动添加账号</h3><p>粘贴已有的农场登录 code，服务端会先验证再接入。</p>
         <div class="panel-row"><input id="manualLabel" type="text" placeholder="备注名称（可选）"><input id="manualCode" type="text" placeholder="农场登录 code（32 位）" style="min-width:280px"><button class="btn primary" id="btnManualAdd">验证并添加</button><button class="btn" id="btnPanelClose">关闭</button></div></section>`;
@@ -1144,7 +1153,7 @@
       $('btnPanelClose').addEventListener('click', closePanel);
     } else if (name === 'system') {
       const config = (state.status && state.status.config) || {};
-      host.innerHTML = `<section class="panel-box"><h3>系统与诊断</h3><p>管理员 Token、配置表与扫码服务状态。</p>
+      host.innerHTML = `<section class="panel-box"><h3>系统与诊断</h3><p>管理员 Token 与配置表状态。</p>
         <div class="panel-row"><input id="tokenInput" type="password" placeholder="管理员 Token" value="${esc(token())}" style="min-width:260px"><button class="btn primary" id="btnTokenSave">保存 Token</button><button class="btn" id="btnReloadCfg">重载配置表</button><button class="btn" id="btnPanelClose">关闭</button></div>
         <div class="muted" style="margin-top:12px">客户端 ${esc(config.clientVersion || '—')} · TSDK ${esc(config.tsdkVersion || '—')} · 作物 ${(((config.gameConfig) || {}).plants) || 0} 种 · 物品 ${(((config.gameConfig) || {}).items) || 0} 条</div></section>`;
       $('btnTokenSave').addEventListener('click', () => { saveToken($('tokenInput').value.trim()); refresh(); });
@@ -1159,60 +1168,18 @@
     $('panelHost').innerHTML = '';
   }
 
-  async function startNapcat(accountId, label) {
-    openPanel('qr');
-    state.taskMode = accountId ? 'refresh' : 'new';
-    state.taskLabel = label || '';
+  async function submitCodeUpdate() {
+    const code = $('codeInput').value.trim();
+    const account = currentAccount();
+    if (!account) { alert('请先添加账号'); return; }
+    if (!code) { $('codeInput').focus(); return; }
     try {
-      const task = await api('/api/napcat/login', { method: 'POST', body: { accountId: accountId || '', refresh: true } });
-      state.taskId = task.taskId;
-      renderTask(task);
-      pollTask();
+      await api(`/api/accounts/${encodeURIComponent(account.id)}/code`, { method: 'POST', body: { code } });
+      closePanel();
+      refresh();
     } catch (error) {
-      $('qrStatus').textContent = error.message;
+      alert(error.message);
     }
-  }
-
-  function renderTask(task) {
-    if (task.qrImage) $('qrBox').innerHTML = `<img alt="QQ 登录二维码" src="${esc(task.qrImage)}">`;
-    const status = {
-      waiting_scan: '等待手机 QQ 扫码',
-      scanned: '已扫码，请在手机上确认登录',
-      confirmed: '扫码成功，正在获取登录 code…',
-      done: '登录成功，自动循环已启动',
-      failed: '登录失败',
-      expired: '二维码已过期',
-      cancelled: '已取消',
-    }[task.status] || task.status || '处理中';
-    $('qrStatus').textContent = status;
-    $('qrUser').textContent = task.error || task.message || '';
-    if (task.status === 'done') $('qrBox').innerHTML = '<span style="font-size:48px;color:#2e9e62">✓</span>';
-  }
-
-  async function pollTask() {
-    if (!state.taskId) return;
-    const id = state.taskId;
-    try {
-      const task = await api(`/api/napcat/login/${id}`);
-      if (state.taskId !== id) return;
-      renderTask(task);
-      if (['done', 'failed', 'expired', 'cancelled'].includes(task.status)) {
-        state.taskId = '';
-        refresh();
-        return;
-      }
-    } catch (error) {
-      if ($('qrUser')) $('qrUser').textContent = error.message;
-    }
-    setTimeout(pollTask, 2000);
-  }
-
-  async function cancelTask() {
-    const id = state.taskId;
-    state.taskId = '';
-    if (id) { try { await api(`/api/napcat/login/${id}/cancel`, { method: 'POST', body: {} }); } catch (e) { /* ignore */ } }
-    closePanel();
-    refresh();
   }
 
   async function submitManual() {
@@ -1280,7 +1247,7 @@
     $('accountMenu').classList.add('hidden');
     const account = currentAccount();
     switch (button.dataset.menu) {
-      case 'scan': startNapcat(account ? account.id : '', account ? (account.label || account.name) : ''); break;
+      case 'code': openPanel('code'); break;
       case 'add': openPanel('manual'); break;
       case 'pause': togglePause(); break;
       case 'gift': openPanel('gift'); break;
@@ -1290,6 +1257,8 @@
     }
   });
   $('appRoot').addEventListener('click', (event) => {
+    const actionButton = event.target.closest('button[data-action]');
+    if (actionButton && actionButton.dataset.action === 'update-code') { openPanel('code'); return; }
     const button = event.target.closest('button[data-filter]');
     if (!button) return;
     eventFilter = button.dataset.filter;

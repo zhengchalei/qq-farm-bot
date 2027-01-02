@@ -111,4 +111,19 @@ func TestShareRewardItemLinks(t *testing.T) {
 	if picked == nil || picked.ItemUID != 98765 {
 		t.Fatalf("picked link = %+v, want available gift", picked)
 	}
+	// 雪乡围炉 requires an item link even when GetGroup returns no item_links yet; an empty
+	// request would be rejected with 1034005, so callers must skip the first share.
+	if !shareRewardRequiresGiftLink(winterWishShareActivityID, nil) {
+		t.Fatalf("winter wish share must require an available gift link")
+	}
+	if shareRewardRequiresGiftLink(2026010101, nil) {
+		t.Fatalf("legacy share reward without item links should allow an empty share")
+	}
+	if !shareRewardRequiresGiftLink(2026010101, links) {
+		t.Fatalf("activity exposing item_links must require a gift link")
+	}
+	exhausted := []shareRewardItemLink{{ItemID: 1, ItemUID: 2, ClaimedCount: 5, ClaimLimit: 5}}
+	if pickShareRewardLink(exhausted) != nil {
+		t.Fatalf("exhausted gift link must not be shareable")
+	}
 }

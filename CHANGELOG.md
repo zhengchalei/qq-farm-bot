@@ -1,5 +1,19 @@
 # 更新日志
 
+## 2027-01-02
+
+### 移除 NapCat 运行依赖
+- `docker-compose.yml` 移除 `napcat` 服务及 `farm-bot` 的 NapCat 环境变量与依赖，只保留 `farm-bot`；`.env.example`、`deploy/init-server.sh`、README / AGENTS 同步改为通过 Windows 本机 `scripts/get-code.py` 或手动粘贴获取登录 code。
+- 控制台账号菜单与离线引导从「扫码更新登录」改为「更新登录 code」/「手动添加账号」，直接调用 `POST /api/accounts/{id}/code`；不再启动 NapCat 空闲巡检与常驻续 code。`internal/napcat` 与 `/api/napcat/*` 仅保留作旧版兼容与测试，默认不配置。
+- 线上停止并移除 `qq-farm-napcat` 容器，释放约 1GB 内存占用（`/opt/qq-farm/data/napcat` 旧数据保留待手动清理）。
+
+### 状态与控制台修复
+- **牧场状态**：`captureRanchStatus` 按官方面板语义分类动物：`can_harvest` → 可收获，`can_deliver` → 可生产，`grass_blocked` → 缺少牧草，其余按 `stage`（幼崽期 / 成长期 / 生产期 / 成熟期）展示，`can_feed` 不再把全部动物误判为「待喂养」；控制台牧场 SVG 看板与图例同步改为阶段/可生产/缺少牧草标签。
+- **牧场生产**：`animalCanProduce` 改为与官方客户端一致只看 `can_deliver`，不再额外要求 `stage == 3` 或 `!producing`，避免可生产动物漏触发。
+- **餐厅自动补员工**：候选过滤兼容 `target.source == 0`（有店铺简况按好友候选人处理，否则按 NPC）以及好友候选人（source=2，带 `target_id`），排除自己与已雇佣员工；缩短雇佣检查间隔到 2 分钟，并在长时间无可雇佣候选时输出一条含候选摘要的日志便于排查。
+- **雪乡围炉首次分享 1034005**：`maybeClaimShareReward` 每次决策前用 `GetActivityGroup` 刷新完整活动组以读取 `ActivityBodyShareReward.item_links`；无可用礼包（如 `2026122204` 未购买祈愿券）时静默跳过首次分享，继续领取每日与档位奖励，不再发送空 `ShareRewardShareReq` 触发活动参数错误告警。
+- **施肥失败告警**：`fertilizeLands` 先读取背包确认普通化肥（1011）数量并按可用数量限制施肥地块，没有化肥时仅 `Debugf` 跳过；服务端返回 `1000019` / 容器不足 / 化肥不足时不再输出 Warn/进入「需要关注」。
+
 ## 2027-01-01
 
 ### 任务补全、分享、土地/牧场/餐厅升级

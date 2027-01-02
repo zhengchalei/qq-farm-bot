@@ -1,7 +1,8 @@
 // Package server runs the multi-account farm daemon: it persists accounts, supervises one
-// reconnecting worker per account, exposes the NapCat QR login flow, and serves the token-
-// protected HTTP API plus embedded web console. Each worker owns its own TSDK runtime, gateway
-// client, and automation loop so accounts never share session state.
+// reconnecting worker per account, exposes login-code management (plus optional legacy NapCat
+// endpoints), and serves the token-protected HTTP API plus embedded web console. Each worker
+// owns its own TSDK runtime, gateway client, and automation loop so accounts never share
+// session state.
 package server
 
 import (
@@ -267,7 +268,7 @@ func (w *Worker) Start() {
 	code := w.account.Code
 	w.mu.Unlock()
 	if strings.TrimSpace(code) == "" {
-		w.setWaiting("还没有登录 code，请点击「QQ 扫码登录」")
+		w.setWaiting("还没有登录 code，请更新登录 code")
 		return
 	}
 	go w.connectWith(code)
@@ -459,7 +460,7 @@ func (w *Worker) connectWith(code string) bool {
 func (w *Worker) handleConnectFailure(err error) {
 	message := err.Error()
 	if strings.Contains(message, "400") {
-		w.setWaiting("登录 code 已失效（" + message + "），请重新扫码登录")
+		w.setWaiting("登录 code 已失效（" + message + "），请重新获取登录 code")
 		return
 	}
 	w.mu.Lock()
@@ -485,12 +486,12 @@ func (w *Worker) scheduleReconnect() {
 	code := w.currentCode
 	if code == "" {
 		w.mu.Unlock()
-		w.setWaiting("没有可用的登录 code，请重新扫码登录")
+		w.setWaiting("没有可用的登录 code，请重新获取登录 code")
 		return
 	}
 	if w.reconnectAttempt >= len(ladder) {
 		w.mu.Unlock()
-		w.setWaiting("多次重连失败，登录 code 可能已过期，请重新扫码登录")
+		w.setWaiting("多次重连失败，登录 code 可能已过期，请重新获取登录 code")
 		return
 	}
 	delay := ladder[w.reconnectAttempt]
@@ -523,7 +524,7 @@ func (w *Worker) handleClientClose(client *gateway.Client, reason string) {
 	w.client = nil
 	w.mu.Unlock()
 	w.stopAutomation()
-	message := fmt.Sprintf("连接已断开（%s），旧登录 code 已失效，请重新扫码登录", reason)
+	message := fmt.Sprintf("连接已断开（%s），旧登录 code 已失效，请重新获取登录 code", reason)
 	w.setWaiting(message)
 }
 

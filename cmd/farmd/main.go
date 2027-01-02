@@ -1,8 +1,9 @@
 // Command farmd is the Go multi-account QQ farm daemon and CLI. Running "farmd serve" (the
-// default) starts the token-protected web console, the per-account workers, and the NapCat QR
-// login integration; "farmd observe" is a single-account read-only probe used for local
-// verification of the gateway stack. Configuration comes from environment variables so the
-// same binary works locally and inside the Docker image.
+// default) starts the token-protected web console and the per-account workers (login codes can
+// be submitted manually or via scripts/get-code.py; legacy NapCat integration stays optional);
+// "farmd observe" is a single-account read-only probe used for local verification of the
+// gateway stack. Configuration comes from environment variables so the same binary works
+// locally and inside the Docker image.
 package main
 
 import (

@@ -22,7 +22,7 @@ import (
 const (
 	RestaurantBuildService = "gamepb.restaurantpb.RestaurantBuildService"
 
-	restaurantHireCheckInterval = 10 * time.Minute
+	restaurantHireCheckInterval = 2 * time.Minute
 	restaurantHireBackoff       = 10 * time.Minute
 	restaurantHireMaxPerRound   = 2
 
@@ -392,19 +392,45 @@ func restaurantBriefPresent(b *rpb.RestaurantBrief) bool {
 	return b != nil && (strings.TrimSpace(b.GetName()) != "" || b.GetLevel() > 0)
 }
 
-// restaurantNPCStaffCandidate reports whether a market candidate is an employable NPC.
-func restaurantNPCStaffCandidate(c *rpb.StaffCandidate, employedCfg map[int64]bool) bool {
-	if c == nil || c.GetState() != 1 || c.GetCfgId() <= 0 || employedCfg[c.GetCfgId()] {
-		return false
+// restaurantStaffCandidateSource resolves an employable candidate's source and target ids.
+// Source 1 is a system NPC (cfg_id based), source 2 is a friend candidate (gid based). Both are
+// accepted like the official reference automation; self, already-employed and shop-bound
+// candidates are excluded.
+func restaurantStaffCandidateSource(c *rpb.StaffCandidate, selfGID int64, employedCfg map[int64]bool, employedFriends map[int64]bool) (int32, int64, int64, bool) {
+	if c == nil || c.GetState() != 1 {
+		return 0, 0, 0, false
 	}
 	p := c.GetTarget()
-	if p == nil || p.GetSource() != 1 || p.GetGid() != 0 {
-		return false
+	// The server omits source (0) for some candidates; the official client infers a friend
+	// candidate when a shop brief is present and an NPC candidate otherwise.
+	source := int32(1)
+	if p != nil && p.GetSource() != 0 {
+		source = p.GetSource()
+	} else if restaurantBriefPresent(c.GetShop()) || restaurantBriefPresent(c.GetEmployerShop()) {
+		source = 2
+	}
+	if source == 2 {
+		if p == nil || p.GetGid() <= 0 || p.GetGid() == selfGID || employedFriends[p.GetGid()] {
+			return 0, 0, 0, false
+		}
+		if restaurantBriefPresent(c.GetEmployerShop()) {
+			return 0, 0, 0, false
+		}
+		return 2, p.GetGid(), c.GetCfgId(), true
+	}
+	if source != 1 {
+		return 0, 0, 0, false
+	}
+	if c.GetCfgId() <= 0 || employedCfg[c.GetCfgId()] {
+		return 0, 0, 0, false
+	}
+	if p != nil && p.GetGid() != 0 {
+		return 0, 0, 0, false
 	}
 	if restaurantBriefPresent(c.GetShop()) || restaurantBriefPresent(c.GetEmployerShop()) {
-		return false
+		return 0, 0, 0, false
 	}
-	return true
+	return 1, 0, c.GetCfgId(), true
 }
 
 // restaurantCandidateRoleScore scores a candidate's buffs for one role.
@@ -439,7 +465,9 @@ func selectRestaurantHire(
 	capacity int64,
 	quotas []*rpb.StaffQuota,
 	budget int64,
+	selfGID int64,
 	employedCfg map[int64]bool,
+	employedFriends map[int64]bool,
 ) (*rpb.HireTarget, *rpb.HireCostPreview, *rpb.StaffCandidate, bool) {
 	counts := restaurantRoleCounts(staffs)
 	var bestTarget *rpb.HireTarget
@@ -452,7 +480,8 @@ func selectRestaurantHire(
 			continue
 		}
 		for _, c := range candidates {
-			if !restaurantNPCStaffCandidate(c, employedCfg) {
+			source, targetID, cfgID, ok := restaurantStaffCandidateSource(c, selfGID, employedCfg, employedFriends)
+			if !ok {
 				continue
 			}
 			if job := c.GetWorkingJob(); job != 0 && job != role {
@@ -473,12 +502,17 @@ func selectRestaurantHire(
 			bestRole = role
 			bestCost = cost
 			bestCandidate = c
-			bestTarget = &rpb.HireTarget{
-				Source: 1,
+			target := &rpb.HireTarget{
+				Source: source,
 				Job:    role,
 				TierId: cost.GetTierId(),
-				CfgId:  c.GetCfgId(),
 			}
+			if source == 2 {
+				target.TargetId = targetID
+			} else {
+				target.CfgId = cfgID
+			}
+			bestTarget = target
 		}
 	}
 	if bestTarget == nil {
@@ -580,6 +614,35 @@ func (a *Automation) rebalanceRestaurantStaff(staffs []*rpb.Staff, targets map[i
 	return changed
 }
 
+// restaurantCandidateSummary renders a compact diagnostic view of market candidates for logs.
+func restaurantCandidateSummary(candidates []*rpb.StaffCandidate, selfGID int64, employedCfg, employedFriends map[int64]bool) string {
+	parts := make([]string, 0, len(candidates))
+	for i, c := range candidates {
+		if i >= 8 {
+			parts = append(parts, fmt.Sprintf("…共%d", len(candidates)))
+			break
+		}
+		if c == nil {
+			continue
+		}
+		src, _, cfg, ok := restaurantStaffCandidateSource(c, selfGID, employedCfg, employedFriends)
+		source := c.GetTarget().GetSource()
+		costs := make([]string, 0, len(c.GetHireCosts()))
+		for _, cost := range c.GetHireCosts() {
+			if cost != nil {
+				costs = append(costs, fmt.Sprintf("%dh:%d", cost.GetHireSec()/3600, cost.GetWage()))
+			}
+		}
+		flags := ""
+		if !ok {
+			flags = "!"
+		}
+		parts = append(parts, fmt.Sprintf("%s#%d src=%d/%d cfg=%d job=%d state=%d costs=[%s]", flags,
+			i, source, src, cfg, c.GetWorkingJob(), c.GetState(), strings.Join(costs, ",")))
+	}
+	return strings.Join(parts, " ")
+}
+
 // runRestaurantHireStep rebalances existing staff and hires affordable NPCs to fill vacancies.
 func (a *Automation) runRestaurantHireStep(rest *rpb.Restaurant) []string {
 	if !a.opts.DoRestaurantHire || a.client == nil {
@@ -614,6 +677,18 @@ func (a *Automation) runRestaurantHireStep(rest *rpb.Restaurant) []string {
 		actions = append(actions, "调整员工岗位")
 	}
 
+	counts := restaurantRoleCounts(staffs)
+	needHire := false
+	for _, role := range restaurantRoleOrder {
+		if counts[role] < targets[role] && restaurantRoleVacancy(staffs, capacity, quotas, role) {
+			needHire = true
+			break
+		}
+	}
+	if !needHire {
+		return actions
+	}
+
 	coins, err := a.restaurantCoinBalance()
 	if err != nil {
 		a.logger.Debugf("餐厅雇佣：读取美食金币失败：%v", err)
@@ -635,16 +710,33 @@ func (a *Automation) runRestaurantHireStep(rest *rpb.Restaurant) []string {
 	}
 	candidates := candReply.GetCandidates()
 	employedCfg := map[int64]bool{}
+	employedFriends := map[int64]bool{}
 	for _, s := range staffs {
-		if s != nil && s.GetCfgId() > 0 {
+		if s == nil {
+			continue
+		}
+		if s.GetCfgId() > 0 {
 			employedCfg[s.GetCfgId()] = true
 		}
+		if p := s.GetProfile(); p != nil && p.GetGid() > 0 {
+			employedFriends[p.GetGid()] = true
+		}
+	}
+	selfGID := int64(0)
+	if state := a.client.State(); state.GID > 0 {
+		selfGID = state.GID
 	}
 
 	hired := 0
 	for hired < restaurantHireMaxPerRound {
-		target, cost, cand, ok := selectRestaurantHire(staffs, candidates, targets, capacity, quotas, budget, employedCfg)
+		target, cost, cand, ok := selectRestaurantHire(staffs, candidates, targets, capacity, quotas, budget, selfGID, employedCfg, employedFriends)
 		if !ok {
+			if hired == 0 && (a.lastRestaurantHireNote.IsZero() || time.Since(a.lastRestaurantHireNote) >= 6*time.Hour) {
+				a.lastRestaurantHireNote = time.Now()
+				a.logger.Infof("餐厅雇佣：暂无可雇佣候选（在岗 %d/%d，目标 %d/%d/%d，候选 %d：%s）",
+					len(staffs), capacity, targets[1], targets[2], targets[3], len(candidates),
+					restaurantCandidateSummary(candidates, selfGID, employedCfg, employedFriends))
+			}
 			break
 		}
 		reply, herr := HireRestaurantStaff(a.client, []*rpb.HireTarget{target})
@@ -688,7 +780,12 @@ func (a *Automation) runRestaurantHireStep(rest *rpb.Restaurant) []string {
 			staff = &rpb.Staff{Job: target.GetJob(), CfgId: target.GetCfgId()}
 		}
 		staffs = append(staffs, staff)
-		employedCfg[target.GetCfgId()] = true
+		if target.GetCfgId() > 0 {
+			employedCfg[target.GetCfgId()] = true
+		}
+		if target.GetSource() == 2 && target.GetTargetId() > 0 {
+			employedFriends[target.GetTargetId()] = true
+		}
 		hired++
 		time.Sleep(restaurantStepDelay)
 	}

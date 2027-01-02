@@ -489,7 +489,7 @@
   <span class="seg" id="scenarioButtons">
     <button data-scenario="normal" class="active">运行正常</button>
     <button data-scenario="attention">有待处理</button>
-    <button data-scenario="offline">等待扫码</button>
+    <button data-scenario="offline">等待登录</button>
   </span>
   <button class="notes-btn" id="notesButton">设计说明</button>
 </div>
@@ -511,7 +511,7 @@
       <div class="menu-wrap">
         <button class="icon-btn" id="menuButton" title="账号菜单"></button>
         <div class="menu hidden" id="accountMenu">
-          <button data-menu="scan"><span data-icon="qr"></span>扫码更新登录</button>
+          <button data-menu="code"><span data-icon="info"></span>更新登录 code</button>
           <button data-menu="pause"><span data-icon="pause"></span><span id="pauseText">暂停全部自动化</span></button>
           <div class="sep"></div>
           <button data-menu="gift"><span data-icon="gift"></span>兑换口令码</button>
@@ -541,7 +541,7 @@
     <li><b>为什么不继续画游戏场景</b>：没有游戏原始美术资源时，强行画谷仓、牛和厨师容易显得廉价且与实际游戏不一致；状态示意图更诚实、更清晰，也更容易覆盖异常状态。</li>
     <li><b>移除 41 个开关</b>：默认全部开启；主界面只保留一个「暂停全部自动化」的应急动作。</li>
     <li><b>日志改成动作流</b>：只展示做了什么、得到什么；协议细节和空巡检不进入主视图。</li>
-    <li><b>系统信息后置</b>：NapCat、TSDK、配置表、客户端版本放到底部和系统抽屉，异常时才上浮。</li>
+    <li><b>系统信息后置</b>：登录状态、TSDK、配置表、客户端版本放到底部和系统抽屉，异常时才上浮。</li>
   </ul>
   <h3>正式实现需要后端补充</h3>
   <ul>
@@ -636,7 +636,7 @@
         ['03:54', 'rest', '订单结账', '完成 3 笔订单', '+328'],
         ['03:52', 'farm', '好友巡查', '访问 4 人 · 浇水 4 / 除草 1 / 除虫 4', '完成'],
       ],
-      system: ['TSDK v3.9.0.1798376485', '客户端 1.19.0.2_20261228', 'NapCat 常驻登录', '配置表已同步'],
+      system: ['TSDK v3.9.0.1798376485', '客户端 1.19.0.2_20261228', '登录 code 已配置', '配置表已同步'],
     },
     attention: {
       health: { tone: 'warn', title: '运行正常，有 3 项需要关注', detail: '自动化仍在持续执行 · 问题不会阻止其他场景继续运行', pills: [['ok', '连接正常'], ['ok', '自动化 41/41'], ['warn', '3 项待处理']] },
@@ -671,7 +671,7 @@
         ['03:39', 'rest', '库存提醒', '2 个菜品低于 15%', '待补货'],
         ['03:37', 'ranch', '补充牧草', '购买 21 份并装满牧草机', '-1,260 金券'],
       ],
-      system: ['TSDK v3.9.0.1798376485', '客户端 1.19.0.2_20261228', 'NapCat 常驻登录', '配置表已同步'],
+      system: ['TSDK v3.9.0.1798376485', '客户端 1.19.0.2_20261228', '登录 code 已配置', '配置表已同步'],
     },
     offline: {
       health: { tone: 'danger', title: '账号已离线，等待重新登录', detail: '游戏连接被其他终端顶下线 · 自动化已安全停止，数据不会丢失', pills: [['danger', '连接断开'], ['warn', '自动化已暂停'], ['info', '等待扫码']], actions: true },
@@ -689,7 +689,7 @@
       hourly: [22,16,12,9,8,14,26,35,48,52,44,39,31,28,36,42,55,61,49,38,29,24,18,12],
       attention: [
         { tone: 'danger', icon: 'alert', title: '游戏连接已断开', detail: '被踢下线：已在其他终端登录', time: '03:55' },
-        { tone: 'info', icon: 'qr', title: '重新登录即可恢复', detail: '扫码更新后所有场景会从保存状态继续', time: '现在' },
+        { tone: 'info', icon: 'qr', title: '重新登录即可恢复', detail: '更新登录 code 后所有场景会从保存状态继续', time: '现在' },
       ],
       activities: [
         { scene: 'farm', title: '雪乡围炉', end: '1月13日', progress: 62, auto: true },
@@ -703,7 +703,7 @@
         ['03:52', 'farm', '好友巡查', '访问 4 人 · 浇水 4 / 除草 1 / 除虫 4', '完成'],
         ['03:50', 'farm', '出售六月雪', '3000 个 → 金币 837,000', '+837,000'],
       ],
-      system: ['TSDK v3.9.0.1798376485', '客户端 1.19.0.2_20261228', 'NapCat 待登录', '配置表已同步'],
+      system: ['TSDK v3.9.0.1798376485', '客户端 1.19.0.2_20261228', '等待登录 code', '配置表已同步'],
     },
   };
 
@@ -811,8 +811,8 @@
 
   function ranchArt(ranch) {
     const cols = 4, cellW = 108, cellH = 48, gap = 6, startX = 12, startY = 12;
-    const stateText = { p: '生产中', r: '可收获', h: '待喂养' };
-    const stateHint = { p: '生产进度', r: '等待收获', h: '等待喂养' };
+    const stateText = { p: '生产中', r: '可收获', h: '缺少牧草' };
+    const stateHint = { p: '生产进度', r: '等待收获', h: '牧草不足' };
     const stateColor = { p: '#d9822b', r: '#2e9e62', h: '#d64545' };
     const stateBg = { p: '#fff7ea', r: '#e9f5e9', h: '#fdeee8' };
     const cards = ranch.animals.map((state, index) => {
@@ -906,7 +906,7 @@
   function statusCard(data) {
     const tone = data.health.tone;
     const pills = data.health.pills.map(([t, text]) => `<span class="pill ${t}">${icon(t === 'ok' ? 'check' : t === 'danger' ? 'alert' : 'info', 14)}<b>${esc(text)}</b></span>`).join('');
-    const actions = data.health.actions ? `<div class="hero-actions"><button class="btn primary">${icon('qr', 16)}扫码更新登录</button><button class="btn">${icon('info', 16)}查看原因</button></div>` : '';
+    const actions = data.health.actions ? `<div class="hero-actions"><button class="btn primary">${icon('info', 16)}更新登录 code</button><button class="btn">${icon('info', 16)}查看原因</button></div>` : '';
     return `<section class="status-card"><div class="status-ring ${tone === 'ok' ? '' : tone}">${healthRing(tone)}<span>${icon(tone === 'ok' ? 'check' : 'alert', 30)}</span></div><div class="hero-copy"><div class="eyebrow">当前状态</div><h2>${esc(data.health.title)}</h2><p>${esc(data.health.detail)}</p><div class="status-pills">${pills}</div>${actions}</div></section>`;
   }
   function nextEvents(data) {
@@ -929,7 +929,7 @@
   function ranchCard(ranch) {
     return `<article class="scene-card" style="${sceneVars('ranch')}">
       <div class="scene-card-head"><div class="scene-icon">${icon('cow', 23)}</div><div class="scene-title"><h3>牧场</h3><p>12 只动物 · 自动生产与喂养</p></div><span class="scene-state ${ranch.stateTone}">${esc(ranch.state)}</span></div>
-      <div class="scene-art">${ranchArt(ranch)}<div class="art-caption"><span class="legend"><span><i style="background:var(--ranch)"></i>生产中</span><span><i style="background:var(--ok)"></i>可收获</span><span><i style="background:#d98a6a"></i>待喂养</span></span><span>每格 = 一只动物 · 底部条 = 进度</span></div></div>
+      <div class="scene-art">${ranchArt(ranch)}<div class="art-caption"><span class="legend"><span><i style="background:var(--ranch)"></i>生产中</span><span><i style="background:var(--ok)"></i>可收获</span><span><i style="background:#d98a6a"></i>缺牧草</span></span><span>每格 = 一只动物 · 底部条 = 进度</span></div></div>
       <div class="metrics">${ranch.metrics.map(([k, v]) => `<div class="metric"><span>${esc(k)}</span><b class="num">${esc(v)}</b></div>`).join('')}</div>
       <div class="scene-foot">${icon(ranch.stateTone ? 'alert' : 'check', 15)}<span>${esc(ranch.foot)}</span></div>
     </article>`;
@@ -968,7 +968,7 @@
       ${activities(data)}${events(data)}`;
     const pill = document.getElementById('livePill');
     pill.className = `live-pill ${data.health.tone === 'ok' ? '' : data.health.tone}`;
-    pill.textContent = data.health.tone === 'ok' ? (paused ? '已暂停' : '运行中') : data.health.tone === 'warn' ? '运行中 · 有提醒' : '等待扫码';
+    pill.textContent = data.health.tone === 'ok' ? (paused ? '已暂停' : '运行中') : data.health.tone === 'warn' ? '运行中 · 有提醒' : '等待登录';
     document.getElementById('systemBar').innerHTML = data.system.map((item) => `<span>${icon('check', 14)}<b>${esc(item)}</b></span>`).join('');
     document.querySelectorAll('#scenarioButtons button').forEach((b) => b.classList.toggle('active', b.dataset.scenario === currentScenario));
   }

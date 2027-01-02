@@ -293,6 +293,7 @@ type Automation struct {
 	// Restaurant advanced automation pacing, backoffs and blocked study dispatches; Patrol-owned.
 	lastRestaurantHire        time.Time
 	restaurantHireBackoff     time.Time
+	lastRestaurantHireNote    time.Time
 	lastRestaurantStudy       time.Time
 	restaurantStudyBackoff    time.Time
 	restaurantStudyBlocked    map[int64]string
@@ -973,18 +974,52 @@ func (a *Automation) plantLands(landIDs []int64, actions *[]string) []int64 {
 	return planted
 }
 
-// fertilizeLands applies normal fertilizer per land; the first failure starts a cooldown so the
-// loop does not spam failing requests when the fertilizer bag is empty.
+// bagFertilizerCount returns the usable count of normal fertilizer (1011) in the farm bag. A
+// negative result means the bag could not be read, so the caller falls back to the RPC result.
+func (a *Automation) bagFertilizerCount() int64 {
+	bag, err := GetBag(a.client)
+	if err != nil || bag == nil || bag.GetItemBag() == nil {
+		return -1
+	}
+	var total int64
+	for _, item := range bag.GetItemBag().GetItems() {
+		if item == nil || item.GetId() != NormalFertilizerID || item.GetCount() <= 0 || itemLockedUnknown(item) {
+			continue
+		}
+		total += item.GetCount()
+	}
+	return total
+}
+
+// fertilizeLands applies normal fertilizer per land. It checks the bag first so an empty
+// fertilizer stack is a silent no-op, and server "容器不足" replies are treated as an expected
+// condition instead of a console warning.
 func (a *Automation) fertilizeLands(landIDs []int64, actions *[]string) {
 	now := time.Now().UnixMilli()
 	if now < a.fertCooldown.Load() {
 		return
 	}
+	if len(landIDs) == 0 {
+		return
+	}
+	available := a.bagFertilizerCount()
+	if available == 0 {
+		a.logger.Debugf("未施肥：背包没有%s", a.store.ItemName(NormalFertilizerID))
+		return
+	}
+	if available > 0 && int64(len(landIDs)) > available {
+		landIDs = landIDs[:available]
+	}
 	okCount := 0
 	for _, landID := range landIDs {
 		if _, err := Fertilize(a.client, landID, NormalFertilizerID); err != nil {
 			a.fertCooldown.Store(time.Now().Add(fertilizerCooldown).UnixMilli())
-			a.logger.Warnf("施肥失败，暂停施肥 %d 分钟：%v", int(fertilizerCooldown.Minutes()), err)
+			msg := err.Error()
+			if strings.Contains(msg, "1000019") || strings.Contains(msg, "容器不足") || strings.Contains(msg, "化肥") {
+				a.logger.Debugf("未施肥：%s不足，稍后重试：%v", a.store.ItemName(NormalFertilizerID), err)
+			} else {
+				a.logger.Warnf("施肥失败，暂停施肥 %d 分钟：%v", int(fertilizerCooldown.Minutes()), err)
+			}
 			break
 		}
 		okCount++

@@ -30,6 +30,10 @@ const (
 	shareRewardShareCmd      int64 = 70
 	shareRewardMilestonesCmd int64 = 71
 	shareRewardDailyCmd      int64 = 74
+	// winterWishShareActivityID is the "有福同享" node for 雪乡围炉 (1.18.3.29+). Its share
+	// operation requires an item_uid/item_id gift link; sending an empty share body returns
+	// 1034005 活动参数错误.
+	winterWishShareActivityID int64 = 2026122204
 
 	shareCheckRetryInterval = 10 * time.Minute
 	shareRewardCheckGap     = 5 * time.Minute
@@ -363,6 +367,12 @@ func pickShareRewardLink(links []shareRewardItemLink) *shareRewardItemLink {
 	return nil
 }
 
+// shareRewardRequiresGiftLink reports whether the first-share operation must carry an available
+// item link. The 雪乡围炉 gift-share activity rejects an empty share body with code 1034005.
+func shareRewardRequiresGiftLink(activityID int64, links []shareRewardItemLink) bool {
+	return activityID == winterWishShareActivityID || len(links) > 0
+}
+
 // operateShareRewardShare sends the ShareReward share operation, including item_uid/item_id
 // when the activity exposes gift links (wire-compatible with both old and new clients).
 func (a *Automation) operateShareRewardShare(activityID int64, link *shareRewardItemLink) (*pb.OperateReply, error) {
@@ -434,7 +444,25 @@ func (a *Automation) maybeClaimShareReward() {
 		return
 	}
 	title := shareRewardTitle(node)
-	// Reload the group state so each decision uses the server's latest flags.
+	// Reload the full group so item_links and the latest daily flags are always fresh; List
+	// payloads can carry summary without item_links.
+	reloadNode := func() {
+		if rootID <= 0 {
+			return
+		}
+		fresh, gerr := GetActivityGroup(a.client, rootID, "")
+		if gerr != nil || fresh == nil {
+			a.logger.Debugf("分享活动：刷新活动状态失败：%v", gerr)
+			return
+		}
+		freshNode := findNodeByActivityID(fresh, activityID)
+		if freshNode == nil || freshNode.GetShareReward() == nil || freshNode.GetShareReward().GetSummary() == nil {
+			return
+		}
+		node = freshNode
+		summary = freshNode.GetShareReward().GetSummary()
+	}
+	reloadNode()
 	reload := func() *pb.ShareRewardSummary {
 		if rootID <= 0 {
 			return summary
@@ -448,6 +476,7 @@ func (a *Automation) maybeClaimShareReward() {
 		if freshNode == nil || freshNode.GetShareReward() == nil || freshNode.GetShareReward().GetSummary() == nil {
 			return nil
 		}
+		node = freshNode
 		return freshNode.GetShareReward().GetSummary()
 	}
 
@@ -456,8 +485,10 @@ func (a *Automation) maybeClaimShareReward() {
 	if !daily.GetFirstShareAwarded() {
 		links := shareRewardItemLinks(node.GetShareReward())
 		link := pickShareRewardLink(links)
-		if len(links) > 0 && link == nil {
-			a.logger.Debugf("分享活动：%s 暂无可分享的礼包", title)
+		if shareRewardRequiresGiftLink(activityID, links) && link == nil {
+			// No available gift link (for 雪乡围炉, one is granted per 50 wish tickets).
+			// Sharing without item_uid/item_id would be rejected as 1034005 活动参数错误.
+			a.logger.Debugf("分享活动：%s 暂无可分享的礼包，跳过首次分享", title)
 		} else {
 			reply, serr := a.operateShareRewardShare(activityID, link)
 			if serr != nil {
