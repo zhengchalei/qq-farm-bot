@@ -168,7 +168,7 @@ def main():
 
     if os.name != "nt":
         print("这个内存扫描工具只支持 Windows（需要本机登录 QQNT 并打开 QQ经典农场 小程序）。")
-        print("在 Linux 服务器上请直接使用控制台的「扫码添加账号 / 扫码更新」（NapCat 扫码）。")
+        print("请在 Windows 电脑上运行并加 --submit 提交，或把获取到的 code 粘贴到控制台「手动添加账号 / 更新登录 code」。")
         return 2
 
     try:
