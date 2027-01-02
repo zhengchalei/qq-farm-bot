@@ -6,7 +6,11 @@
 
 ![Web 控制台总览](docs/screenshots/console-overview.png)
 
-> 截图中的账号、金币、日志均为演示数据。
+> 状态优先总览：今日战果、当前状态与需要关注、接下来事件、农场 / 牧场 / 餐厅状态示意图（账号名称与 QQ 号已做演示化处理）。
+
+![更新登录 code](docs/screenshots/console-code-update.png)
+
+> 账号菜单中的「更新登录 code」面板：配合 `scripts/get-code.py` 或手动粘贴登录 code。
 
 ## 功能说明
 
@@ -91,7 +95,7 @@ deploy/
   remote.py                通过 SSH/SFTP 执行部署脚本（凭据仅来自环境变量，不落盘）
 Dockerfile                 Go 多阶段构建 → alpine 运行镜像
 docker-compose.yml         farm-bot（仅监听 127.0.0.1:18080）
-docs/screenshots/          控制台截图（演示数据）
+docs/screenshots/          控制台截图（账号信息已脱敏）
 src/ scripts/ package.json 本地 Windows 工具：get-code.py / mem-scan-code.py（登录 code 获取）与 JS 版 capture / observe / run / 旧版 server
 ```
 
