@@ -61,7 +61,12 @@ def load_known_codes(path):
 def http_json(method, url, token, payload=None, timeout=30):
     """Sends a JSON request to the farmd HTTP API and returns (http_status, parsed_json)."""
     body = None
-    headers = {"X-Admin-Token": token, "Accept": "application/json"}
+    # Cloudflare on the public domain rejects Python's default urllib user agent with 1010.
+    headers = {
+        "X-Admin-Token": token,
+        "Accept": "application/json",
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+    }
     if payload is not None:
         body = json.dumps(payload).encode("utf-8")
         headers["Content-Type"] = "application/json"
